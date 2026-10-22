@@ -31,6 +31,14 @@ export default class DailyTracker extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: 'open-tracking-view',
+			name: 'Open tracking view',
+			callback: async () => {
+				await this.activateView();
+			},
+		});
+
 		this.addSettingTab(new SettingsTab(this.app, this));
 	}
 
