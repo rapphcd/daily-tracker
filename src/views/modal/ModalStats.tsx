@@ -5,6 +5,7 @@ import SleepWorkChart from "../statistics/SleepWorkChart";
 import MoodStats from "../statistics/MoodStats";
 import HabitsGraph from "../statistics/HabitsGraph";
 import DaysPieChart from "../statistics/DaysPieChart";
+import MoodEvolution from "../statistics/MoodEvolution";
 
 
 
@@ -155,6 +156,21 @@ function ModalStats() {
 									<DaysPieChart/>
 								</div>
 							</div>
+						</div>
+						<div style={{
+							backgroundColor: "var(--background-secondary)",
+							borderRadius: "var(--radius-l)",
+							padding: "0.5rem",
+							width: '100%',
+							flex: "1",
+						}}>
+							<h3 style={{
+								textAlign: "center",
+								padding: "0 1rem 0 1rem",
+								margin: "0",
+								marginBottom: "10px"
+							}}>Mood evolution</h3>
+							<MoodEvolution/>
 						</div>
 					</div>
 				)
