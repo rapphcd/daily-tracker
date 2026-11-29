@@ -68,7 +68,6 @@ function DailyRecap() {
 		}
 	}, [selectedLog]);
 
-
 	return (
 		<div style={{
 			backgroundColor: "var(--background-primary)",
@@ -151,7 +150,7 @@ function DailyRecap() {
 										flexWrap: "wrap"
 									}}>
 										{
-											Object.keys(selectedLog.habits).map((habit) => (
+											Object.keys(selectedLog.habits).filter((h) => selectedLog.habits[h] != undefined && (typeof selectedLog.habits[h] == "boolean" || (typeof selectedLog.habits[h] != "boolean" && !selectedLog.habits[h].archived))).map((habit) => (
 												<div key={habit} style={{
 													display: "flex",
 													alignItems: "center"

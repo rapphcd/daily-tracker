@@ -5,6 +5,7 @@ import {
 import DailyTracker from "../main";
 import {DailyLog, Logs} from "../types";
 import {App} from "obsidian";
+import {defaultLog} from "./utils/logs";
 
 interface TrackingContextType {
 	plugin: DailyTracker,
@@ -37,13 +38,16 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 
 	useEffect(() => {
 		if (!logs[todayDate]) {
-			const hab : Record<string, boolean> = {};
+			const hab : Record<string, { completed: boolean, archived: boolean | string }> = {};
 			for(const h of plugin.settings.habits){
-				hab[h] = false;
+				hab[h] = {
+					completed: false,
+					archived: false
+				};
 			}
 			
 			setLogs(prev => {
-				return {...prev, [todayDate]: {habits: hab, sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: todayDate, mood: 3}}
+				return {...prev, [todayDate]: defaultLog(todayDate, hab)}
 			});
 		}
 	}, [todayDate, logs, plugin.settings.habits]);
@@ -56,11 +60,14 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 		if (!logs[date]) {
 			if(!create) return;
 			if(new Date(date) > new Date(todayDate)) return;
-			const hab : Record<string, boolean> = {};
+			const hab : Record<string, { completed: boolean, archived: boolean | string }> = {};
 			for(const h of plugin.settings.habits){
-				hab[h] = false;
+				hab[h] = {
+					completed: false,
+					archived: false
+				};
 			}
-			const newLog : DailyLog = {habits: hab, sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: date, mood: 3};
+			const newLog : DailyLog = defaultLog(date, hab);
 			setLogs(prev => ({...prev, [date]: newLog}));
 		}
 		setSelectedDate(date);
@@ -73,9 +80,9 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 				const today = new Date().toLocaleDateString("fr-CA");
 				if (newLogs[today]) {
 					const habits = newLogs[today].habits;
-					const newHabits: Record<string, boolean> = {};
+					const newHabits: Record<string, { completed: boolean, archived: boolean | string } | boolean> = {};
 					for (const h of plugin.settings.habits) {
-						newHabits[h] = habits[h] ?? false;
+						newHabits[h] = typeof habits[h] == "boolean" ? (habits[h] ?? false) : ({ completed: habits[h]?.completed ?? false, archived: false});
 					}
 					newLogs[today] = { ...newLogs[today], habits: newHabits };
 				}
