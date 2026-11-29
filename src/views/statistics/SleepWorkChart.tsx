@@ -1,8 +1,11 @@
 import {Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis} from "recharts";
-import {useTracking} from "../TrackingContext";
+import {Logs} from "../../types";
 
-function SleepWorkChart() {
-	const { logs} = useTracking();
+interface Props {
+	logs: Logs
+}
+
+function SleepWorkChart({ logs } : Props) {
 
 	return (
 		<BarChart

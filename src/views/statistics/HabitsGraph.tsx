@@ -1,12 +1,16 @@
 import {Legend, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart} from "recharts";
 import {useEffect, useState} from "react";
-import {useTracking} from "../TrackingContext";
+import {Logs} from "../../types";
 
 const letters = ["A", "B", "C", "D", "E"]
 
-function HabitsGraph() {
+interface Props {
+	logs: Logs,
+	archived: string[]
+}
+
+function HabitsGraph({ logs, archived } : Props) {
 	const [data, setData] = useState<{ habit: string, A: number, B: number, letter: string }[]>([]);
-	const { logs, plugin } = useTracking();
 
 	useEffect(() => {
 		const retrieveStats = () => {
@@ -19,7 +23,7 @@ function HabitsGraph() {
 				for (const k of Object.keys(log.habits)) {
 					const habit = log.habits[k];
 
-					if (habit == undefined || plugin.settings.archivedHabits.includes(k)) continue;
+					if (habit == undefined || archived.includes(k)) continue;
 
 					let regist = prov[k]
 

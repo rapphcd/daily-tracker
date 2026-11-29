@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useTracking} from "../TrackingContext";
+import {Logs} from "../../types";
 
 const moodEmojis = {
 	"1": "☹️",
@@ -9,7 +9,11 @@ const moodEmojis = {
 	"5": "😁",
 }
 
-function MoodStats() {
+interface Props {
+	logs: Logs
+}
+
+function MoodStats({ logs } : Props) {
 	const [moodStats, setMoodStats] = useState<{
 		1: number,
 		2: number,
@@ -25,8 +29,6 @@ function MoodStats() {
 		"5": 0,
 		days: 0
 	});
-
-	const { logs } = useTracking();
 
 	useEffect(() => {
 		const calculateMoodStats = () => {

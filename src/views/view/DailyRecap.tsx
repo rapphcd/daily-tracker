@@ -108,6 +108,9 @@ function DailyRecap() {
 							<h3 className="daily-tracker-field-heading">Mood</h3>
 							<input
 								className="daily-tracker-mood"
+								style={{
+									width: "100%"
+								}}
 								type="range"
 								name="note"
 								id="note"

@@ -1,13 +1,16 @@
 import {
 	Pie, PieChart
 } from "recharts";
-import {useTracking} from "../TrackingContext";
+import {Logs} from "../../types";
 
 const legend = ["Sleep time", "Work time", "Other"]
 const colors = ["#8884d8", "#82ca9d", "#FFBB28"]
 
-function DaysPieChart() {
-	const { logs } = useTracking();
+interface Props {
+	logs: Logs
+}
+
+function DaysPieChart({ logs} : Props) {
 
 	return (
 		<>

@@ -20,9 +20,7 @@ export default class StatsModal extends Modal {
 		this.root = createRoot(contentEl);
 		this.root.render(
 			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)}>
-					<ModalStats />
-				</TrackingContext>
+				<ModalStats logs={this.plugin.settings.logs} archived={this.plugin.settings.archivedHabits}/>
 			</StrictMode>
 		);
 	}

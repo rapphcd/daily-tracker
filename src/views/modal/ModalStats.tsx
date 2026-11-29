@@ -1,4 +1,3 @@
-import {useTracking} from "../TrackingContext";
 import {useEffect, useState} from "react";
 import {Platform} from "obsidian";
 import SleepWorkChart from "../statistics/SleepWorkChart";
@@ -6,11 +5,14 @@ import MoodStats from "../statistics/MoodStats";
 import HabitsGraph from "../statistics/HabitsGraph";
 import DaysPieChart from "../statistics/DaysPieChart";
 import MoodEvolution from "../statistics/MoodEvolution";
+import {Logs} from "../../types";
 
+interface Props {
+	logs: Logs,
+	archived: string[]
+}
 
-
-function ModalStats() {
-	const {selectedLog, logs} = useTracking();
+function ModalStats({ logs, archived } : Props) {
 	const [avgSleep, setAvgSleep] = useState(0);
 	const [avgWork, setAvgWork] = useState(0);
 
@@ -49,52 +51,50 @@ function ModalStats() {
 
 	return (
 		<div>
-			{selectedLog != undefined && (
-				<div className="daily-tracker-stats">
-					<h2 className="daily-tracker-stats-title">Statistics (30d)</h2>
-					<div className={Platform.isMobile
-						? "statCont daily-tracker-stats-columns daily-tracker-stats-mobile"
-						: "statCont daily-tracker-stats-columns"}
-					>
-						<div className="daily-tracker-stats-overview">
-							<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
-								<div className="daily-tracker-stats-averages">
-									<h3 className="daily-tracker-stats-heading">Averages</h3>
-									<div className="daily-tracker-average-values">
-										<div>
-											<p className="daily-tracker-average-value">{formatDuration(avgSleep)}</p>
-											<p className="daily-tracker-average-label">Avg. Sleep</p>
-										</div>
-										<div>
-											<p className="daily-tracker-average-value">{formatDuration(avgWork)}</p>
-											<p className="daily-tracker-average-label">Avg. Work</p>
-										</div>
+			<div className="daily-tracker-stats">
+				<h2 className="daily-tracker-stats-title">Statistics (30d)</h2>
+				<div className={Platform.isMobile
+					? "statCont daily-tracker-stats-columns daily-tracker-stats-mobile"
+					: "statCont daily-tracker-stats-columns"}
+				>
+					<div className="daily-tracker-stats-overview">
+						<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
+							<div className="daily-tracker-stats-averages">
+								<h3 className="daily-tracker-stats-heading">Averages</h3>
+								<div className="daily-tracker-average-values">
+									<div>
+										<p className="daily-tracker-average-value">{formatDuration(avgSleep)}</p>
+										<p className="daily-tracker-average-label">Avg. Sleep</p>
+									</div>
+									<div>
+										<p className="daily-tracker-average-value">{formatDuration(avgWork)}</p>
+										<p className="daily-tracker-average-label">Avg. Work</p>
 									</div>
 								</div>
-								<div className="daily-tracker-sleep-work-chart">
-									<SleepWorkChart />
-								</div>
 							</div>
-							<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
-								<MoodStats />
+							<div className="daily-tracker-sleep-work-chart">
+								<SleepWorkChart logs={logs} />
 							</div>
 						</div>
-						<div className="daily-tracker-stats-breakdown">
-							<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
-								<HabitsGraph />
-							</div>
-							<div className="daily-tracker-stats-card">
-								<h3 className="daily-tracker-stats-heading">Last days</h3>
-								<DaysPieChart />
-							</div>
+						<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
+							<MoodStats logs={logs} />
 						</div>
 					</div>
-					<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
-						<h3 className="daily-tracker-stats-heading">Mood evolution</h3>
-						<MoodEvolution />
+					<div className="daily-tracker-stats-breakdown">
+						<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+							<HabitsGraph logs={logs} archived={archived}/>
+						</div>
+						<div className="daily-tracker-stats-card">
+							<h3 className="daily-tracker-stats-heading">Last days</h3>
+							<DaysPieChart logs={logs} />
+						</div>
 					</div>
 				</div>
-			)}
+				<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+					<h3 className="daily-tracker-stats-heading">Mood evolution</h3>
+					<MoodEvolution logs={logs} />
+				</div>
+			</div>
 		</div>
 	);
 }

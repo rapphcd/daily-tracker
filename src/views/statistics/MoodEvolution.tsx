@@ -1,8 +1,11 @@
 import {CartesianGrid, Line, LineChart, XAxis, YAxis} from "recharts";
-import {useTracking} from "../TrackingContext";
+import {Logs} from "../../types";
 
-function MoodEvolution() {
-	const {logs} = useTracking()
+interface Props {
+	logs: Logs
+}
+
+function MoodEvolution({ logs } : Props) {
 	return (
 		<LineChart
 			style={{width: '100%', aspectRatio: 1.618, maxWidth: 800, margin: 'auto'}} responsive compact={false}

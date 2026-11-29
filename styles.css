@@ -110,7 +110,7 @@
 .daily-tracker-sleep-controls input[type="time"].dropdown {
 	background-image: none;
 	padding-right: 4px;
-	border: 1px solid var(--border-color);
+	border: 1px solid var(--background-modifier-border);
 	color: var(--text-normal);
 	font-family: var(--font-interface);
 	border-radius: var(--radius-s);
