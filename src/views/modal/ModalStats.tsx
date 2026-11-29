@@ -13,7 +13,6 @@ function ModalStats() {
 	const [avgSleep, setAvgSleep] = useState(0);
 	const [avgWork, setAvgWork] = useState(0);
 
-
 	function formatDuration(hoursFloat: number) {
 		const h = Math.floor(hoursFloat);
 		const m = Math.round((hoursFloat - h) * 60);
@@ -57,7 +56,7 @@ function ModalStats() {
 							textAlign: "center",
 							padding: "0 1rem 0.5rem 1rem",
 							margin: "0"
-						}}>Statistics</h2>
+						}}>Statistics (30d)</h2>
 						<div className={"statCont"} style={{
 							display: "flex",
 							flexDirection: Platform.isMobile ? "column" : "row",

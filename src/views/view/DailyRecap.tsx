@@ -180,7 +180,7 @@ function DailyRecap() {
 								alignItems: "center"
 							}}>
 								<h3 style={{
-									marginBottom: "0",
+									marginBottom: "10px",
 									textWrap: "nowrap"
 								}}>Work time</h3>
 								<div style={{
@@ -232,7 +232,7 @@ function DailyRecap() {
 									}}>
 										<style>{`input[type="time"].dropdown{background-image: none;padding-right: 4px;}`}</style>
 										<h3 style={{
-											marginBottom: "0",
+											marginBottom: "10px",
 											textWrap: "nowrap"
 										}}>Sleep ({Math.floor(selectedLog.sleep.time / 60)}h{(selectedLog.sleep.time % 60) != 0 ? ` ${selectedLog.sleep.time % 60}m` : ""})</h3>
 										<div className={"settings-item-control"} style={{
@@ -276,7 +276,9 @@ function DailyRecap() {
 					</div>
 				)
 			}
-			<button onClick={() => {
+			<button style={{
+				marginTop: "20px",
+			}} onClick={() => {
 				new StatsModal(app, plugin).open();
 			}}>Open statistics</button>
 		</div>
