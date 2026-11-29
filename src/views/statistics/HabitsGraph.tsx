@@ -19,7 +19,7 @@ function HabitsGraph() {
 				for (const k of Object.keys(log.habits)) {
 					const habit = log.habits[k];
 
-					if (habit == undefined) continue;
+					if (habit == undefined || (typeof habit !== "boolean" && habit.archived)) continue;
 
 					let regist = prov[k]
 
@@ -29,7 +29,11 @@ function HabitsGraph() {
 
 					regist.times += 1;
 
-					if (habit) {
+
+					if(typeof habit === "boolean" && habit){
+						regist.completed += 1;
+					}
+					if (typeof habit !== "boolean" && habit.completed) {
 						regist.completed += 1;
 					}
 

@@ -1,7 +1,7 @@
 export type DailyLog = {
 	date: string;
 	summary: string;
-	habits: Record<string, boolean>;
+	habits: Record<string, { completed: boolean, archived: string | boolean} | boolean>;
 	workTime: number;
 	sleep: {
 		time: number,

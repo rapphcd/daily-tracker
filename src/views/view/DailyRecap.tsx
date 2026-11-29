@@ -157,14 +157,17 @@ function DailyRecap() {
 													alignItems: "center"
 												}}>
 													<input id={habit} name={habit} type={"checkbox"}
-														   defaultChecked={selectedLog.habits[habit]}
+														   defaultChecked={typeof selectedLog.habits[habit] === "boolean" ? selectedLog.habits[habit] : selectedLog.habits[habit]?.completed}
 													       onChange={(e) => {
 															   if (selectedLog.habits[habit] == undefined) return;
 															   saveTodayLog({
 																   ...selectedLog,
 																   habits: {
 																	   ...selectedLog.habits,
-																	   [habit]: e.target.checked
+																	   [habit]: typeof selectedLog.habits[habit] === "boolean" ? e.target.checked : {
+																		   ...selectedLog.habits[habit],
+																		   completed: e.target.checked
+																	   }
 																   }
 															   });
 														   }}/>
