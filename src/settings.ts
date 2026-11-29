@@ -4,11 +4,13 @@ import DailyTracker from "./main";
 
 export interface DailyTrackerSettings {
 	habits: string[];
-	logs: Logs
+	logs: Logs,
+	archivedHabits: string[]
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	habits: ["Lire", "Sport", "Détente"],
+	archivedHabits: [],
 	logs: {}
 };
 
@@ -41,7 +43,7 @@ export class SettingsTab extends PluginSettingTab {
 			.addButton((button) =>
 				button
 					.setButtonText("Add habit")
-					.setDisabled(this.plugin.settings.habits.length >= 5)
+					.setDisabled(this.plugin.settings.habits.filter((hab) => !this.plugin.settings.archivedHabits.includes(hab)).length >= 5)
 					.onClick(async () => {
 						if(newHab == "" ) return;
 						this.plugin.settings.habits.push(newHab);
@@ -55,6 +57,20 @@ export class SettingsTab extends PluginSettingTab {
 			for (const hab of this.plugin.settings.habits) {
 				new Setting(containerEl)
 					.setName(hab)
+					.addButton((button) =>
+						button
+							.setIcon(this.plugin.settings.archivedHabits.includes(hab) ? "archive-x" : "archive")
+							.setDisabled(this.plugin.settings.habits.filter((ha) => !this.plugin.settings.archivedHabits.includes(ha)).length >= 5 && this.plugin.settings.archivedHabits.includes(hab))
+							.onClick(async () => {
+								if(this.plugin.settings.archivedHabits.includes(hab)){
+									this.plugin.settings.archivedHabits = this.plugin.settings.archivedHabits.filter((h) => h != hab)
+								} else {
+									this.plugin.settings.archivedHabits.push(hab)
+								}
+								await this.plugin.saveSettings();
+								this.plugin.app.workspace.trigger("daily-tracker:habits-updated");
+								this.display();
+							}))
 					.addButton((button) =>
 						button
 							.setIcon("trash")

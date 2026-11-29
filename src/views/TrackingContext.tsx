@@ -82,7 +82,8 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 					const habits = newLogs[today].habits;
 					const newHabits: Record<string, { completed: boolean, archived: boolean | string } | boolean> = {};
 					for (const h of plugin.settings.habits) {
-						newHabits[h] = typeof habits[h] == "boolean" ? (habits[h] ?? false) : ({ completed: habits[h]?.completed ?? false, archived: false});
+						const archived = plugin.settings.archivedHabits.includes(h);
+						newHabits[h] = typeof habits[h] == "boolean" ? ({ completed: habits[h] ?? false, archived: archived}) : ({ completed: habits[h]?.completed ?? false, archived: archived});
 					}
 					newLogs[today] = { ...newLogs[today], habits: newHabits };
 				}
