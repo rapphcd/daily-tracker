@@ -1,9 +1,10 @@
 import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
 import StatsModal from "../modal";
+import {getStreakForHabit} from "../utils/streaks";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog, app, plugin} = useTracking();
+	const {saveTodayLog, selectedLog, app, plugin, logs} = useTracking();
 
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
@@ -61,7 +62,7 @@ function DailyRecap() {
 	}, [sleepStart, sleepEnd]);
 
 	useEffect(() => {
-		if(selectedLog?.sleep){
+		if (selectedLog?.sleep) {
 			setSleepEnd(selectedLog.sleep.end);
 			setSleepStart(selectedLog.sleep.start)
 		}
@@ -76,7 +77,7 @@ function DailyRecap() {
 			padding: "0 1rem 1.5rem 1rem"
 		}}>
 			{
-				selectedLog != undefined  && (
+				selectedLog != undefined && (
 					<div key={selectedLog.date}>
 						<h2 style={{
 							textAlign: "center",
@@ -88,8 +89,8 @@ function DailyRecap() {
 								marginBottom: "8px"
 							}}>Summary</h3>
 							<textarea name="summary" id="summary" rows={4} maxLength={400}
-							          defaultValue={selectedLog.summary}
-							          style={{
+									  defaultValue={selectedLog.summary}
+									  style={{
 										  width: "100%",
 										  height: "fit-content",
 										  resize: "none",
@@ -111,9 +112,10 @@ function DailyRecap() {
 									<h3 style={{
 										marginBottom: "8px"
 									}}>Mood</h3>
-									<input type="range" name="note" id="note" min={"1"} max={"5"} list={"values"} style={{ width: "100%" }} defaultValue={selectedLog.mood} onChange={(e) => {
+									<input type="range" name="note" id="note" min={"1"} max={"5"} list={"values"}
+									       style={{width: "100%"}} defaultValue={selectedLog.mood} onChange={(e) => {
 										const value = e.target.valueAsNumber;
-										if(value > 5 || value < 1) return;
+										if (value > 5 || value < 1) return;
 										type Mood = 1 | 2 | 3 | 4 | 5;
 										const val = value as Mood;
 										saveTodayLog({
@@ -121,7 +123,13 @@ function DailyRecap() {
 											mood: val
 										});
 									}}></input>
-									<div className="labels" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "start", padding: '0 0.30rem 0 0.5rem' }}>
+									<div className="labels" style={{
+										width: "100%",
+										display: "flex",
+										justifyContent: "space-between",
+										alignItems: "start",
+										padding: '0 0.30rem 0 0.5rem'
+									}}>
 										<span>☹️</span>
 										<span>😕</span>
 										<span>😐</span>
@@ -149,17 +157,19 @@ function DailyRecap() {
 													alignItems: "center"
 												}}>
 													<input id={habit} name={habit} type={"checkbox"}
-													       defaultChecked={selectedLog.habits[habit]} onChange={(e) => {
-														saveTodayLog({
-															...selectedLog,
-															habits: {
-																...selectedLog.habits,
-																[habit]: e.target.checked
-															}
-														});
-													}}/>
+														   defaultChecked={selectedLog.habits[habit]}
+													       onChange={(e) => {
+															   if (selectedLog.habits[habit] == undefined) return;
+															   saveTodayLog({
+																   ...selectedLog,
+																   habits: {
+																	   ...selectedLog.habits,
+																	   [habit]: e.target.checked
+																   }
+															   });
+														   }}/>
 													<label
-														htmlFor={habit}>{habit.charAt(0).toUpperCase() + habit.slice(1)}</label>
+														htmlFor={habit}>{habit.charAt(0).toUpperCase() + habit.slice(1) + `${getStreakForHabit(logs, habit) > 0 ? ` 🔥${getStreakForHabit(logs, habit)}` : ""}`}</label>
 												</div>
 											))
 										}
@@ -191,7 +201,7 @@ function DailyRecap() {
 									<button onClick={() => {
 										if (selectedLog == undefined) return;
 
-										if (selectedLog.workTime-0.5 < 0) return;
+										if (selectedLog.workTime - 0.5 < 0) return;
 
 										saveTodayLog({
 											...selectedLog,
@@ -207,11 +217,11 @@ function DailyRecap() {
 										backgroundColor: "var(--background-primary)",
 										textAlign: "center"
 									}} type="number" name="worktime" id="worktime" min={0} step={0.5} max={24}
-									       value={selectedLog.workTime} onChange={(e) => handleWorkTimeChange(e)}/>
+										   value={selectedLog.workTime} onChange={(e) => handleWorkTimeChange(e)}/>
 									<button onClick={() => {
 										if (selectedLog == undefined) return;
 
-										if (selectedLog.workTime+0.5 > 24) return;
+										if (selectedLog.workTime + 0.5 > 24) return;
 
 										saveTodayLog({
 											...selectedLog,
@@ -234,7 +244,8 @@ function DailyRecap() {
 										<h3 style={{
 											marginBottom: "10px",
 											textWrap: "nowrap"
-										}}>Sleep ({Math.floor(selectedLog.sleep.time / 60)}h{(selectedLog.sleep.time % 60) != 0 ? ` ${selectedLog.sleep.time % 60}m` : ""})</h3>
+										}}>Sleep
+											({Math.floor(selectedLog.sleep.time / 60)}h{(selectedLog.sleep.time % 60) != 0 ? ` ${selectedLog.sleep.time % 60}m` : ""})</h3>
 										<div className={"settings-item-control"} style={{
 											display: "grid",
 											width: "fit-content",
@@ -280,7 +291,8 @@ function DailyRecap() {
 				marginTop: "20px",
 			}} onClick={() => {
 				new StatsModal(app, plugin).open();
-			}}>Open statistics</button>
+			}}>Open statistics
+			</button>
 		</div>
 	)
 }
