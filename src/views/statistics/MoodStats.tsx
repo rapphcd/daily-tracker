@@ -38,7 +38,7 @@ function MoodStats() {
 				"5": 0,
 				days: 0
 			};
-			for (const key of Object.keys(logs).slice(-30)) {
+			for (const key of Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-30)) {
 				const log = logs[key];
 				if (log == undefined || log.mood == undefined) continue;
 				const mood: "1" | "2" | "3" | "4" | "5" = `${log.mood}`;

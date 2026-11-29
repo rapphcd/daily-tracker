@@ -38,12 +38,9 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 
 	useEffect(() => {
 		if (!logs[todayDate]) {
-			const hab : Record<string, { completed: boolean, archived: boolean | string }> = {};
+			const hab : Record<string, boolean> = {};
 			for(const h of plugin.settings.habits){
-				hab[h] = {
-					completed: false,
-					archived: false
-				};
+				hab[h] = false
 			}
 			
 			setLogs(prev => {
@@ -60,12 +57,9 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 		if (!logs[date]) {
 			if(!create) return;
 			if(new Date(date) > new Date(todayDate)) return;
-			const hab : Record<string, { completed: boolean, archived: boolean | string }> = {};
+			const hab : Record<string, boolean> = {};
 			for(const h of plugin.settings.habits){
-				hab[h] = {
-					completed: false,
-					archived: false
-				};
+				hab[h] = false
 			}
 			const newLog : DailyLog = defaultLog(date, hab);
 			setLogs(prev => ({...prev, [date]: newLog}));
@@ -80,10 +74,9 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 				const today = new Date().toLocaleDateString("fr-CA");
 				if (newLogs[today]) {
 					const habits = newLogs[today].habits;
-					const newHabits: Record<string, { completed: boolean, archived: boolean | string } | boolean> = {};
-					for (const h of plugin.settings.habits) {
-						const archived = plugin.settings.archivedHabits.includes(h);
-						newHabits[h] = typeof habits[h] == "boolean" ? ({ completed: habits[h] ?? false, archived: archived}) : ({ completed: habits[h]?.completed ?? false, archived: archived});
+					const newHabits: Record<string, boolean> = {};
+					for (const h of plugin.settings.habits.filter((hab) => !plugin.settings.archivedHabits.includes(hab))) {
+						newHabits[h] = habits[h] ?? false
 					}
 					newLogs[today] = { ...newLogs[today], habits: newHabits };
 				}
@@ -136,6 +129,23 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 			setSelectedDate(today);
 		};
 
+		const checkHabitsIntegrity = () => {
+			setLogs(prev => {
+				const newLogs = { ...prev };
+				const today = new Date().toLocaleDateString("fr-CA");
+				if (newLogs[today]) {
+					const habits = newLogs[today].habits;
+					const newHabits: Record<string, boolean> = {};
+					for (const h of plugin.settings.habits.filter((hab) => !plugin.settings.archivedHabits.includes(hab))) {
+						newHabits[h] = habits[h] ?? false
+					}
+					newLogs[today] = { ...newLogs[today], habits: newHabits };
+				}
+				return newLogs;
+			});
+		};
+
+		checkHabitsIntegrity()
 		setupDayChange();
 
 		return () => {

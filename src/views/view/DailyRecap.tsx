@@ -1,6 +1,6 @@
 import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
-import StatsModal from "../modal";
+import StatsModal from "../StatsModal";
 import {getStreakForHabit} from "../utils/streaks";
 
 function DailyRecap() {
@@ -41,7 +41,19 @@ function DailyRecap() {
 			return parseInt(hours) * 60 + parseInt(mins);
 		}
 		const updateSleepTime = () => {
-			if (selectedLog == undefined || sleepStart == "" || sleepEnd == "") return;
+			if (selectedLog == undefined || sleepStart == "" || sleepEnd == "") {
+				if(selectedLog != undefined){
+					saveTodayLog({
+						...selectedLog,
+						sleep: {
+							start: sleepStart ?? "",
+							end: sleepEnd ?? "",
+							time: 0
+						}
+					});
+				}
+				return
+			}
 			const sleepStartMin = getMinutesTime(sleepStart);
 			const sleepEndMin = getMinutesTime(sleepEnd);
 
@@ -82,7 +94,7 @@ function DailyRecap() {
 							textAlign: "center",
 							padding: "1rem",
 							margin: "0"
-						}}>{new Date(selectedLog.date).toDateString()}</h2>
+						}}>{new Date(selectedLog.date).toLocaleDateString()}</h2>
 						<div>
 							<h3 style={{
 								marginBottom: "8px"
@@ -150,23 +162,20 @@ function DailyRecap() {
 										flexWrap: "wrap"
 									}}>
 										{
-											Object.keys(selectedLog.habits).filter((h) => selectedLog.habits[h] != undefined && (typeof selectedLog.habits[h] == "boolean" || (typeof selectedLog.habits[h] != "boolean" && !selectedLog.habits[h].archived))).map((habit) => (
+											Object.keys(selectedLog.habits).filter((h) => selectedLog.habits[h] != undefined).map((habit) => (
 												<div key={habit} style={{
 													display: "flex",
 													alignItems: "center"
 												}}>
 													<input id={habit} name={habit} type={"checkbox"}
-														   defaultChecked={typeof selectedLog.habits[habit] === "boolean" ? selectedLog.habits[habit] : selectedLog.habits[habit]?.completed}
+														   defaultChecked={selectedLog.habits[habit]}
 													       onChange={(e) => {
 															   if (selectedLog.habits[habit] == undefined) return;
 															   saveTodayLog({
 																   ...selectedLog,
 																   habits: {
 																	   ...selectedLog.habits,
-																	   [habit]: typeof selectedLog.habits[habit] === "boolean" ? e.target.checked : {
-																		   ...selectedLog.habits[habit],
-																		   completed: e.target.checked
-																	   }
+																	   [habit]: e.target.checked
 																   }
 															   });
 														   }}/>

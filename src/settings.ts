@@ -45,7 +45,7 @@ export class SettingsTab extends PluginSettingTab {
 					.setButtonText("Add habit")
 					.setDisabled(this.plugin.settings.habits.filter((hab) => !this.plugin.settings.archivedHabits.includes(hab)).length >= 5)
 					.onClick(async () => {
-						if(newHab == "" ) return;
+						if(newHab == "" || this.plugin.settings.habits.includes(newHab)) return;
 						this.plugin.settings.habits.push(newHab);
 						await this.plugin.saveSettings();
 						this.plugin.app.workspace.trigger("daily-tracker:habits-updated");

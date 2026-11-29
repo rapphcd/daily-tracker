@@ -15,9 +15,11 @@ function ModalStats() {
 	const [avgWork, setAvgWork] = useState(0);
 
 	function formatDuration(hoursFloat: number) {
-		const h = Math.floor(hoursFloat);
-		const m = Math.round((hoursFloat - h) * 60);
-		return `${h}h${m != 0 ? ` ${m}m` : ""}`;
+		const totalMinutes = Math.round(hoursFloat * 60);
+		const h = Math.floor(totalMinutes / 60);
+		const m = totalMinutes % 60;
+
+		return m === 0 ? `${h}h` : `${h}h ${m}m`;
 	}
 
 	useEffect(() => {
@@ -25,18 +27,21 @@ function ModalStats() {
 			const sleep: { nb: number, hr: number } = {nb: 0, hr: 0};
 			const work: { nb: number, hr: number } = {nb: 0, hr: 0};
 
-			for (const key of Object.keys(logs).slice(-30)) {
+			for (const key of Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-30)) {
 				const log = logs[key];
-				if (log == undefined || log.sleep == undefined) continue;
+				if (log == undefined) continue;
 
-				sleep.nb += 1;
-				sleep.hr += log.sleep.time / 60;
+				if(log.sleep != undefined){
+					sleep.nb += 1;
+					sleep.hr += log.sleep.time / 60;
+				}
 
 				work.nb += 1;
 				work.hr += log.workTime;
 			}
-			setAvgSleep(Math.round(1000 * (sleep.hr / sleep.nb)) / 1000)
-			setAvgWork(Math.round(1000 * (work.hr / work.nb)) / 1000);
+
+			setAvgSleep(Math.round(1000 * (sleep.hr / (sleep.nb > 0 ? sleep.nb : 1))) / 1000)
+			setAvgWork(Math.round(1000 * (work.hr / (work.nb > 0 ? work.nb : 1))) / 1000);
 		}
 
 		retrieveStats()

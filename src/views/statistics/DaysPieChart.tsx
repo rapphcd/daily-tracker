@@ -18,10 +18,20 @@ function DaysPieChart() {
 				gap: "5px"
 			}}>
 				{
-					Object.keys(logs).filter((a) => logs[a] != undefined && logs[a].sleep != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-4).map((k) => {
+					Object.keys(logs).filter((a) => logs[a] != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-4).map((k) => {
 						const log = logs[k];
-						if (log == undefined || log.sleep == undefined) return;
+						if (log == undefined) return;
 						const [m, j] = log.date.split("-").slice(1);
+
+						let otherTime = 0
+						if(log.sleep == undefined) {
+							otherTime = 24 - log.workTime;
+						} else {
+							otherTime = 24 - log.workTime - (log.sleep.time / 60)
+						}
+						if(otherTime < 0){
+							otherTime = 0
+						}
 						return (
 							<div key={log.date} style={{
 								display: "flex",
@@ -42,7 +52,7 @@ function DaysPieChart() {
 										data={[
 											{
 												name: "Sleep time",
-												value: log.sleep.time / 60,
+												value: (log.sleep != undefined ? log.sleep.time : 0) / 60,
 												fill: "#8884d8"
 											},
 											{
@@ -52,7 +62,7 @@ function DaysPieChart() {
 											},
 											{
 												name: "Other",
-												value: 24 - log.workTime - (log.sleep.time / 60),
+												value:  otherTime,
 												fill: "#FFBB28"
 											}
 										]}

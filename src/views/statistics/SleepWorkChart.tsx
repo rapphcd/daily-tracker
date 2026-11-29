@@ -2,7 +2,7 @@ import {Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis} from "recha
 import {useTracking} from "../TrackingContext";
 
 function SleepWorkChart() {
-	const { logs, setActiveLog} = useTracking();
+	const { logs} = useTracking();
 
 	return (
 		<BarChart
@@ -19,7 +19,7 @@ function SleepWorkChart() {
 						worktime: log.workTime
 					}
 				}
-				return {name: `${j}/${m}`, sleeptime: 0, worktime: 0};
+				return {name: `${j}/${m}`, sleeptime: 0, worktime: log.workTime};
 			})}
 			margin={{
 				top: 5,
@@ -37,13 +37,9 @@ function SleepWorkChart() {
 			}}/>
 			<Legend/>
 			<Bar dataKey="sleeptime" fill="#8884d8"
-				 activeBar={{fill: '#8884d8', stroke: 'black'}} onClick={(b) => {
-				if (b.name != undefined) setActiveLog(b.name, false);
-			}} radius={[3, 3, 0, 0]}/>
+				 activeBar={{fill: '#8884d8', stroke: 'black'}} radius={[3, 3, 0, 0]}/>
 			<Bar dataKey="worktime" fill="#82ca9d"
-				 activeBar={{fill: '#82ca9d', stroke: 'black'}} onClick={(b) => {
-				if (b.name != undefined) setActiveLog(b.name, false);
-			}} radius={[3, 3, 0, 0]}/>
+				 activeBar={{fill: '#82ca9d', stroke: 'black'}} radius={[3, 3, 0, 0]}/>
 		</BarChart>
 	)
 }

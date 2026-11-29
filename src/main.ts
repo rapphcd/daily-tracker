@@ -6,7 +6,7 @@ import {
 	DailyTrackerSettings, SettingsTab
 } from './settings';
 import TrackingView, {TRACKING_VIEW} from "./views/view";
-import StatsModal from "./views/modal";
+import StatsModal from "./views/StatsModal";
 
 export default class DailyTracker extends Plugin {
 	settings!: DailyTrackerSettings;

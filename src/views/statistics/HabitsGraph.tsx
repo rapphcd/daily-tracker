@@ -6,20 +6,20 @@ const letters = ["A", "B", "C", "D", "E"]
 
 function HabitsGraph() {
 	const [data, setData] = useState<{ habit: string, A: number, B: number, letter: string }[]>([]);
-	const { logs } = useTracking();
+	const { logs, plugin } = useTracking();
 
 	useEffect(() => {
 		const retrieveStats = () => {
 			const prov: Record<string, { times: number, completed: number }> = {};
 
-			for (const key of Object.keys(logs).slice(-30)) {
+			for (const key of Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-30)) {
 				const log = logs[key];
-				if (log == undefined || log.sleep == undefined) continue;
+				if (log == undefined) continue;
 
 				for (const k of Object.keys(log.habits)) {
 					const habit = log.habits[k];
 
-					if (habit == undefined || (typeof habit !== "boolean" && habit.archived)) continue;
+					if (habit == undefined || plugin.settings.archivedHabits.includes(k)) continue;
 
 					let regist = prov[k]
 
@@ -30,10 +30,7 @@ function HabitsGraph() {
 					regist.times += 1;
 
 
-					if(typeof habit === "boolean" && habit){
-						regist.completed += 1;
-					}
-					if (typeof habit !== "boolean" && habit.completed) {
+					if(habit){
 						regist.completed += 1;
 					}
 
