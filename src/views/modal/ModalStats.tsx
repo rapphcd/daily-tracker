@@ -49,139 +49,54 @@ function ModalStats() {
 
 	return (
 		<div>
-			{
-				selectedLog != undefined && (
-					<div style={{
-						height: "100%",
-						width: '100%',
-						display: "flex",
-						flexDirection: "column",
-						gap: "10px"
-					}}>
-						<h2 style={{
-							textAlign: "center",
-							padding: "0 1rem 0.5rem 1rem",
-							margin: "0"
-						}}>Statistics (30d)</h2>
-						<div className={"statCont"} style={{
-							display: "flex",
-							flexDirection: Platform.isMobile ? "column" : "row",
-							flexWrap: "nowrap",
-							gap: "10px"
-						}}>
-							<div  style={{
-								width: '100%',
-								flex: "1",
-								display: "flex",
-								flexDirection: "column",
-								justifyContent: "space-between",
-								gap: "10px"
-							}}>
-								<div style={{
-									backgroundColor: "var(--background-secondary)",
-									borderRadius: "var(--radius-l)",
-									padding: "1rem",
-									width: '100%',
-									flex: "1",
-									display: "flex",
-									flexDirection: "column",
-									justifyContent: "space-between"
-								}}>
-									<div style={{height: "fit-content"}}>
-										<h3 style={{
-											textAlign: "center",
-											padding: "0 1rem 0 1rem",
-											margin: "0",
-											marginBottom: "10px"
-										}}>Averages</h3>
-										<div style={{
-											display: "flex",
-											justifyContent: "space-around",
-											alignItems: "start",
-											gap: "10px"
-										}}>
-											<div>
-												<p style={{fontSize: "20px", margin: "0"}}>{formatDuration(avgSleep)}</p>
-												<p style={{fontSize: "8px", marginTop: "0"}}>Avg. Sleep</p>
-											</div>
-											<div>
-												<p style={{fontSize: "20px", margin: "0"}}>{formatDuration(avgWork)}</p>
-												<p style={{fontSize: "8px", marginTop: "0"}}>Avg. Work</p>
-											</div>
+			{selectedLog != undefined && (
+				<div className="daily-tracker-stats">
+					<h2 className="daily-tracker-stats-title">Statistics (30d)</h2>
+					<div className={Platform.isMobile
+						? "statCont daily-tracker-stats-columns daily-tracker-stats-mobile"
+						: "statCont daily-tracker-stats-columns"}
+					>
+						<div className="daily-tracker-stats-overview">
+							<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
+								<div className="daily-tracker-stats-averages">
+									<h3 className="daily-tracker-stats-heading">Averages</h3>
+									<div className="daily-tracker-average-values">
+										<div>
+											<p className="daily-tracker-average-value">{formatDuration(avgSleep)}</p>
+											<p className="daily-tracker-average-label">Avg. Sleep</p>
+										</div>
+										<div>
+											<p className="daily-tracker-average-value">{formatDuration(avgWork)}</p>
+											<p className="daily-tracker-average-label">Avg. Work</p>
 										</div>
 									</div>
-									<div style={{
-										height: "fit-content",
-										display: "flex",
-										justifyContent: "center",
-										alignItems: "center"
-									}}>
-										<SleepWorkChart/>
-									</div>
 								</div>
-								<div style={{
-									backgroundColor: "var(--background-secondary)",
-									borderRadius: "var(--radius-l)",
-									padding: "1rem",
-									width: '100%',
-									flex: "1",
-									display: "flex",
-									flexDirection: "column",
-									justifyContent: "space-between"
-								}}>
-									<MoodStats/>
+								<div className="daily-tracker-sleep-work-chart">
+									<SleepWorkChart />
 								</div>
 							</div>
-							<div style={{
-								display: "flex",
-								flexDirection: "column",
-								gap: "10px"
-							}}>
-								<div style={{
-									backgroundColor: "var(--background-secondary)",
-									borderRadius: "var(--radius-l)",
-									padding: "0.5rem",
-									width: '100%',
-									flex: "1",
-								}}>
-									<HabitsGraph/>
-								</div>
-								<div style={{
-									backgroundColor: "var(--background-secondary)",
-									borderRadius: "var(--radius-l)",
-									padding: "1rem",
-									width: "100%"
-								}}>
-									<h3 style={{
-										textAlign: "center",
-										padding: "0 1rem 0 1rem",
-										margin: "0",
-										marginBottom: "10px"
-									}}>Last days</h3>
-									<DaysPieChart/>
-								</div>
+							<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
+								<MoodStats />
 							</div>
 						</div>
-						<div style={{
-							backgroundColor: "var(--background-secondary)",
-							borderRadius: "var(--radius-l)",
-							padding: "0.5rem",
-							width: '100%',
-							flex: "1",
-						}}>
-							<h3 style={{
-								textAlign: "center",
-								padding: "0 1rem 0 1rem",
-								margin: "0",
-								marginBottom: "10px"
-							}}>Mood evolution</h3>
-							<MoodEvolution/>
+						<div className="daily-tracker-stats-breakdown">
+							<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+								<HabitsGraph />
+							</div>
+							<div className="daily-tracker-stats-card">
+								<h3 className="daily-tracker-stats-heading">Last days</h3>
+								<DaysPieChart />
+							</div>
 						</div>
 					</div>
-				)
-			}
+					<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+						<h3 className="daily-tracker-stats-heading">Mood evolution</h3>
+						<MoodEvolution />
+					</div>
+				</div>
+			)}
 		</div>
-	)
+	);
 }
 
 export default ModalStats;
