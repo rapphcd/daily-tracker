@@ -1,51 +1,22 @@
 import {useTracking} from "../TrackingContext";
 import {
-	Bar,
-	BarChart,
-	CartesianGrid,
-	Legend, Pie, PieChart, PolarAngleAxis,
-	PolarGrid, PolarRadiusAxis, Radar,
-	RadarChart,
-	Tooltip,
-	XAxis,
-	YAxis
+	Pie, PieChart
 } from "recharts";
 import {useEffect, useState} from "react";
 import {Platform} from "obsidian";
+import SleepWorkChart from "../statistics/SleepWorkChart";
+import MoodStats from "../statistics/MoodStats";
+import HabitsGraph from "../statistics/HabitsGraph";
 
-const letters = ["A", "B", "C", "D", "E"]
-
-const moodEmojis = {
-	"1": "☹️",
-	"2": "😕",
-	"3": "😐",
-	"4": "😀",
-	"5": "😁",
-}
 
 const legend = ["Sleep time", "Work time", "Other"]
 const colors = ["#8884d8", "#82ca9d", "#FFBB28"]
 
 function ModalStats() {
-	const {selectedLog, logs, setActiveLog} = useTracking();
+	const {selectedLog, logs} = useTracking();
 	const [avgSleep, setAvgSleep] = useState(0);
 	const [avgWork, setAvgWork] = useState(0);
-	const [data, setData] = useState<{ habit: string, A: number, B: number, letter: string }[]>([]);
-	const [moodStats, setMoodStats] = useState<{
-		1: number,
-		2: number,
-		3: number,
-		4: number,
-		5: number,
-		days: number
-	}>({
-		"1": 0,
-		"2": 0,
-		"3": 0,
-		"4": 0,
-		"5": 0,
-		days: 0
-	});
+
 
 	function formatDuration(hoursFloat: number) {
 		const h = Math.floor(hoursFloat);
@@ -55,9 +26,9 @@ function ModalStats() {
 
 	useEffect(() => {
 		const retrieveStats = () => {
-			const prov: Record<string, { times: number, completed: number }> = {};
 			const sleep: { nb: number, hr: number } = {nb: 0, hr: 0};
 			const work: { nb: number, hr: number } = {nb: 0, hr: 0};
+
 			for (const key of Object.keys(logs).slice(-30)) {
 				const log = logs[key];
 				if (log == undefined || log.sleep == undefined) continue;
@@ -67,69 +38,13 @@ function ModalStats() {
 
 				work.nb += 1;
 				work.hr += log.workTime;
-
-				for (const k of Object.keys(log.habits)) {
-					const habit = log.habits[k];
-					if (habit == undefined) continue;
-					let regist = prov[k]
-					if (regist == undefined) {
-						regist = {times: 0, completed: 0}
-					}
-					regist.times += 1;
-					if (habit) {
-						regist.completed += 1;
-					}
-					prov[k] = regist;
-				}
 			}
 			setAvgSleep(Math.round(1000 * (sleep.hr / sleep.nb)) / 1000)
 			setAvgWork(Math.round(1000 * (work.hr / work.nb)) / 1000);
-			return prov;
-		}
-		const getFormattedStats = () => {
-			const stats = retrieveStats();
-			const formatted: { habit: string, A: number, B: number, letter: string }[] = [];
-			let idx = 0;
-			for (const k of Object.keys(stats)) {
-				const stat = stats[k];
-				const lett = letters[idx];
-				if (stat == undefined) continue;
-				formatted.push({
-					habit: k,
-					A: stat.times,
-					B: stat.completed,
-					letter: lett != undefined ? lett : "A"
-				});
-				idx += 1;
-			}
-			return formatted;
-		}
-		const calculateMoodStats = () => {
-			const stats = {
-				"1": 0,
-				"2": 0,
-				"3": 0,
-				"4": 0,
-				"5": 0,
-				days: 0
-			};
-			for (const key of Object.keys(logs).slice(-30)) {
-				const log = logs[key];
-				if (log == undefined || log.mood == undefined) continue;
-				const mood: "1" | "2" | "3" | "4" | "5" = `${log.mood}`;
-				stats[mood] += 1;
-				stats.days += 1;
-			}
-			for (const key of Object.keys(stats) as (keyof typeof stats)[]) {
-				if (key == "days") continue;
-				stats[key] = (stats[key] / stats.days) * 100 | 0;
-			}
-			setMoodStats(stats);
 		}
 
-		calculateMoodStats();
-		setData(getFormattedStats());
-	}, [logs]);
+		retrieveStats()
+	}, [logs])
 
 	return (
 		<div>
@@ -200,46 +115,7 @@ function ModalStats() {
 										justifyContent: "center",
 										alignItems: "center"
 									}}>
-										<BarChart
-											style={{width: '100%', height: "fit-content", aspectRatio: 0.8}}
-											responsive
-											data={Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
-												const log = logs[k];
-												if (log == undefined) return undefined;
-												const [m, j] = log.date.split("-").slice(1);
-												if (log.sleep != undefined) {
-													return {
-														name: `${j}/${m}`,
-														sleeptime: Math.round((log.sleep.time / 60) * 100) / 100,
-														worktime: log.workTime
-													}
-												}
-												return {name: `${j}/${m}`, sleeptime: 0, worktime: 0};
-											})}
-											margin={{
-												top: 5,
-												right: 0,
-												left: 0,
-												bottom: 5,
-											}}
-										>
-											<CartesianGrid strokeDasharray="3 3"/>
-											<XAxis dataKey="name"/>
-											<YAxis width="auto"/>
-											<Tooltip labelStyle={{color: 'var(--text-normal)'}} contentStyle={{
-												backgroundColor: 'var(--background-primary)',
-												borderColor: 'var(--background-modifier-border)'
-											}}/>
-											<Legend/>
-											<Bar dataKey="sleeptime" fill="#8884d8"
-											     activeBar={{fill: '#8884d8', stroke: 'black'}} onClick={(b) => {
-												if (b.name != undefined) setActiveLog(b.name, false);
-											}} radius={[3, 3, 0, 0]}/>
-											<Bar dataKey="worktime" fill="#82ca9d"
-											     activeBar={{fill: '#82ca9d', stroke: 'black'}} onClick={(b) => {
-												if (b.name != undefined) setActiveLog(b.name, false);
-											}} radius={[3, 3, 0, 0]}/>
-										</BarChart>
+										<SleepWorkChart/>
 									</div>
 								</div>
 								<div style={{
@@ -252,29 +128,7 @@ function ModalStats() {
 									flexDirection: "column",
 									justifyContent: "space-between"
 								}}>
-									<div style={{
-										flex: "1",
-										height: "100%",
-										display: "flex",
-										flexDirection: "column",
-										justifyContent: "center",
-										alignItems: "center",
-										gap: "0.5rem"
-									}}>
-										{
-											moodStats.days > 0 && (Object.keys(moodStats) as (keyof typeof moodStats)[]).filter((k) => k != "days").map((k) => (
-												<div key={k} style={{
-													display: "flex",
-													justifyContent: "center",
-													alignItems: "center",
-													gap: "0.5rem"
-												}}>
-													<div>{moodEmojis[k]}</div>
-													<div>{moodStats[k]}%</div>
-												</div>
-											))
-										}
-									</div>
+									<MoodStats/>
 								</div>
 							</div>
 							<div style={{
@@ -289,52 +143,7 @@ function ModalStats() {
 									width: '100%',
 									flex: "1",
 								}}>
-									{
-										data.length >= 3 ? (
-											<RadarChart
-												style={{width: '100%', height: "100%", aspectRatio: 1.2}}
-												responsive
-												outerRadius="70%"
-												data={data}
-											>
-												<PolarGrid/>
-												<PolarAngleAxis dataKey="habit" tickFormatter={(value: string) => {
-													const item = data.find((v) => v.habit == value);
-													return item ? item.letter : value;
-												}}/>
-												<Legend
-													content={() => (
-														<div style={{
-															display: 'flex',
-															justifyContent: 'center',
-															gap: '5px',
-															marginTop: '5px',
-															flexWrap: "wrap"
-														}}>
-															{data.map((item, index) => (
-																<div key={index} style={{fontSize: '10px'}}>
-																	<strong>{item.letter}</strong>: {item.habit}
-																</div>
-															))}
-														</div>
-													)}
-												/>
-												<PolarRadiusAxis/>
-												<Radar name="n" dataKey="B" stroke="#8884d8" fill="#8884d8"
-												       fillOpacity={0.6}/>
-											</RadarChart>
-										) : (
-											<div style={{
-												width: '100%',
-												height: '100%',
-												display: "flex",
-												justifyContent: "center",
-												alignItems: "center"
-											}}>
-												<h3>Habits graph unavailable.</h3>
-											</div>
-										)
-									}
+									<HabitsGraph/>
 								</div>
 								<div style={{
 									backgroundColor: "var(--background-secondary)",

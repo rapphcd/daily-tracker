@@ -278,7 +278,7 @@ function DailyRecap() {
 			}
 			<button onClick={() => {
 				new StatsModal(app, plugin).open();
-			}}>Statistics</button>
+			}}>Open statistics</button>
 		</div>
 	)
 }
