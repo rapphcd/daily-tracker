@@ -1,8 +1,9 @@
 import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
+import StatsModal from "../modal";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog} = useTracking();
+	const {saveTodayLog, selectedLog, app, plugin} = useTracking();
 
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
@@ -275,6 +276,9 @@ function DailyRecap() {
 					</div>
 				)
 			}
+			<button onClick={() => {
+				new StatsModal(app, plugin).open();
+			}}>Statistics</button>
 		</div>
 	)
 }

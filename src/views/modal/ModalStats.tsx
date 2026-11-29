@@ -12,7 +12,6 @@ import {
 } from "recharts";
 import {useEffect, useState} from "react";
 import {Platform} from "obsidian";
-import stats from "../view/Stats";
 
 const letters = ["A", "B", "C", "D", "E"]
 
@@ -263,7 +262,7 @@ function ModalStats() {
 										gap: "0.5rem"
 									}}>
 										{
-											moodStats.days > 0 && (Object.keys(moodStats) as (keyof typeof stats)[]).filter((k) => k != "days").map((k) => (
+											moodStats.days > 0 && (Object.keys(moodStats) as (keyof typeof moodStats)[]).filter((k) => k != "days").map((k) => (
 												<div key={k} style={{
 													display: "flex",
 													justifyContent: "center",

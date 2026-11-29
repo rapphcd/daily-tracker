@@ -1,5 +1,4 @@
 import DailyRecap from "./DailyRecap";
-import Stats from "./Stats";
 import MonthRecap from "./MonthRecap";
 import {setIcon} from "obsidian";
 import {useEffect, useRef} from "react";
@@ -39,7 +38,6 @@ export function ReactView(){
 				flexDirection: "column",
 				gap: "0.5rem"
 			}}>
-				<Stats></Stats>
 				<MonthRecap></MonthRecap>
 			</div>
 		</div>
