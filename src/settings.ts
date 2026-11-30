@@ -5,13 +5,15 @@ import DailyTracker from "./main";
 export interface DailyTrackerSettings {
 	habits: string[];
 	logs: Logs,
-	archivedHabits: string[]
+	archivedHabits: string[],
+	streaks: boolean
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	habits: ["Lire", "Sport", "Détente"],
 	archivedHabits: [],
-	logs: {}
+	logs: {},
+	streaks: true
 };
 
 export class SettingsTab extends PluginSettingTab {
@@ -82,5 +84,16 @@ export class SettingsTab extends PluginSettingTab {
 							}));
 			}
 		}
+
+		new Setting(containerEl)
+			.setName("Habit streaks")
+			.setDesc("Enable/disable habits streaks")
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.streaks)
+					.onChange((v) => {
+						this.plugin.settings.streaks = v;
+						this.display();
+					}));
 	}
 }

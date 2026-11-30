@@ -1,10 +1,8 @@
 import {useTracking} from "../TrackingContext";
 import {getStreakForHabit} from "../utils/streaks";
 
-
 function HabitsFields() {
 	const {selectedLog, saveTodayLog, plugin, logs} = useTracking();
-
 	if (selectedLog == undefined) return <div></div>;
 
 	return (
@@ -12,7 +10,10 @@ function HabitsFields() {
 			<h3 className="daily-tracker-field-heading">Habits</h3>
 			<div className="daily-tracker-habits">
 				{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).map((habit) => {
-					const streak = getStreakForHabit(logs, habit);
+					let streak = 0;
+					if(plugin.settings.streaks){
+						streak = getStreakForHabit(logs, habit);
+					}
 
 					return (
 						<div key={habit} className="daily-tracker-habit truncate">
