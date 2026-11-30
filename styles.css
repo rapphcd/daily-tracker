@@ -125,7 +125,8 @@
 .daily-tracker-stats-overview,
 .daily-tracker-stats-breakdown {
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
+	flex-wrap: wrap;
 	gap: 10px;
 }
 
@@ -142,7 +143,9 @@
 
 .daily-tracker-stats-columns {
 	display: flex;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
+	align-items: center;
+	width: 100%;
 	gap: 10px;
 }
 

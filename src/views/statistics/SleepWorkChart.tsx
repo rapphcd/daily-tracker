@@ -9,7 +9,7 @@ function SleepWorkChart({ logs } : Props) {
 
 	return (
 		<BarChart
-			style={{width: '100%', height: "fit-content", aspectRatio: 0.8}}
+			style={{width: '100%', height: "fit-content", maxHeight: "30rem", minWidth: "10rem", aspectRatio: 0.8}}
 			responsive
 			data={Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
 				const log = logs[k];

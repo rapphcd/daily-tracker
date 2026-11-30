@@ -71,7 +71,7 @@ function HabitsGraph({ logs, archived } : Props) {
 			{
 				data.length >= 3 ? (
 					<RadarChart
-						style={{width: '100%', height: "100%", aspectRatio: 1.2}}
+						style={{width: '100%', height: "100%", minWidth: "10rem", aspectRatio: 1.2}}
 						responsive
 						outerRadius="70%"
 						data={data}

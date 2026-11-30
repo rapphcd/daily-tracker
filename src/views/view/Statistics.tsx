@@ -12,7 +12,7 @@ interface Props {
 	archived: string[]
 }
 
-function ModalStats({ logs, archived } : Props) {
+function Statistics({ logs, archived } : Props) {
 	const [avgSleep, setAvgSleep] = useState(0);
 	const [avgWork, setAvgWork] = useState(0);
 
@@ -57,7 +57,7 @@ function ModalStats({ logs, archived } : Props) {
 					? "statCont daily-tracker-stats-columns daily-tracker-stats-mobile"
 					: "statCont daily-tracker-stats-columns"}
 				>
-					<div className="daily-tracker-stats-overview">
+					<div className="daily-tracker-stats-breakdown">
 						<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
 							<div className="daily-tracker-stats-averages">
 								<h3 className="daily-tracker-stats-heading">Averages</h3>
@@ -79,8 +79,6 @@ function ModalStats({ logs, archived } : Props) {
 						<div className="daily-tracker-stats-card daily-tracker-stats-overview-card">
 							<MoodStats logs={logs} />
 						</div>
-					</div>
-					<div className="daily-tracker-stats-breakdown">
 						<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
 							<HabitsGraph logs={logs} archived={archived}/>
 						</div>
@@ -99,4 +97,4 @@ function ModalStats({ logs, archived } : Props) {
 	);
 }
 
-export default ModalStats;
+export default Statistics;

@@ -8,7 +8,7 @@ interface Props {
 function MoodEvolution({ logs } : Props) {
 	return (
 		<LineChart
-			style={{width: '100%', aspectRatio: 1.618, maxWidth: 800, margin: 'auto'}} responsive compact={false}
+			style={{width: '100%', aspectRatio: 1.618, minWidth: "10rem", margin: 'auto'}} responsive compact={false}
 			data={Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
 				const log = logs[k];
 				if (log == undefined) return undefined;

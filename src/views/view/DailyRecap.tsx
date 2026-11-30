@@ -1,11 +1,10 @@
 import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
-import StatsModal from "../StatsModal";
 import {getStreakForHabit} from "../utils/streaks";
 import SleepFields from "./SleepFields";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog, app, plugin, logs} = useTracking();
+	const {saveTodayLog, selectedLog, plugin, logs} = useTracking();
 
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
@@ -221,7 +220,7 @@ function DailyRecap() {
 				</div>
 			)}
 			<button className="daily-tracker-open-stats" onClick={() => {
-				new StatsModal(app, plugin).open();
+				plugin.activateStatsView().catch(() => {})
 			}}>Open statistics</button>
 		</div>
 	);
