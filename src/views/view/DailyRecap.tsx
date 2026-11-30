@@ -7,6 +7,7 @@ import HabitsFields from "./HabitsFields";
 import WorkField from "./WorkField";
 import {setIcon} from "obsidian";
 import EnergyField from "./EnergyField";
+import CustomTrackersFields from "./CustomTrackersFields";
 
 function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin} = useTracking();
@@ -109,6 +110,7 @@ function DailyRecap() {
 						}}></button>
 					</div>
 					<SummaryFields/>
+					<CustomTrackersFields/>
 					{selectedLog.mood != undefined && (<MoodField/>)}
 					{selectedLog.energy != undefined && (<EnergyField/>)}
 					<div className={"daily-tracker-bento-row"}>

@@ -13,9 +13,46 @@ export type DailyLog = {
 	} | undefined;
 	mood: 1 | 2 | 3 | 4 | 5 | undefined;
 	energy: 1 | 2 | 3 | 4 | 5 | undefined;
+	customTrackers: CustomTracker[]
 }
 
 export type Logs = Record<string, DailyLog>
+
+export type CustomTracker = {
+	name: string,
+	color: string,
+	tracker: DurationTracker | TextTracker | NumberTracker | CheckTracker | RateTracker
+}
+
+export type DurationTracker = {
+	type: "duration",
+	goal: number,
+	value: number
+}
+
+export type TextTracker = {
+	type: "text",
+	goal: string,
+	value: string
+}
+
+export type NumberTracker = {
+	type: "number"
+	goal: number,
+	value: number
+}
+
+export type CheckTracker = {
+	type: "check"
+	goal: boolean,
+	value: boolean
+}
+
+export type RateTracker = {
+	type: "rate",
+	goal: number,
+	value: number
+}
 
 declare module "obsidian" {
 	interface Workspace {

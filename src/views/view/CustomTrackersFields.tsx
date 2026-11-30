@@ -1,0 +1,55 @@
+import {useTracking} from "../TrackingContext";
+import NumberTrackerInput from "./custom-trackers/NumberTrackerInput";
+
+function HabitsFields() {
+	const {selectedLog} = useTracking();
+	if (selectedLog == undefined) return <div></div>;
+
+	return (
+		<div className={"daily-tracker-recap-subcard"}>
+			<h3 className="daily-tracker-field-heading">Custom Trackers</h3>
+			<div className="daily-tracker-habits">
+				{selectedLog.customTrackers.map((tracker) => {
+					let toReturn = <div></div>;
+					switch (tracker.tracker.type) {
+						case "number":
+							toReturn = <NumberTrackerInput name={tracker.name} color={tracker.color}
+														   tracker={tracker.tracker}/>;
+							break;
+						case "duration":
+							toReturn = <NumberTrackerInput name={tracker.name} color={tracker.color}
+													   tracker={tracker.tracker}/>;
+							break;
+						case "check":
+							break;
+						case "text":
+							break;
+						case "rate":
+							break;
+						default:
+							break;
+					}
+					return (
+						<div key={tracker.name}>
+							<label htmlFor={`tracker-${tracker.name}`} className={"truncate"} style={{
+								minWidth: "0",
+								display: "flex",
+								gap: "2"
+							}}>
+								<span style={{
+									height: "1rem",
+									width: "1rem",
+									borderRadius: "100%",
+									backgroundColor: tracker.color
+								}}></span><span>{tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
+							</label>
+							{toReturn}
+						</div>
+					)
+				})}
+			</div>
+		</div>
+	)
+}
+
+export default HabitsFields;
