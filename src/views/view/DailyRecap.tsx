@@ -2,6 +2,8 @@ import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
 import {getStreakForHabit} from "../utils/streaks";
 import SleepFields from "./SleepFields";
+import SummaryFields from "./SummaryFields";
+import MoodField from "./MoodField";
 
 function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin, logs} = useTracking();
@@ -85,57 +87,9 @@ function DailyRecap() {
 			{selectedLog != undefined && (
 				<div key={selectedLog.date}>
 					<h2 className="daily-tracker-recap-date">{new Date(selectedLog.date).toLocaleDateString()}</h2>
-					<div>
-						<h3 className="daily-tracker-field-heading">Summary</h3>
-						<textarea
-							className="daily-tracker-summary"
-							name="summary"
-							id="summary"
-							rows={4}
-							maxLength={400}
-							defaultValue={selectedLog.summary}
-							onChange={(e) => {
-								saveTodayLog({
-									...selectedLog,
-									summary: e.target.value
-								});
-							}}
-						/>
-					</div>
+					<SummaryFields/>
 					{selectedLog.mood != undefined && (
-						<div>
-							<h3 className="daily-tracker-field-heading">Mood</h3>
-							<input
-								className="daily-tracker-mood"
-								style={{
-									width: "100%"
-								}}
-								type="range"
-								name="note"
-								id="note"
-								min="1"
-								max="5"
-								list="values"
-								defaultValue={selectedLog.mood}
-								onChange={(e) => {
-									const value = e.target.valueAsNumber;
-									if (value > 5 || value < 1) return;
-									type Mood = 1 | 2 | 3 | 4 | 5;
-									const val = value as Mood;
-									saveTodayLog({
-										...selectedLog,
-										mood: val
-									});
-								}}
-							/>
-							<div className="labels daily-tracker-mood-labels">
-								<span>☹️</span>
-								<span>😕</span>
-								<span>😐</span>
-								<span>😀</span>
-								<span>😁</span>
-							</div>
-						</div>
+						<MoodField/>
 					)}
 					{Object.keys(selectedLog.habits).length > 0 && (
 						<div>

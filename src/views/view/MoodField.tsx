@@ -1,0 +1,45 @@
+import {useTracking} from "../TrackingContext";
+
+function MoodField() {
+	const {selectedLog, saveTodayLog} = useTracking();
+
+	if (selectedLog == undefined) return <div></div>;
+
+	return (
+		<div>
+			<h3 className="daily-tracker-field-heading">Mood</h3>
+			<input
+				className="daily-tracker-mood"
+				style={{
+					width: "100%"
+				}}
+				type="range"
+				name="note"
+				id="note"
+				min="1"
+				max="5"
+				list="values"
+				defaultValue={selectedLog.mood}
+				onChange={(e) => {
+					const value = e.target.valueAsNumber;
+					if (value > 5 || value < 1) return;
+					type Mood = 1 | 2 | 3 | 4 | 5;
+					const val = value as Mood;
+					saveTodayLog({
+						...selectedLog,
+						mood: val
+					});
+				}}
+			/>
+			<div className="labels daily-tracker-mood-labels">
+				<span>☹️</span>
+				<span>😕</span>
+				<span>😐</span>
+				<span>😀</span>
+				<span>😁</span>
+			</div>
+		</div>
+	)
+}
+
+export default MoodField;

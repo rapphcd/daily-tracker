@@ -1,5 +1,8 @@
+export type Tag = "" | "study" | "work" | "rest" | "holiday"
+
 export type DailyLog = {
 	date: string;
+	tag: Tag |undefined;
 	summary: string;
 	habits: Record<string, boolean>;
 	workTime: number;
