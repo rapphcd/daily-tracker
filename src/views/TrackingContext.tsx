@@ -5,7 +5,7 @@ import {
 import DailyTracker from "../main";
 import {DailyLog, Logs} from "../types";
 import {App} from "obsidian";
-import {defaultLog} from "./utils/logs";
+import {buildHabits, defaultLog} from "./utils/logs";
 
 interface TrackingContextType {
 	plugin: DailyTracker,
@@ -36,32 +36,18 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 
 	const selectedLog = logs[selectedDate];
 
-	useEffect(() => {
-		if (!logs[todayDate]) {
-			const hab : Record<string, boolean> = {};
-			for(const h of plugin.settings.habits){
-				hab[h] = false
-			}
-			
-			setLogs(prev => {
-				return {...prev, [todayDate]: defaultLog(todayDate, hab)}
-			});
-		}
-	}, [todayDate, logs, plugin.settings.habits]);
-
-	const saveTodayLog = (today: DailyLog) => {
-		setLogs((prev) => ({...prev, [today.date]: { ...today }}));
+	const saveLog = (log: DailyLog) => {
+		setLogs((prev) => ({...prev, [log.date]: { ...log }}));
 	};
 
 	const setActiveLog = (date: string, create: boolean) => {
 		if (!logs[date]) {
 			if(!create) return;
 			if(new Date(date) > new Date(todayDate)) return;
-			const hab : Record<string, boolean> = {};
-			for(const h of plugin.settings.habits){
-				hab[h] = false
-			}
-			const newLog : DailyLog = defaultLog(date, hab);
+
+			const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits);
+
+			const newLog : DailyLog = defaultLog(date, habits);
 			setLogs(prev => ({...prev, [date]: newLog}));
 		}
 		setSelectedDate(date);
@@ -71,24 +57,24 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 		const handleHabitsChange = () => {
 			setLogs(prev => {
 				const newLogs = { ...prev };
-				const today = new Date().toLocaleDateString("fr-CA");
-				if (newLogs[today]) {
-					const habits = newLogs[today].habits;
-					const newHabits: Record<string, boolean> = {};
-					for (const h of plugin.settings.habits.filter((hab) => !plugin.settings.archivedHabits.includes(hab))) {
-						newHabits[h] = habits[h] ?? false
-					}
-					newLogs[today] = { ...newLogs[today], habits: newHabits };
+				const log = newLogs[todayDate];
+				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits);
+
+				if (!log) {
+					return {...newLogs, [todayDate]: defaultLog(todayDate, habits)}
 				}
-				return newLogs;
+
+				return {...newLogs, [todayDate]: {...log, habits: habits}}
 			});
 		};
+
+		handleHabitsChange();
 
 		const eventRef = app.workspace.on("daily-tracker:habits-updated", handleHabitsChange);
 		return () => {
 			app.workspace.offref(eventRef);
 		};
-	}, [app.workspace, plugin.settings.habits]);
+	}, [app.workspace, plugin, todayDate]);
 
 	useEffect(() => {
 		if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
@@ -123,29 +109,13 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 				setupDayChange();
 			}, msToSwitch);
 		};
+
 		const handleDayChange = () => {
 			const today = new Date().toLocaleDateString("fr-CA");
 			setTodayDate(today);
 			setSelectedDate(today);
 		};
 
-		const checkHabitsIntegrity = () => {
-			setLogs(prev => {
-				const newLogs = { ...prev };
-				const today = new Date().toLocaleDateString("fr-CA");
-				if (newLogs[today]) {
-					const habits = newLogs[today].habits;
-					const newHabits: Record<string, boolean> = {};
-					for (const h of plugin.settings.habits.filter((hab) => !plugin.settings.archivedHabits.includes(hab))) {
-						newHabits[h] = habits[h] ?? false
-					}
-					newLogs[today] = { ...newLogs[today], habits: newHabits };
-				}
-				return newLogs;
-			});
-		};
-
-		checkHabitsIntegrity()
 		setupDayChange();
 
 		return () => {
@@ -160,7 +130,7 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 		selectedDate,
 		logs,
 		setLogs,
-		saveTodayLog,
+		saveTodayLog: saveLog,
 		setActiveLog,
 		app
 	};
