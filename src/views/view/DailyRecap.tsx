@@ -4,6 +4,7 @@ import SleepFields from "./SleepFields";
 import SummaryFields from "./SummaryFields";
 import MoodField from "./MoodField";
 import HabitsFields from "./HabitsFields";
+import WorkField from "./WorkField";
 
 function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin} = useTracking();
@@ -95,40 +96,7 @@ function DailyRecap() {
 						<HabitsFields/>
 					)}
 					<div className="daily-tracker-durations">
-						<div className="daily-tracker-work">
-							<h3 className="daily-tracker-duration-heading">Work time</h3>
-							<div className="daily-tracker-work-controls">
-								<button onClick={() => {
-									if (selectedLog == undefined) return;
-									if (selectedLog.workTime - 0.5 < 0) return;
-
-									saveTodayLog({
-										...selectedLog,
-										workTime: selectedLog.workTime - 0.5
-									});
-								}}>-</button>
-								<input
-									className="daily-tracker-work-input"
-									type="number"
-									name="worktime"
-									id="worktime"
-									min={0}
-									step={0.5}
-									max={24}
-									value={selectedLog.workTime}
-									onChange={handleWorkTimeChange}
-								/>
-								<button onClick={() => {
-									if (selectedLog == undefined) return;
-									if (selectedLog.workTime + 0.5 > 24) return;
-
-									saveTodayLog({
-										...selectedLog,
-										workTime: selectedLog.workTime + 0.5
-									});
-								}}>+</button>
-							</div>
-						</div>
+						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
 						{selectedLog.sleep != undefined && (
 							<SleepFields
 								start={sleepStart}
