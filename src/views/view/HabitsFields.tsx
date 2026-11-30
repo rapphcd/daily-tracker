@@ -32,7 +32,9 @@ function HabitsFields() {
 									});
 								}}
 							/>
-							<label htmlFor={habit} className={"truncate"}>
+							<label htmlFor={habit} className={"truncate"} style={{
+								maxWidth: "100%"
+							}}>
 								{streak > 0 && `${streak}🔥 `}{habit.charAt(0).toUpperCase() + habit.slice(1)}
 							</label>
 						</div>

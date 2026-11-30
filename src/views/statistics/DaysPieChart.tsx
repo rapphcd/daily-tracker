@@ -2,6 +2,7 @@ import {
 	Pie, PieChart
 } from "recharts";
 import {Logs} from "../../types";
+import {useEffect, useState} from "react";
 
 const legend = ["Sleep time", "Work time", "Other"]
 const colors = ["#8884d8", "#82ca9d", "#FFBB28"]
@@ -11,6 +12,13 @@ interface Props {
 }
 
 function DaysPieChart({ logs} : Props) {
+	const [data, setData] = useState<string[]>([])
+
+	useEffect(() => {
+		setData(Object.keys(logs).filter((a) => logs[a] != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7))
+	}, [])
+
+	if (data.length == 0) return null;
 
 	return (
 		<>
@@ -21,7 +29,7 @@ function DaysPieChart({ logs} : Props) {
 				gap: "5px"
 			}}>
 				{
-					Object.keys(logs).filter((a) => logs[a] != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
+					data.map((k) => {
 						const log = logs[k];
 						if (log == undefined) return;
 						const [m, j] = log.date.split("-").slice(1);

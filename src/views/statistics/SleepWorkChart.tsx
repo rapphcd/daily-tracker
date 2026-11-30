@@ -1,29 +1,37 @@
 import {Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis} from "recharts";
 import {Logs} from "../../types";
+import {useEffect, useState} from "react";
 
 interface Props {
 	logs: Logs
 }
 
 function SleepWorkChart({ logs } : Props) {
+	const [data, setData] = useState<({name: string, sleeptime: number, worktime: number} | undefined)[]>()
+
+	useEffect(() => {
+		setData(Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
+			const log = logs[k];
+			if (log == undefined) return undefined;
+			const [m, j] = log.date.split("-").slice(1);
+			if (log.sleep != undefined) {
+				return {
+					name: `${j}/${m}`,
+					sleeptime: Math.round((log.sleep.time / 60) * 100) / 100,
+					worktime: log.workTime
+				}
+			}
+			return {name: `${j}/${m}`, sleeptime: 0, worktime: log.workTime};
+		}))
+	}, [])
+
+	if (data === undefined) return null;
 
 	return (
 		<BarChart
 			style={{width: '100%', height: "fit-content", maxHeight: "30rem", minWidth: "10rem", aspectRatio: 0.8}}
 			responsive
-			data={Object.keys(logs).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
-				const log = logs[k];
-				if (log == undefined) return undefined;
-				const [m, j] = log.date.split("-").slice(1);
-				if (log.sleep != undefined) {
-					return {
-						name: `${j}/${m}`,
-						sleeptime: Math.round((log.sleep.time / 60) * 100) / 100,
-						worktime: log.workTime
-					}
-				}
-				return {name: `${j}/${m}`, sleeptime: 0, worktime: log.workTime};
-			})}
+			data={data}
 			margin={{
 				top: 5,
 				right: 0,

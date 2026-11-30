@@ -39,11 +39,9 @@ export default class TrackingView extends ItemView {
 	async onOpen() {
 		this.root = createRoot(this.contentEl);
 		this.root.render(
-			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem}>
-					<ReactView />
-				</TrackingContext>
-			</StrictMode>
+			<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem}>
+				<ReactView />
+			</TrackingContext>
 		);
 	}
 

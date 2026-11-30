@@ -6,6 +6,7 @@ import HabitsGraph from "../statistics/HabitsGraph";
 import DaysPieChart from "../statistics/DaysPieChart";
 import MoodEvolution from "../statistics/MoodEvolution";
 import {Logs} from "../../types";
+import SleepVS from "../statistics/SleepVS";
 
 interface Props {
 	logs: Logs,
@@ -90,9 +91,21 @@ function Statistics({ logs, archived } : Props) {
 						</div>
 					</div>
 				</div>
-				<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
-					<h3 className="daily-tracker-stats-heading">Mood evolution</h3>
-					<MoodEvolution logs={logs} />
+				<div style={{
+					width: "100%",
+					display: "flex",
+					flexDirection: "column",
+					gap: "1rem"
+				}}>
+					<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+						<h3 className="daily-tracker-stats-heading">Mood evolution</h3>
+						<MoodEvolution logs={logs} />
+					</div>
+
+					<div className="daily-tracker-stats-card daily-tracker-stats-compact-card">
+						<h3 className="daily-tracker-stats-heading">Sleep VS</h3>
+						<SleepVS logs={logs} />
+					</div>
 				</div>
 			</div>
 		</div>
