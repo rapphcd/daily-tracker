@@ -27,7 +27,9 @@ export type CustomTracker = {
 export type DurationTracker = {
 	type: "duration",
 	goal: number,
-	value: number
+	value: number,
+	unit: string,
+	step: number
 }
 
 export type TextTracker = {
@@ -39,7 +41,9 @@ export type TextTracker = {
 export type NumberTracker = {
 	type: "number"
 	goal: number,
-	value: number
+	value: number,
+	unit: string,
+	step: 1
 }
 
 export type CheckTracker = {

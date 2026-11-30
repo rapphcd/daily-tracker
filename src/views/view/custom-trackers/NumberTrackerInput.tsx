@@ -13,6 +13,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 	return (
 		<div style={{
 			display: "flex",
+			alignItems: "center",
 			width: "100%",
 			gap: "0.5rem"
 		}}>
@@ -22,7 +23,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
 						name,
 						color,
-						tracker: {...tracker, value: tracker.value-1}
+						tracker: {...tracker, value: tracker.value-tracker.step}
 					}]
 				});
 			}}>-</button>
@@ -34,6 +35,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 					minWidth: 0
 				}}
 				name={name}
+				step={tracker.step}
 				type={"number"}
 				value={tracker.value}
 				max={tracker.goal}
@@ -48,13 +50,14 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 					});
 				}}
 			/>
+			<p>{tracker.unit}</p>
 			<button disabled={tracker.value == tracker.goal} onClick={() => {
 				saveTodayLog({
 					...selectedLog,
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
 						name,
 						color,
-						tracker: {...tracker, value: tracker.value+1}
+						tracker: {...tracker, value: tracker.value+tracker.step}
 					}]
 				});
 			}}>+</button>
