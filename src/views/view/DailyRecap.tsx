@@ -110,7 +110,6 @@ function DailyRecap() {
 						}}></button>
 					</div>
 					<SummaryFields/>
-					<CustomTrackersFields/>
 					{selectedLog.mood != undefined && (<MoodField/>)}
 					{selectedLog.energy != undefined && (<EnergyField/>)}
 					<div className={"daily-tracker-bento-row"}>
@@ -130,6 +129,7 @@ function DailyRecap() {
 					<div className="daily-tracker-durations">
 						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
 					</div>
+					<CustomTrackersFields/>
 					<button className="daily-tracker-open-stats" onClick={() => {
 						plugin.activateStatsView().catch(() => {})
 					}}>Open statistics</button>

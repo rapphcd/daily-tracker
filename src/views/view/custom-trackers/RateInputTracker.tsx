@@ -1,4 +1,4 @@
-import {DurationTracker, NumberTracker, RateTracker} from "../../../types";
+import {RateTracker} from "../../../types";
 import {useTracking} from "../../TrackingContext";
 
 interface Props {

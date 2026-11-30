@@ -2,6 +2,7 @@ import {useTracking} from "../TrackingContext";
 import NumberTrackerInput from "./custom-trackers/NumberTrackerInput";
 import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 import RateInputTracker from "./custom-trackers/RateInputTracker";
+import TextInputTracker from "./custom-trackers/TextInputTracker";
 
 function HabitsFields() {
 	const {selectedLog} = useTracking();
@@ -11,7 +12,7 @@ function HabitsFields() {
 		<div className={"daily-tracker-recap-subcard"}>
 			<h3 className="daily-tracker-field-heading">Custom Trackers</h3>
 			<div className="daily-tracker-habits">
-				{selectedLog.customTrackers.map((tracker) => {
+				{selectedLog.customTrackers.sort((a, b) => a.name < b.name ? -1 : 1).map((tracker) => {
 					let toReturn = <div></div>;
 					switch (tracker.tracker.type) {
 						case "number":
@@ -27,12 +28,12 @@ function HabitsFields() {
 														  tracker={tracker.tracker}/>;
 							break;
 						case "text":
+							toReturn = <TextInputTracker name={tracker.name} color={tracker.color}
+														 tracker={tracker.tracker}/>;
 							break;
 						case "rate":
 							toReturn = <RateInputTracker name={tracker.name} color={tracker.color}
 														 tracker={tracker.tracker}/>;
-							break;
-						default:
 							break;
 					}
 					return (

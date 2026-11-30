@@ -32,7 +32,7 @@ export type DurationTracker = {
 
 export type TextTracker = {
 	type: "text",
-	goal: string,
+	goal: number,
 	value: string
 }
 
