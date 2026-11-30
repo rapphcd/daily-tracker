@@ -1,5 +1,6 @@
 import {useTracking} from "../TrackingContext";
 import NumberTrackerInput from "./custom-trackers/NumberTrackerInput";
+import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 
 function HabitsFields() {
 	const {selectedLog} = useTracking();
@@ -21,6 +22,8 @@ function HabitsFields() {
 													   tracker={tracker.tracker}/>;
 							break;
 						case "check":
+							toReturn = <CheckTrackerInput name={tracker.name} color={tracker.color}
+														  tracker={tracker.tracker}/>;
 							break;
 						case "text":
 							break;
