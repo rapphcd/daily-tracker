@@ -178,8 +178,9 @@
 }
 
 .daily-tracker-stats-card {
-	background-color: var(--background-secondary);
+	background-color: var(--background-primary);
 	border-radius: var(--radius-l);
+	border: 2px solid var(--background-modifier-border);
 	padding: 1rem;
 }
 

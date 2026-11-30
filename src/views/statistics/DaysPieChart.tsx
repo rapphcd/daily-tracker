@@ -21,7 +21,7 @@ function DaysPieChart({ logs} : Props) {
 				gap: "5px"
 			}}>
 				{
-					Object.keys(logs).filter((a) => logs[a] != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-4).map((k) => {
+					Object.keys(logs).filter((a) => logs[a] != undefined).sort((a, b) => new Date(a) > new Date(b) ? 1 : -1).slice(-7).map((k) => {
 						const log = logs[k];
 						if (log == undefined) return;
 						const [m, j] = log.date.split("-").slice(1);

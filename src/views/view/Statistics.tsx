@@ -50,7 +50,9 @@ function Statistics({ logs, archived } : Props) {
 	}, [logs])
 
 	return (
-		<div>
+		<div style={{
+			width: "100%"
+		}}>
 			<div className="daily-tracker-stats">
 				<h2 className="daily-tracker-stats-title">Statistics (30d)</h2>
 				<div className={Platform.isMobile

@@ -15,7 +15,7 @@ function HabitsFields() {
 					const streak = getStreakForHabit(logs, habit);
 
 					return (
-						<div key={habit} className="daily-tracker-habit">
+						<div key={habit} className="daily-tracker-habit truncate">
 							<input
 								id={habit}
 								name={habit}
@@ -32,9 +32,7 @@ function HabitsFields() {
 									});
 								}}
 							/>
-							<label htmlFor={habit} className={"truncate"} style={{
-								maxWidth: "7rem"
-							}}>
+							<label htmlFor={habit} className={"truncate"}>
 								{streak > 0 && `${streak}🔥 `}{habit.charAt(0).toUpperCase() + habit.slice(1)}
 							</label>
 						</div>
