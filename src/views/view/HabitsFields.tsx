@@ -11,12 +11,15 @@ function HabitsFields() {
 			<div className="daily-tracker-habits">
 				{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).map((habit) => {
 					let streak = 0;
-					if(plugin.settings.streaks){
+					if (plugin.settings.streaks) {
 						streak = getStreakForHabit(logs, habit);
 					}
 
 					return (
-						<div key={habit} className="daily-tracker-habit truncate">
+						<div key={habit} className="daily-tracker-habit" style={{
+							display: "flex",
+							width: "100%"
+						}}>
 							<input
 								id={habit}
 								name={habit}
@@ -34,7 +37,8 @@ function HabitsFields() {
 								}}
 							/>
 							<label htmlFor={habit} className={"truncate"} style={{
-								maxWidth: "100%"
+								minWidth: "0",
+								display: "block"
 							}}>
 								{streak > 0 && `${streak}🔥 `}{habit.charAt(0).toUpperCase() + habit.slice(1)}
 							</label>
