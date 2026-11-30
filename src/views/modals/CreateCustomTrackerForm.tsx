@@ -2,12 +2,14 @@ import DailyTracker from "../../main";
 import {useEffect, useState} from "react";
 import {CustomTrackerType, DurationTracker, NumberTracker, RateTracker, TextTracker} from "../../types";
 import NumberForm from "./custom-trackers-form/NumberForm";
+import {Modal} from "obsidian";
 
 interface Props {
-	plugin: DailyTracker
+	plugin: DailyTracker,
+	modal: Modal
 }
 
-function CreateCustomTrackerForm({ plugin }: Props) {
+function CreateCustomTrackerForm({ plugin, modal }: Props) {
 	const [draftTrackerInfos, setDraftTrackerInfos] = useState<{
 		name: string,
 		color: string,
@@ -65,7 +67,33 @@ function CreateCustomTrackerForm({ plugin }: Props) {
 				gap: "1rem"
 			}} onSubmit={(e) => {
 				e.preventDefault();
+				if(plugin.settings.customTrackers.map((t) => t.name).includes(draftTrackerInfos.name)) return;
 
+
+				if(["number", "duration", "rate"].includes(draftTrackerInfos.type)){
+					plugin.settings.customTrackers.push({
+						name: draftTrackerInfos.name,
+						color: draftTrackerInfos.color,
+						tracker: {...draftNumberTracker}
+					});
+				} else if(draftTrackerInfos.type == "text"){
+					plugin.settings.customTrackers.push({
+						name: draftTrackerInfos.name,
+						color: draftTrackerInfos.color,
+						tracker: {...draftTextTracker}
+					});
+				} else {
+					plugin.settings.customTrackers.push({
+						name: draftTrackerInfos.name,
+						color: draftTrackerInfos.color,
+						tracker: {
+							type: "check",
+							goal: true,
+							value: false
+						}
+					});
+				}
+				return modal.close();
 			}}>
 				<div style={{
 					display: "flex",

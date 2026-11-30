@@ -13,3 +13,20 @@ export const buildHabits = (habits : string[], archived : string[], previous : R
 
 	return builtHabits
 }
+
+export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = []) : CustomTracker[] => {
+	const builtTrackers : CustomTracker[] = [];
+
+	for( const tracker of trackers){
+		const previousTracker = previous.find((t) => t.name == tracker.name);
+		if(previousTracker){
+			builtTrackers.push(previousTracker)
+		} else {
+
+			builtTrackers.push(tracker)
+		}
+	}
+
+	return trackers
+}
+

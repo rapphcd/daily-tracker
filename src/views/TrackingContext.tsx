@@ -5,7 +5,7 @@ import {
 import DailyTracker from "../main";
 import {DailyLog, Logs} from "../types";
 import {App} from "obsidian";
-import {buildHabits, defaultLog} from "./utils/logs";
+import {buildHabits, buildTrackers, defaultLog} from "./utils/logs";
 
 interface TrackingContextType {
 	plugin: DailyTracker,
@@ -47,8 +47,9 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			if(new Date(date) > new Date(todayDate)) return;
 
 			const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits);
+			const trackers = buildTrackers([...plugin.settings.customTrackers]);
 
-			const newLog : DailyLog = defaultLog(date, habits, [...plugin.settings.customTrackers]);
+			const newLog : DailyLog = defaultLog(date, habits, [...trackers]);
 			setLogs(prev => ({...prev, [date]: newLog}));
 		}
 		setSelectedDate(date);
@@ -60,12 +61,13 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 				const newLogs = { ...prev };
 				const log = newLogs[todayDate];
 				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits);
+				const trackers = buildTrackers([...plugin.settings.customTrackers], log?.customTrackers);
 
 				if (!log) {
-					return {...newLogs, [todayDate]: defaultLog(todayDate, habits, [...plugin.settings.customTrackers])}
+					return {...newLogs, [todayDate]: defaultLog(todayDate, habits, [...trackers])}
 				}
 
-				return {...newLogs, [todayDate]: {...log, habits: habits}}
+				return {...newLogs, [todayDate]: {...log, habits: habits, customTrackers: trackers}}
 			});
 		};
 

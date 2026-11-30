@@ -96,7 +96,6 @@ export class SettingsTab extends PluginSettingTab {
 					.setIcon("plus")
 					.onClick(async () => {
 						new CustomTrackerModal(this.app, this.plugin).open()
-						this.display();
 					}));
 
 		new Setting(containerEl)

@@ -18,12 +18,13 @@ export default class CustomTrackerModal extends Modal {
 		this.root = createRoot(contentEl);
 		this.root.render(
 			<StrictMode>
-				<CreateCustomTrackerForm plugin={this.plugin}/>
+				<CreateCustomTrackerForm plugin={this.plugin} modal={this}/>
 			</StrictMode>
 		);
 	}
 
 	onClose() {
+		this.plugin.app.workspace.trigger("daily-tracker:habits-updated");
 		this.root?.unmount();
 	}
 }
