@@ -8,7 +8,11 @@ interface Props {
 
 function NumberForm({ draftNumberTracker, setDraftNumberTracker} : Props) {
 	return (
-		<div>
+		<div style={{
+			display: "grid",
+			gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+			gap: "1rem"
+		}}>
 			{
 				draftNumberTracker.type != "rate" && (
 					<div className={"daily-tracker-custom-trackers-form-element"}>

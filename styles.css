@@ -289,6 +289,20 @@
 	gap: 0.5rem;
 }
 
+.daily-tracker-custom-trackers-form-element {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.daily-tracker-custom-trackers-form-element input,
+.daily-tracker-custom-trackers-form-element select {
+	width: 100%;
+}
+
 @container (max-width: 290px) {
 	.daily-tracker-bento-row {
 		grid-template-columns: minmax(0, 1fr);

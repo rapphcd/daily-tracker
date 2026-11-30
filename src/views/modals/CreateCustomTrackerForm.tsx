@@ -67,13 +67,20 @@ function CreateCustomTrackerForm({ plugin }: Props) {
 				e.preventDefault();
 
 			}}>
-				<div>
+				<div style={{
+					display: "flex",
+					justifyContent: "space-between",
+					alignItems: "center",
+					gap: "1rem"
+				}}>
 					<div className={"daily-tracker-custom-trackers-form-element"}>
 						<label htmlFor={"daily-tracker-custom-name"}>Name</label>
 						<input id={'daily-tracker-custom-name'} type="text" value={draftTrackerInfos.name}
 							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, name: e.target.value}))}/>
 					</div>
-					<div className={"daily-tracker-custom-trackers-form-element"}>
+					<div className={"daily-tracker-custom-trackers-form-element"} style={{
+						width: "fit-content"
+					}}>
 						<label htmlFor={"daily-tracker-custom-color"}>Color</label>
 						<input id={'daily-tracker-custom-color'} type="color" value={draftTrackerInfos.color}
 							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, color: e.target.value}))}/>
@@ -107,9 +114,15 @@ function CreateCustomTrackerForm({ plugin }: Props) {
 					draftTrackerInfos.type == "text" && (
 						<div className={"daily-tracker-custom-trackers-form-element"}>
 							<label htmlFor={"daily-tracker-custom-text-length"}>Length goal</label>
-							<input id={"daily-tracker-custom-text-length"} type="number" value={draftTextTracker.goal} max={399} onChange={(e) => {
-								setDraftTextTracker((p) => ({...p, goal: e.target.valueAsNumber}))
-							}}/>
+							<div style={{
+								display: "flex",
+								gap: "10px"
+							}}>
+								<input id={"daily-tracker-custom-text-length"} type="number" value={draftTextTracker.goal} max={399} onChange={(e) => {
+									setDraftTextTracker((p) => ({...p, goal: e.target.valueAsNumber}))
+								}}/>
+								<p>characters</p>
+							</div>
 						</div>
 					)
 				}
