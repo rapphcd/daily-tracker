@@ -48,7 +48,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 
 			const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits);
 
-			const newLog : DailyLog = defaultLog(date, habits);
+			const newLog : DailyLog = defaultLog(date, habits, [...plugin.settings.customTrackers]);
 			setLogs(prev => ({...prev, [date]: newLog}));
 		}
 		setSelectedDate(date);
@@ -62,7 +62,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits);
 
 				if (!log) {
-					return {...newLogs, [todayDate]: defaultLog(todayDate, habits)}
+					return {...newLogs, [todayDate]: defaultLog(todayDate, habits, [...plugin.settings.customTrackers])}
 				}
 
 				return {...newLogs, [todayDate]: {...log, habits: habits}}

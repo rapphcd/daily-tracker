@@ -18,6 +18,8 @@ export type DailyLog = {
 
 export type Logs = Record<string, DailyLog>
 
+export type CustomTrackerType = "text" | "duration" | "number" | "rate" | "check";
+
 export type CustomTracker = {
 	name: string,
 	color: string,

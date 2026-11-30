@@ -1,19 +1,22 @@
-import {Logs} from "./types";
+import {CustomTracker, Logs} from "./types";
 import {App, PluginSettingTab, Setting} from "obsidian";
 import DailyTracker from "./main";
+import CustomTrackerModal from "./views/CustomTrackerModal";
 
 export interface DailyTrackerSettings {
 	habits: string[];
 	logs: Logs,
 	archivedHabits: string[],
-	streaks: boolean
+	streaks: boolean,
+	customTrackers: CustomTracker[]
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	habits: ["Lire", "Sport", "Détente"],
 	archivedHabits: [],
 	logs: {},
-	streaks: true
+	streaks: true,
+	customTrackers: []
 };
 
 export class SettingsTab extends PluginSettingTab {
@@ -86,8 +89,19 @@ export class SettingsTab extends PluginSettingTab {
 		}
 
 		new Setting(containerEl)
+			.setName("Custom tracker")
+			.setDesc("Create a custom tracker.")
+			.addButton((button) =>
+				button
+					.setIcon("plus")
+					.onClick(async () => {
+						new CustomTrackerModal(this.app, this.plugin).open()
+						this.display();
+					}));
+
+		new Setting(containerEl)
 			.setName("Habit streaks")
-			.setDesc("Enable/disable habits streaks")
+			.setDesc("Enable/disable habits streaks.")
 			.addToggle((toggle) =>
 				toggle
 					.setValue(this.plugin.settings.streaks)

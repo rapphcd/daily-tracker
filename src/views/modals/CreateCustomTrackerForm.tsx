@@ -1,0 +1,122 @@
+import DailyTracker from "../../main";
+import {useEffect, useState} from "react";
+import {CustomTrackerType, DurationTracker, NumberTracker, RateTracker, TextTracker} from "../../types";
+import NumberForm from "./custom-trackers-form/NumberForm";
+
+interface Props {
+	plugin: DailyTracker
+}
+
+function CreateCustomTrackerForm({ plugin }: Props) {
+	const [draftTrackerInfos, setDraftTrackerInfos] = useState<{
+		name: string,
+		color: string,
+		type: CustomTrackerType
+	}>({color: "#000000", name: "", type: "check"});
+	const [draftNumberTracker, setDraftNumberTracker] = useState<NumberTracker | DurationTracker | RateTracker>({
+		goal: 0,
+		step: 1,
+		type: "number",
+		unit: "L",
+		value: 0
+	});
+	const [draftTextTracker, setDraftTextTracker] = useState<TextTracker>({
+		goal: 0,
+		type: "text",
+		value: ""
+	});
+
+	useEffect(() => {
+		const updateNumberType = () => {
+			if(draftTrackerInfos.type == "duration"){
+				setDraftNumberTracker({
+					goal: 1,
+					step: 0.5,
+					type: "duration",
+					unit: "hours",
+					value: 0
+				})
+			}
+			if(draftTrackerInfos.type == "rate"){
+				setDraftNumberTracker({
+					goal: 0,
+					type: "rate",
+					value: 0
+				})
+			}
+			if(draftTrackerInfos.type == "number"){
+				setDraftNumberTracker({
+					goal: 1,
+					step: 1,
+					type: "number",
+					unit: "L",
+					value: 0
+				})
+			}
+		}
+		updateNumberType()
+	}, [draftTrackerInfos]);
+
+	return (
+		<div>
+			<form style={{
+				display: "flex",
+				flexDirection: "column",
+				gap: "1rem"
+			}} onSubmit={(e) => {
+				e.preventDefault();
+
+			}}>
+				<div>
+					<div className={"daily-tracker-custom-trackers-form-element"}>
+						<label htmlFor={"daily-tracker-custom-name"}>Name</label>
+						<input id={'daily-tracker-custom-name'} type="text" value={draftTrackerInfos.name}
+							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, name: e.target.value}))}/>
+					</div>
+					<div className={"daily-tracker-custom-trackers-form-element"}>
+						<label htmlFor={"daily-tracker-custom-color"}>Color</label>
+						<input id={'daily-tracker-custom-color'} type="color" value={draftTrackerInfos.color}
+							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, color: e.target.value}))}/>
+					</div>
+				</div>
+				<div className={"daily-tracker-custom-trackers-form-element"}>
+					<label htmlFor={"daily-tracker-custom-type"}>Tracker type</label>
+					<select id={"daily-tracker-custom-type"} value={draftTrackerInfos.type} onChange={(e) => {
+						setDraftTrackerInfos((p) => ({
+							...p,
+							type: (e.target.value as CustomTrackerType)
+						}))
+					}}>
+						<option value={"check"}>Check</option>
+						<option value={"number"}>Number</option>
+						<option value={"duration"}>Duration</option>
+						<option value={"rate"}>Rate</option>
+						<option value={"text"}>Text</option>
+					</select>
+				</div>
+
+				{
+					["number", "duration", "rate"].includes(draftTrackerInfos.type) && (
+						<div>
+							<NumberForm draftNumberTracker={draftNumberTracker}
+							            setDraftNumberTracker={setDraftNumberTracker}/>
+						</div>
+					)
+				}
+				{
+					draftTrackerInfos.type == "text" && (
+						<div className={"daily-tracker-custom-trackers-form-element"}>
+							<label htmlFor={"daily-tracker-custom-text-length"}>Length goal</label>
+							<input id={"daily-tracker-custom-text-length"} type="number" value={draftTextTracker.goal} max={399} onChange={(e) => {
+								setDraftTextTracker((p) => ({...p, goal: e.target.valueAsNumber}))
+							}}/>
+						</div>
+					)
+				}
+				<button type="submit">T</button>
+			</form>
+		</div>
+	)
+}
+
+export default CreateCustomTrackerForm;

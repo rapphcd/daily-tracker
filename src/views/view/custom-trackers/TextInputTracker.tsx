@@ -18,6 +18,7 @@ function TextInputTracker({tracker, name, color}: Props) {
 			type={"text"}
 			defaultValue={tracker.value}
 			minLength={tracker.goal}
+			maxLength={400}
 			onChange={(e) => {
 				saveTodayLog({
 					...selectedLog,

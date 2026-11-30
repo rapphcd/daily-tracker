@@ -129,7 +129,9 @@ function DailyRecap() {
 					<div className="daily-tracker-durations">
 						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
 					</div>
-					<CustomTrackersFields/>
+					{
+						selectedLog.customTrackers && selectedLog.customTrackers.length > 0 && <CustomTrackersFields/>
+					}
 					<button className="daily-tracker-open-stats" onClick={() => {
 						plugin.activateStatsView().catch(() => {})
 					}}>Open statistics</button>
