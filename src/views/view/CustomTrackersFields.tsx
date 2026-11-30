@@ -1,6 +1,7 @@
 import {useTracking} from "../TrackingContext";
 import NumberTrackerInput from "./custom-trackers/NumberTrackerInput";
 import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
+import RateInputTracker from "./custom-trackers/RateInputTracker";
 
 function HabitsFields() {
 	const {selectedLog} = useTracking();
@@ -28,6 +29,8 @@ function HabitsFields() {
 						case "text":
 							break;
 						case "rate":
+							toReturn = <RateInputTracker name={tracker.name} color={tracker.color}
+														 tracker={tracker.tracker}/>;
 							break;
 						default:
 							break;
