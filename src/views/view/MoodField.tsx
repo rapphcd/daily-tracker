@@ -1,5 +1,7 @@
 import {useTracking} from "../TrackingContext";
 
+type Mood = 1 | 2 | 3 | 4 | 5;
+
 function MoodField() {
 	const {selectedLog, saveTodayLog} = useTracking();
 
@@ -23,7 +25,6 @@ function MoodField() {
 				onChange={(e) => {
 					const value = e.target.valueAsNumber;
 					if (value > 5 || value < 1) return;
-					type Mood = 1 | 2 | 3 | 4 | 5;
 					const val = value as Mood;
 					saveTodayLog({
 						...selectedLog,

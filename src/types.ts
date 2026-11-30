@@ -12,6 +12,7 @@ export type DailyLog = {
 		end: string
 	} | undefined;
 	mood: 1 | 2 | 3 | 4 | 5 | undefined;
+	energy: 1 | 2 | 3 | 4 | 5 | undefined;
 }
 
 export type Logs = Record<string, DailyLog>
