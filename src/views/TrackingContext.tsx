@@ -25,10 +25,11 @@ interface Props {
 	children: ReactNode,
 	plugin: DailyTracker,
 	saveLogs: (newLogs : Logs) => Promise<void>,
-	app: App
+	app: App,
+	statusBarItem: HTMLElement
 }
 
-function TrackingProvider({children, plugin, saveLogs, app}: Props) {
+function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Props) {
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
@@ -76,9 +77,23 @@ function TrackingProvider({children, plugin, saveLogs, app}: Props) {
 		};
 	}, [app.workspace, plugin, todayDate]);
 
+
 	useEffect(() => {
 		if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
-		
+
+
+		if(selectedLog != undefined){
+			const actvHabits = Object.keys(selectedLog.habits).filter((hab) => !plugin.settings.archivedHabits.includes(hab))
+			const val = actvHabits.map((hab) => selectedLog.habits[hab] ? 1 : 0).filter((hab) => hab == 1).length;
+
+			statusBarItem.empty()
+			statusBarItem.createEl("progress", {
+				attr: {
+					value: val,
+					max: actvHabits.length
+				}
+			});
+		}
 		saveTimeoutRef.current = window.setTimeout(() => {
 			saveLogs(logs).catch(() => {});
 		}, 1000);

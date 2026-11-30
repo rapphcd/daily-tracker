@@ -1,6 +1,5 @@
 import {createRoot, Root} from "react-dom/client";
 import {StrictMode} from "react";
-import TrackingContext from "./TrackingContext";
 import {App, Modal} from "obsidian";
 import DailyTracker from "../main";
 import {Logs} from "../types";

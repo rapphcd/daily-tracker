@@ -1,5 +1,6 @@
 export type DailyLog = {
 	date: string;
+	tag: string | undefined;
 	summary: string;
 	habits: Record<string, boolean>;
 	workTime: number;

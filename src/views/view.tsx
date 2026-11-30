@@ -11,10 +11,12 @@ export const TRACKING_VIEW = "tracking-views";
 export default class TrackingView extends ItemView {
 	plugin: DailyTracker;
 	root: Root | null = null;
+	statusBarItem : HTMLElement
 
 	constructor(leaf: WorkspaceLeaf, plugin: DailyTracker) {
 		super(leaf);
 		this.plugin = plugin;
+		this.statusBarItem = plugin.addStatusBarItem()
 	}
 
 	getViewType(): string {
@@ -38,7 +40,7 @@ export default class TrackingView extends ItemView {
 		this.root = createRoot(this.contentEl);
 		this.root.render(
 			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)}>
+				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem}>
 					<ReactView />
 				</TrackingContext>
 			</StrictMode>
@@ -46,6 +48,7 @@ export default class TrackingView extends ItemView {
 	}
 
 	async onClose() {
+		this.statusBarItem.detach()
 		this.root?.unmount();
 	}
 }
