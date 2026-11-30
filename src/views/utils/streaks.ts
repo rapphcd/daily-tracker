@@ -19,5 +19,5 @@ export const getStreakForHabit = (logs : Logs, habitId : string) => {
 		date.setDate(date.getDate() - 1);
 	}
 
-	return streak;
+	return streak-1;
 }

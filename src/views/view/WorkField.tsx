@@ -11,7 +11,7 @@ function WorkField({ handleWorkTimeChange } : Props) {
 	if (selectedLog == undefined) return <div></div>;
 
 	return (
-		<div className="daily-tracker-work">
+		<div className="daily-tracker-recap-subcard daily-tracker-work">
 			<h3 className="daily-tracker-duration-heading">Work time</h3>
 			<div className="daily-tracker-work-controls">
 				<button onClick={() => {

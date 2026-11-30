@@ -6,7 +6,7 @@ function MoodField() {
 	if (selectedLog == undefined) return <div></div>;
 
 	return (
-		<div>
+		<div className={"daily-tracker-recap-subcard"}>
 			<h3 className="daily-tracker-field-heading">Mood</h3>
 			<input
 				className="daily-tracker-mood"

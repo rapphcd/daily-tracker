@@ -1,16 +1,23 @@
-import {ChangeEvent, useEffect, useState} from "react";
+import {ChangeEvent, useEffect, useRef, useState} from "react";
 import {useTracking} from "../TrackingContext";
 import SleepFields from "./SleepFields";
 import SummaryFields from "./SummaryFields";
 import MoodField from "./MoodField";
 import HabitsFields from "./HabitsFields";
 import WorkField from "./WorkField";
+import {setIcon} from "obsidian";
 
 function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin} = useTracking();
-
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
+	const reloadIconRef = useRef<HTMLButtonElement>(null);
+
+	useEffect(() => {
+		if (reloadIconRef.current) {
+			setIcon(reloadIconRef.current, "refresh-cw");
+		}
+	}, []);
 
 	const handleWorkTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
 		if (selectedLog == undefined) return;
@@ -84,19 +91,28 @@ function DailyRecap() {
 	}, [selectedLog]);
 
 	return (
-		<div className="daily-tracker-recap">
+		<div>
 			{selectedLog != undefined && (
-				<div key={selectedLog.date}>
-					<h2 className="daily-tracker-recap-date">{new Date(selectedLog.date).toLocaleDateString()}</h2>
+				<div key={selectedLog.date} className={"daily-tracker-recap"}>
+					<div style={{
+						display: "flex",
+						justifyContent: "space-between"
+					}}>
+						<h1 style={{
+							marginBottom: "0",
+							marginTop: "0",
+							fontSize: "23px"
+						}}>Daily tracker - {new Date(selectedLog.date).toLocaleDateString()}</h1>
+						<button ref={reloadIconRef} onClick={() => {
+							window.location.reload();
+						}}></button>
+					</div>
 					<SummaryFields/>
-					{selectedLog.mood != undefined && (
-						<MoodField/>
-					)}
-					{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).length > 0 && (
-						<HabitsFields/>
-					)}
-					<div className="daily-tracker-durations">
-						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
+					{selectedLog.mood != undefined && (<MoodField/>)}
+					<div className={"daily-tracker-bento-row"}>
+						{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).length > 0 && (
+							<HabitsFields/>
+						)}
 						{selectedLog.sleep != undefined && (
 							<SleepFields
 								start={sleepStart}
@@ -107,11 +123,14 @@ function DailyRecap() {
 							/>
 						)}
 					</div>
+					<div className="daily-tracker-durations">
+						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
+					</div>
+					<button className="daily-tracker-open-stats" onClick={() => {
+						plugin.activateStatsView().catch(() => {})
+					}}>Open statistics</button>
 				</div>
 			)}
-			<button className="daily-tracker-open-stats" onClick={() => {
-				plugin.activateStatsView().catch(() => {})
-			}}>Open statistics</button>
 		</div>
 	);
 }

@@ -11,7 +11,9 @@ export default function SleepFields({start, end, duration, onStartChange, onEndC
 	const minutes = duration % 60;
 
 	return (
-		<div className="daily-tracker-sleep">
+		<div className="daily-tracker-recap-subcard daily-tracker-sleep" style={{
+			minHeight: "100%"
+		}}>
 			<h3 className="daily-tracker-duration-heading">
 				Sleep ({hours}h{minutes !== 0 ? ` ${minutes}m` : ""})
 			</h3>

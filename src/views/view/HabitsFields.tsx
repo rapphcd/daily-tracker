@@ -8,7 +8,7 @@ function HabitsFields() {
 	if (selectedLog == undefined) return <div></div>;
 
 	return (
-		<div>
+		<div className={"daily-tracker-recap-subcard"}>
 			<h3 className="daily-tracker-field-heading">Habits</h3>
 			<div className="daily-tracker-habits">
 				{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).map((habit) => {
@@ -32,9 +32,10 @@ function HabitsFields() {
 									});
 								}}
 							/>
-							<label htmlFor={habit}>
-								{habit.charAt(0).toUpperCase() + habit.slice(1)}
-								{streak > 0 && ` 🔥${streak}`}
+							<label htmlFor={habit} className={"truncate"} style={{
+								maxWidth: "7rem"
+							}}>
+								{streak > 0 && `${streak}🔥 `}{habit.charAt(0).toUpperCase() + habit.slice(1)}
 							</label>
 						</div>
 					);
