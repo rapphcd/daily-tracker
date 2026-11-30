@@ -7,6 +7,7 @@ import {
 } from './settings';
 import TrackingView, {TRACKING_VIEW} from "./views/TrackingView";
 import StatsView, {STATISTICS_VIEW} from "./views/StatsView";
+import {widgetPostProcessor} from "./views/widgetPostProcessor";
 
 export default class DailyTracker extends Plugin {
 	settings!: DailyTrackerSettings;
@@ -45,6 +46,10 @@ export default class DailyTracker extends Plugin {
 			callback: async () => {
 				await this.activateDailyView();
 			},
+		});
+
+		this.registerMarkdownPostProcessor((el, ctx) => {
+			widgetPostProcessor(el, ctx, this)
 		});
 
 		this.addSettingTab(new SettingsTab(this.app, this));
