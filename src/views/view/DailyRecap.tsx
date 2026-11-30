@@ -1,12 +1,12 @@
 import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
-import {getStreakForHabit} from "../utils/streaks";
 import SleepFields from "./SleepFields";
 import SummaryFields from "./SummaryFields";
 import MoodField from "./MoodField";
+import HabitsFields from "./HabitsFields";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog, plugin, logs} = useTracking();
+	const {saveTodayLog, selectedLog, plugin} = useTracking();
 
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
@@ -91,40 +91,8 @@ function DailyRecap() {
 					{selectedLog.mood != undefined && (
 						<MoodField/>
 					)}
-					{Object.keys(selectedLog.habits).length > 0 && (
-						<div>
-							<h3 className="daily-tracker-field-heading">Habits</h3>
-							<div className="daily-tracker-habits">
-								{Object.keys(selectedLog.habits).filter((h) => selectedLog.habits[h] != undefined).map((habit) => {
-									const streak = getStreakForHabit(logs, habit);
-
-									return (
-										<div key={habit} className="daily-tracker-habit">
-											<input
-												id={habit}
-												name={habit}
-												type="checkbox"
-												defaultChecked={selectedLog.habits[habit]}
-												onChange={(e) => {
-													if (selectedLog.habits[habit] == undefined) return;
-													saveTodayLog({
-														...selectedLog,
-														habits: {
-															...selectedLog.habits,
-															[habit]: e.target.checked
-														}
-													});
-												}}
-											/>
-											<label htmlFor={habit}>
-												{habit.charAt(0).toUpperCase() + habit.slice(1)}
-												{streak > 0 && ` 🔥${streak}`}
-											</label>
-										</div>
-									);
-								})}
-							</div>
-						</div>
+					{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).length > 0 && (
+						<HabitsFields/>
 					)}
 					<div className="daily-tracker-durations">
 						<div className="daily-tracker-work">
