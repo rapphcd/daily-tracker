@@ -4,6 +4,14 @@ import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 import RateInputTracker from "./custom-trackers/RateInputTracker";
 import TextInputTracker from "./custom-trackers/TextInputTracker";
 
+const priorities = {
+	check: 1,
+	number: 2,
+	duration: 3,
+	text: 4,
+	rate: 5,
+}
+
 function HabitsFields() {
 	const {selectedLog} = useTracking();
 	if (selectedLog == undefined) return <div></div>;
@@ -11,8 +19,8 @@ function HabitsFields() {
 	return (
 		<div className={"daily-tracker-recap-subcard"}>
 			<h3 className="daily-tracker-field-heading">Custom Trackers</h3>
-			<div className="daily-tracker-habits">
-				{selectedLog.customTrackers.sort((a, b) => a.name < b.name ? -1 : 1).map((tracker) => {
+			<div className="daily-tracker-custom-trackers-list">
+				{selectedLog.customTrackers.sort((a, b) => priorities[a.tracker.type] < priorities[b.tracker.type] ? -1 : 1).map((tracker) => {
 					let toReturn = <div></div>;
 					switch (tracker.tracker.type) {
 						case "number":
@@ -37,11 +45,11 @@ function HabitsFields() {
 							break;
 					}
 					return (
-						<div key={tracker.name}>
+						<div key={tracker.name} className={`daily-tracker-custom-tracker ${tracker.tracker.type == "check" ? "daily-tracker-custom-tracker-input-check" : ""}`}>
 							<label htmlFor={`tracker-${tracker.name}`} className={"truncate"} style={{
 								minWidth: "0",
 								display: "flex",
-								gap: "2"
+								gap: "10px"
 							}}>
 								<span style={{
 									height: "1rem",

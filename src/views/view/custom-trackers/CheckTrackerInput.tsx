@@ -13,6 +13,7 @@ function CheckTrackerInput({tracker, name, color}: Props) {
 	if (!selectedLog) return null;
 	return (
 		<input
+			className="daily-tracker-custom-tracker-input"
 			id={`tracker-${name}`}
 			name={name}
 			type={"checkbox"}

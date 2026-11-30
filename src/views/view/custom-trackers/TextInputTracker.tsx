@@ -12,11 +12,12 @@ function TextInputTracker({tracker, name, color}: Props) {
 	if (!selectedLog) return null;
 	return (
 		<input
+			className="daily-tracker-custom-tracker-input"
 			id={`tracker-${name}`}
 			name={name}
 			type={"text"}
 			defaultValue={tracker.value}
-			disabled={tracker.goal == tracker.value.length}
+			minLength={tracker.goal}
 			onChange={(e) => {
 				saveTodayLog({
 					...selectedLog,

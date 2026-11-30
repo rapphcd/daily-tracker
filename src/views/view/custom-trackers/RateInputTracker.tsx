@@ -11,9 +11,9 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 	const {selectedLog, saveTodayLog} = useTracking();
 	if (!selectedLog) return null;
 	return (
-		<div>
+		<div className="daily-tracker-custom-tracker-input">
 			<input
-				className="daily-tracker-mood"
+				className="daily-tracker-custom-tracker-input"
 				id={`tracker-${name}`}
 				style={{
 					width: "100%"

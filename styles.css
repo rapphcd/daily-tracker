@@ -250,6 +250,45 @@
 	overflow: hidden;
 }
 
+.daily-tracker-custom-trackers-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.daily-tracker-custom-tracker {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	justify-content: center;
+	align-items: start;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: start;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input-number {
+	display: flex;
+	justify-content: center;
+	align-items: start;
+	gap: 5px;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input-check {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: start;
+	align-items: center;
+	gap: 0.5rem;
+}
+
 @container (max-width: 290px) {
 	.daily-tracker-bento-row {
 		grid-template-columns: minmax(0, 1fr);
