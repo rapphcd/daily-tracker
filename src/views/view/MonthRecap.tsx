@@ -7,7 +7,7 @@ const daysNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function MonthRecap() {
 	const {logs, setActiveLog, selectedDate, plugin} = useTracking();
-	const [calendarMode, setCalendarMode] = useState<"mood" | "sleep" | "completion" | "energy">("energy")
+	const [calendarMode, setCalendarMode] = useState<"mood" | "sleep" | "completion" | "energy">("completion")
 
 	const [actDate, setActDate] = useState(new Date());
 
@@ -60,12 +60,51 @@ function MonthRecap() {
 				justifyContent: "center",
 				alignItems: "center"
 			}}>
+				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: "100%", gap: "1rem", marginTop: "1rem"}}>
+					<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: "fit-content", gap: "0.2rem"}}>
+						{
+							[0.25, 0.62, 1].map((c) => (
+								<div>
+									<div key={c} style={{
+										height: "1rem",
+										width: "1rem",
+										borderRadius: "var(--radius-s)",
+										backgroundColor: `rgba(100, 100, 100, ${c})`,
+									}}></div>
+									<span style={{
+										fontSize: "10px"
+									}}>{c == 0.25  && "less"}{c == 0.62 && "med"}{c == 1 && "more"}</span>
+								</div>
+							))
+						}
+					</div>
+					<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: "fit-content", gap: "0.5rem"}}>
+						<select value={calendarMode} onChange={(e) => {
+							setCalendarMode(e.target.value as "mood" | "sleep" | "completion" | "energy")
+						}}>
+							{
+								["mood", "sleep", "completion", "energy"].map((s) => (
+									<option key={s} value={s}>{s}</option>
+								))
+							}
+						</select>
+						<p>score</p>
+					</div>
+				</div>
+
+
+				<div style={{
+					width: "100%",
+					height: "1px",
+					margin: "0.5rem 0",
+					backgroundColor: "var(--background-modifier-border)"
+				}}></div>
+
 				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: "100%"}}>
 					<button onClick={() => changeMonth(-1)}> {"<"} </button>
 					<h5>{monthsNames[month]} {year}</h5>
 					<button onClick={() => changeMonth(1)}> {">"} </button>
 				</div>
-
 
 				<div style={{display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', textAlign: 'center', gap: "2px"}}>
 					{daysNames.map((j) => (
