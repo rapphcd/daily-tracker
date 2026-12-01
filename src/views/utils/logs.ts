@@ -102,7 +102,6 @@ export const getValueCompletion = (selectedLog : DailyLog, key : "mood" | "energ
 }
 
 export const buildRecap = (type: "months" | "years", month: number, year: number, logs: Logs) : GlobalRecap => {
-	const date = new Date();
 	let startDate = type == "months" ? `${year}-${month}-01` : `${year}-01-01`
 	let endDate = type == "months" ? `${year}-${month}-${monthEnd[month as MonthNumber]}` : `${year}-12-31`
 
