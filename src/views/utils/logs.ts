@@ -1,5 +1,13 @@
 import {CustomTracker, DailyLog} from "../../types";
 
+const priorities = {
+	check: 1,
+	number: 2,
+	duration: 3,
+	text: 4,
+	rate: 5,
+}
+
 export const defaultLog = (date: string, hab: Record<string, boolean>, trackers : CustomTracker[]) : DailyLog => (
 	{habits: hab, tag: "", sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: date, mood: 3, energy: 3, customTrackers: trackers}
 )
@@ -30,3 +38,8 @@ export const buildTrackers = (trackers : CustomTracker[], previous : CustomTrack
 	return builtTrackers
 }
 
+
+export const sortTrackers = (a : CustomTracker, b : CustomTracker) : -1 | 1 => {
+	if(priorities[a.tracker.type] != priorities[b.tracker.type]) return priorities[a.tracker.type] < priorities[b.tracker.type] ? -1 : 1;
+	return a.name < b.name ? -1 : 1
+}

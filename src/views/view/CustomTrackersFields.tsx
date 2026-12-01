@@ -3,14 +3,7 @@ import NumberTrackerInput from "./custom-trackers/NumberTrackerInput";
 import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 import RateInputTracker from "./custom-trackers/RateInputTracker";
 import TextInputTracker from "./custom-trackers/TextInputTracker";
-
-const priorities = {
-	check: 1,
-	number: 2,
-	duration: 3,
-	text: 4,
-	rate: 5,
-}
+import {sortTrackers} from "../utils/logs";
 
 function HabitsFields() {
 	const {selectedLog} = useTracking();
@@ -25,7 +18,7 @@ function HabitsFields() {
 			<h3 className="daily-tracker-field-heading">Custom Trackers</h3>
 			<div className="daily-tracker-custom-trackers-list">
 				{
-					selectedLog.customTrackers.filter((t) => t.tracker.type != "rate").sort((a, b) => priorities[a.tracker.type] < priorities[b.tracker.type] ? -1 : 1).map((tracker) => {
+					selectedLog.customTrackers.filter((t) => t.tracker.type != "rate").sort((a, b) => sortTrackers(a, b)).map((tracker) => {
 						let toReturn = <div></div>;
 						switch (tracker.tracker.type) {
 							case "number":
