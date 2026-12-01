@@ -97,13 +97,19 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 					modal.close();
 				})
 			}}>
+				<h1 style={{
+					textAlign: "center",
+					margin: 0
+				}}>Create a custom tracker</h1>
 				<div style={{
 					display: "flex",
 					justifyContent: "space-between",
-					alignItems: "center",
+					alignItems: "start",
 					gap: "1rem"
 				}}>
-					<div className={"daily-tracker-custom-trackers-form-element"}>
+					<div className={"daily-tracker-custom-trackers-form-element"} style={{
+						alignItems: "start"
+					}}>
 						<label htmlFor={"daily-tracker-custom-name"}>Name</label>
 						<input id={'daily-tracker-custom-name'} type="text" value={draftTrackerInfos.name}
 							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, name: e.target.value}))}/>
@@ -116,7 +122,9 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 							   onChange={(e) => setDraftTrackerInfos((p) => ({...p, color: e.target.value}))}/>
 					</div>
 				</div>
-				<div className={"daily-tracker-custom-trackers-form-element"}>
+				<div className={"daily-tracker-custom-trackers-form-element"} style={{
+					alignItems: "start"
+				}}>
 					<label htmlFor={"daily-tracker-custom-type"}>Tracker type</label>
 					<select id={"daily-tracker-custom-type"} value={draftTrackerInfos.type} onChange={(e) => {
 						setDraftTrackerInfos((p) => ({

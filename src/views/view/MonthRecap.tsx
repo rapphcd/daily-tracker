@@ -38,12 +38,6 @@ function MonthRecap() {
 		return logs[str]
 	}
 
-	const isToday = (jour: number | null) => {
-		if (jour == null) return false;
-		const str = `${year}-${month + 1 < 10 ? "0" : ""}${month + 1}-${jour < 10 ? "0" : ""}${jour}`;
-		return str == new Date().toLocaleDateString("fr-CA");
-	};
-
 	const isSelected = (jour: number | null) => {
 		if (jour == null) return false;
 		const str = `${year}-${month + 1 < 10 ? "0" : ""}${month + 1}-${jour < 10 ? "0" : ""}${jour}`;
