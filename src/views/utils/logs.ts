@@ -46,18 +46,24 @@ export const sortTrackers = (a : CustomTracker, b : CustomTracker) : -1 | 1 => {
 }
 
 export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker) : [number, number] => {
-
 	const activeHabits = Object.keys(selectedLog.habits).filter((hab) => !plugin.settings.archivedHabits.includes(hab))
 
+	let completedTrackers = [];
+	let trackerNumber = 0;
+
 	const completedHabits = activeHabits.map((hab) => selectedLog.habits[hab] ? 1 : 0).filter((hab) => hab == 1);
-	const completedTrackers = selectedLog.customTrackers.filter((t) => {
-		if(t.tracker.type == "number" || t.tracker.type == "duration" || t.tracker.type == "check") return t.tracker.value >= t.tracker.goal;
-		if(t.tracker.type == "rate") return false;
-		return t.tracker.value.length >= t.tracker.goal;
-	})
+
+	if(selectedLog.customTrackers){
+		completedTrackers = selectedLog.customTrackers.filter((t) => {
+			if(t.tracker.type == "number" || t.tracker.type == "duration" || t.tracker.type == "check") return t.tracker.value >= t.tracker.goal;
+			if(t.tracker.type == "rate") return false;
+			return t.tracker.value.length >= t.tracker.goal;
+		})
+		trackerNumber = plugin.settings.customTrackers.filter((t) => t.tracker.type != "rate").length;
+	}
 
 	const value = completedHabits.length + completedTrackers.length
-	const max = activeHabits.length + plugin.settings.customTrackers.filter((t) => t.tracker.type != "rate").length
+	const max = activeHabits.length + trackerNumber
 
 	return [value, max]
 }
