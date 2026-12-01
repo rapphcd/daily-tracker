@@ -1,8 +1,8 @@
 import DailyTracker from "../../main";
-import {useEffect, useState} from "react";
+import {useMemo, useState} from "react";
 import RecapWidget from "./RecapWidget";
 import {buildRecap} from "../utils/logs";
-import {GlobalRecap, MonthNumber} from "../../types";
+import {MonthNumber} from "../../types";
 
 const months = {
 	1: "January",
@@ -24,17 +24,17 @@ interface Props {
 }
 
 function Recaps({ plugin } : Props) {
+	const now = new Date();
+	const currentYear = now.getFullYear();
+	const currentMonth = now.getMonth() + 1;
 	const [recapMode, setRecapMode] = useState<"months" | "years">("months");
-	const [selectedRecap, setSelectedRecap] = useState<GlobalRecap | null>(null);
-	const [month, setMonth] = useState(new Date().getMonth() + 1);
+	const [month, setMonth] = useState(currentMonth);
+	const [year, setYear] = useState(currentYear);
 
-	useEffect(() => {
-		const updateRecap = () => {
-			setSelectedRecap(buildRecap(recapMode, month, new Date(new Date().toLocaleDateString("fr-CA")).getFullYear(), plugin.settings.logs))
-		}
+	const selectedRecap = useMemo(() => {
+			return buildRecap(recapMode, month, year, plugin.settings.logs)
+		}, [recapMode, month, year, plugin.settings.logs]);
 
-		updateRecap();
-	}, [recapMode, month])
 
 	return (
 		<div  style={{
@@ -61,6 +61,29 @@ function Recaps({ plugin } : Props) {
 					))
 				}
 			</div>
+			<div style={{
+				display: "flex",
+				width: "fit-content",
+				alignItems: "center",
+				gap: "1rem"
+			}}>
+				<button disabled={year <= 2000} onClick={() => {
+					setYear((p) => p-1)
+				}}>{"<"}</button>
+				<span style={{
+					width: "8rem",
+					textAlign: "center"
+				}}>{year}</span>
+				<button disabled={year >= currentYear} onClick={() => {
+					const newYear = year + 1;
+
+					if(newYear == currentYear && month > currentMonth){
+						setMonth(currentMonth)
+					}
+
+					setYear(newYear)
+				}}>{">"}</button>
+			</div>
 			{
 				recapMode == "months" && (
 					<div style={{
@@ -76,27 +99,17 @@ function Recaps({ plugin } : Props) {
 							width: "8rem",
 							textAlign: "center"
 						}}>{months[month as MonthNumber]}</span>
-						<button disabled={month >= 12 || month >= (new Date().getMonth() + 1)} onClick={() => {
+						<button disabled={month >= 12 || ( year == currentYear && month >= currentMonth)} onClick={() => {
 							setMonth((p) => p+1)
 						}}>{">"}</button>
 					</div>
 				)
 			}
-			{
-				selectedRecap != null && (
-					<div style={{
-						width: "100%"
-					}}>
-						{
-							recapMode == "months" ? (
-								<RecapWidget recap={selectedRecap}></RecapWidget>
-							) : (
-								<RecapWidget recap={selectedRecap}></RecapWidget>
-							)
-						}
-					</div>
-				)
-			}
+			<div style={{
+				width: "100%"
+			}}>
+				<RecapWidget recap={selectedRecap}></RecapWidget>
+			</div>
 		</div>
 	)
 }

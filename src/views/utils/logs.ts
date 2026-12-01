@@ -103,8 +103,8 @@ export const getValueCompletion = (selectedLog : DailyLog, key : "mood" | "energ
 
 export const buildRecap = (type: "months" | "years", month: number, year: number, logs: Logs) : GlobalRecap => {
 	const date = new Date();
-	let startDate = type == "months" ? `${date.getFullYear()}-${month}-01` : `${year}-01-01`
-	let endDate = type == "months" ? `${date.getFullYear()}-${month}-${monthEnd[month as MonthNumber]}` : `${year}-12-31`
+	let startDate = type == "months" ? `${year}-${month}-01` : `${year}-01-01`
+	let endDate = type == "months" ? `${year}-${month}-${monthEnd[month as MonthNumber]}` : `${year}-12-31`
 
 	const logsInRange = Object.keys(logs).filter((k) => new Date(k) >= new Date(startDate) &&  new Date(k) <= new Date(endDate)).map((k) => logs[k]);
 
