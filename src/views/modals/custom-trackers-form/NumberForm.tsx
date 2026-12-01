@@ -31,7 +31,7 @@ function NumberForm({ draftNumberTracker, setDraftNumberTracker} : Props) {
 				draftNumberTracker.type == "duration" && (
 					<div className={"daily-tracker-custom-trackers-form-element"}>
 						<label htmlFor={"daily-tracker-custom-step"}>Step</label>
-						<input id={"daily-tracker-custom-step"} type={"number"} value={draftNumberTracker.step} onChange={(e) => setDraftNumberTracker((p) => {
+						<input id={"daily-tracker-custom-step"} min={0.1} step={0.1} type={"number"} value={draftNumberTracker.step} onChange={(e) => setDraftNumberTracker((p) => {
 							if(p.type == "duration") return {...p, step: e.target.valueAsNumber};
 							return {...p, step: 1}
 						})}/>

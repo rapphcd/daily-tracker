@@ -17,7 +17,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 			width: "100%",
 			gap: "0.5rem"
 		}}>
-			<button disabled={tracker.value-tracker.step <= 0} onClick={() => {
+			<button disabled={tracker.value-tracker.step < 0} onClick={() => {
 				saveTodayLog({
 					...selectedLog,
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
@@ -51,7 +51,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 				}}
 			/>
 			<p>{tracker.unit}</p>
-			<button disabled={tracker.value+tracker.step >= tracker.goal} onClick={() => {
+			<button disabled={tracker.value+tracker.step > tracker.goal} onClick={() => {
 				saveTodayLog({
 					...selectedLog,
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
