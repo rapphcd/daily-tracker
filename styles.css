@@ -303,6 +303,23 @@
 	width: 100%;
 }
 
+.daily-tracker-recap-card {
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-m);
+	height: 100%;
+	width: 100%;
+	padding: 1rem;
+}
+
+.daily-tracker-recap-item-info {
+	margin: 0;
+	font-size: 35px;
+}
+
+.daily-tracker-recap-item-subtext {
+	font-size: 15px;
+}
+
 @container (max-width: 290px) {
 	.daily-tracker-bento-row {
 		grid-template-columns: minmax(0, 1fr);

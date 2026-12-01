@@ -143,7 +143,7 @@ function DailyRecap() {
 						}}>Open statistics</button>
 						<button className="daily-tracker-open-stats" onClick={() => {
 							new RecapsModal(app, plugin).open()
-						}}>Open recaps</button>
+						}}>Open wrapped</button>
 					</div>
 				</div>
 			)}

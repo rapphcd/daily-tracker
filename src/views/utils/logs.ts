@@ -1,5 +1,20 @@
-import {CustomTracker, DailyLog} from "../../types";
+import {CustomTracker, DailyLog, GlobalRecap, Logs, MonthNumber} from "../../types";
 import DailyTracker from "../../main";
+
+const monthEnd = {
+	1: 31,
+	2: 29,
+	3: 31,
+	4: 30,
+	5: 31,
+	6: 30,
+	7: 31,
+	8: 31,
+	9: 30,
+	10: 31,
+	11: 30,
+	12: 31,
+}
 
 const priorities = {
 	check: 1,
@@ -84,4 +99,93 @@ export const getValueCompletion = (selectedLog : DailyLog, key : "mood" | "energ
 		val = selectedLog[key]
 	}
 	return [val, 5]
+}
+
+const createRecap = (type: "months" | "year", number: number, logs: Logs) : GlobalRecap => {
+	const date = new Date();
+	let startDate = type == "months" ? `${date.getFullYear()}-${number}-01` : `${number}-01-01`
+	let endDate = type == "months" ? `${date.getFullYear()}-${number}-${monthEnd[number as MonthNumber]}` : `${number}-12-31`
+
+	const logsInRange = Object.keys(logs).filter((k) => new Date(k) >= new Date(startDate) &&  new Date(k) <= new Date(endDate)).map((k) => logs[k]);
+
+	let trackedDays = 0;
+	let totalMood = 0;
+	let nbMood = 0;
+	let totalSleep = 0;
+	let nbSleep = 0;
+	let totalWork = 0;
+	let totalEnergy = 0;
+	let nbEnergy = 0;
+	let habits : Record<string, number> = {}
+
+	let studyDays = 0;
+	let workDays = 0;
+
+	for(const log of logsInRange){
+		if(!log) continue;
+		trackedDays+=1
+		totalWork+=log.workTime
+
+		if(log.mood){
+			totalMood+=log.mood
+			nbMood+=1
+		}
+
+		if(log.energy){
+			totalEnergy+=log.energy
+			nbEnergy+=1
+		}
+
+		if(log.sleep){
+			totalSleep+=log.sleep.time
+			nbSleep+=1
+		}
+
+		if(log.tag && log.tag == "study"){
+			studyDays+=1
+		}
+		if(log.tag && log.tag == "work"){
+			workDays+=1
+		}
+
+
+		for(let habit of Object.keys(log.habits)){
+			if(!log.habits[habit]) continue;
+			const habrecord = habits[habit] || 0;
+			habits[habit] = habrecord + 1
+		}
+	}
+
+	let maxHab = 0;
+	let bestHab = "";
+	for(let hab of Object.keys(habits)){
+		const habNumber = habits[hab];
+		if(habNumber && habNumber > maxHab){
+			maxHab = habNumber;
+			bestHab = hab;
+		}
+	}
+
+	return {
+		trackedDays: trackedDays,
+		avgMood: Math.floor(totalMood/nbMood) || 0,
+		avgSleep: Math.floor((totalSleep/nbSleep) / 60) || 0,
+		avgWork: Math.floor(totalWork/trackedDays) || 0,
+		avgEnergy: Math.floor(totalEnergy/nbEnergy) || 0,
+		studyDays: studyDays || 0,
+		workDays: workDays || 0,
+		totalWork: Math.floor(totalWork) || 0,
+		bestHabit: bestHab
+	}
+
+}
+
+export const getRecap = (type: "months" | "year", number: number, plugin: DailyTracker) => {
+	let recap = plugin.settings.recaps["months"][number];
+
+	if(!recap){
+		recap = createRecap(type, number, plugin.settings.logs);
+	}
+
+	return recap;
 }

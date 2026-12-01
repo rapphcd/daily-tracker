@@ -18,6 +18,8 @@ export type DailyLog = {
 
 export type Logs = Record<string, DailyLog>
 
+export type MonthNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+
 export type CustomTrackerType = "text" | "duration" | "number" | "rate" | "check";
 
 export type CustomTracker = {
@@ -66,6 +68,8 @@ export type GlobalRecap = {
 	avgSleep: number,
 	avgWork: number,
 	avgEnergy: number,
+	studyDays: number,
+	workDays: number,
 	totalWork: number,
 	bestHabit: string
 }

@@ -1,5 +1,5 @@
 import DailyRecap from "./DailyRecap";
-import MonthRecap from "./MonthRecap";
+import Calendar from "./Calendar";
 
 export function ReactView(){
 
@@ -17,7 +17,7 @@ export function ReactView(){
 				flexDirection: "column",
 				gap: "0.5rem"
 			}}>
-				<MonthRecap></MonthRecap>
+				<Calendar></Calendar>
 			</div>
 		</div>
 	);

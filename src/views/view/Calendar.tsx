@@ -5,7 +5,7 @@ import {getValueCompletion, getProgressValues, getSleepCompletion} from "../util
 const monthsNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const daysNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function MonthRecap() {
+function Calendar() {
 	const {logs, setActiveLog, selectedDate, plugin} = useTracking();
 	const [calendarMode, setCalendarMode] = useState<"mood" | "sleep" | "completion" | "energy">("completion")
 
@@ -64,8 +64,8 @@ function MonthRecap() {
 					<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: "fit-content", gap: "0.2rem"}}>
 						{
 							[0.25, 0.62, 1].map((c) => (
-								<div>
-									<div key={c} style={{
+								<div key={c}>
+									<div style={{
 										height: "1rem",
 										width: "1rem",
 										borderRadius: "var(--radius-s)",
@@ -178,4 +178,4 @@ function MonthRecap() {
 	);
 }
 
-export default MonthRecap;
+export default Calendar;
