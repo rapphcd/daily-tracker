@@ -13,7 +13,9 @@ function HabitsFields() {
 		<div className={"daily-tracker-recap-subcard"} style={{
 			display: "flex",
 			flexDirection: "column",
-			gap: "1.5rem"
+			alignItems: "start",
+			gap: "0.75rem",
+			height: "fit-content"
 		}}>
 			<h3 className="daily-tracker-field-heading">Custom Trackers</h3>
 			<div className="daily-tracker-custom-trackers-list">

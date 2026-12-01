@@ -50,7 +50,9 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 					});
 				}}
 			/>
-			<p>{tracker.unit}</p>
+			<p style={{
+				margin: 0
+			}}>{tracker.unit}</p>
 			<button disabled={tracker.value+tracker.step > tracker.goal} onClick={() => {
 				saveTodayLog({
 					...selectedLog,
