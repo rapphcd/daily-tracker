@@ -1,4 +1,4 @@
-import {CustomTracker, GlobalRecap, Logs} from './types';
+import {CustomTracker, Logs} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
