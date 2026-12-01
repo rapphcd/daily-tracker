@@ -13,9 +13,7 @@ export type DailyLog = {
 	} | undefined;
 	mood: 1 | 2 | 3 | 4 | 5 | undefined;
 	energy: 1 | 2 | 3 | 4 | 5 | undefined;
-	customTrackers: CustomTracker[],
-	yearRecaps: Record<number, GlobalRecap>,
-	monthRecaps: Record<number, GlobalRecap>
+	customTrackers: CustomTracker[]
 }
 
 export type Logs = Record<string, DailyLog>

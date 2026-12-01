@@ -1,4 +1,4 @@
-import { CustomTracker, Logs } from './types';
+import {CustomTracker, GlobalRecap, Logs} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
@@ -8,7 +8,11 @@ export interface DailyTrackerSettings {
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
-	customTrackers: CustomTracker[];
+	customTrackers: CustomTracker[],
+	recaps: {
+		months: Record<number, GlobalRecap>,
+		years: Record<number, GlobalRecap>
+	}
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -17,6 +21,10 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	logs: {},
 	streaks: true,
 	customTrackers: [],
+	recaps: {
+		months: {},
+		years: {}
+	}
 };
 
 export class SettingsTab extends PluginSettingTab {
