@@ -27,6 +27,6 @@ export const buildTrackers = (trackers : CustomTracker[], previous : CustomTrack
 		}
 	}
 
-	return trackers
+	return builtTrackers
 }
 
