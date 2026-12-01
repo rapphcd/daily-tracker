@@ -67,3 +67,21 @@ export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker)
 
 	return [value, max]
 }
+
+export const getSleepCompletion = (selectedLog : DailyLog) : [number, number] => {
+	let sleep = 0;
+
+	if(selectedLog.sleep){
+		sleep = (selectedLog.sleep.time / 60)
+	}
+	return [sleep, 12]
+}
+
+export const getMoodCompletion = (selectedLog : DailyLog) : [number, number] => {
+	let mood = 0;
+
+	if(selectedLog.mood){
+		mood = selectedLog.mood
+	}
+	return [mood, 5]
+}
