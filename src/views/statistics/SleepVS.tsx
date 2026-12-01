@@ -25,10 +25,10 @@ function SleepVS({ logs } : Props) {
 			style={{width: '100%', aspectRatio: 1.618, minWidth: "10rem", margin: 'auto'}} responsive compact={false}>
 			<CartesianGrid strokeDasharray="5 5"/>
 			<XAxis dataKey="sleep" type={"number"} unit="hrs"/>
-			<YAxis dataKey="mood" domain={[0,6]} width="auto"/>
+			<YAxis dataKey="mood" domain={[0,5]} width="auto"/>
 			<Tooltip />
 			<Legend />
-			<Scatter name="Sleep VS mood" data={data} fill={"@11111"} />
+			<Scatter name="Sleep VS mood" fill={"#8884d8"} data={data} />
 		</ScatterChart>
 	)
 }
