@@ -13,7 +13,9 @@ export type DailyLog = {
 	} | undefined;
 	mood: 1 | 2 | 3 | 4 | 5 | undefined;
 	energy: 1 | 2 | 3 | 4 | 5 | undefined;
-	customTrackers: CustomTracker[]
+	customTrackers: CustomTracker[],
+	yearRecaps: Record<number, GlobalRecap>,
+	monthRecaps: Record<number, GlobalRecap>
 }
 
 export type Logs = Record<string, DailyLog>
@@ -58,6 +60,16 @@ export type RateTracker = {
 	type: "rate",
 	goal: number,
 	value: number
+}
+
+export type GlobalRecap = {
+	trackedDays: number,
+	avgMood: number,
+	avgSleep: number,
+	avgWork: number,
+	avgEnergy: number,
+	totalWork: number,
+	bestHabit: string
 }
 
 declare module "obsidian" {
