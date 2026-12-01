@@ -13,6 +13,9 @@
 	"keywords": [],
 	"license": "0-BSD",
 	"devDependencies": {
+		"@codemirror/language": "^6.13.1",
+		"@codemirror/state": "^6.7.6",
+		"@codemirror/view": "^6.43.13",
 		"@eslint/js": "^9.39.4",
 		"@types/node": "^22.15.17",
 		"@types/react": "^18.3.12",
@@ -22,7 +25,7 @@
 		"eslint-plugin-obsidianmd": "^0.3.0",
 		"globals": "^17.6.0",
 		"jiti": "^2.6.1",
-		"obsidian": "latest",
+		"obsidian": "1.14.4",
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.59.1"
 	},
