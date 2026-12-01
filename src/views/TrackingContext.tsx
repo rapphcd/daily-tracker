@@ -5,7 +5,7 @@ import {
 import DailyTracker from "../main";
 import {DailyLog, Logs} from "../types";
 import {App} from "obsidian";
-import {buildHabits, buildTrackers, defaultLog} from "./utils/logs";
+import {buildHabits, buildTrackers, defaultLog, getProgressValues} from "./utils/logs";
 
 interface TrackingContextType {
 	plugin: DailyTracker,
@@ -85,20 +85,13 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 
 
 		if(selectedLog != undefined){
-			const actvHabits = Object.keys(selectedLog.habits).filter((hab) => !plugin.settings.archivedHabits.includes(hab))
-
-			const completedHabits = actvHabits.map((hab) => selectedLog.habits[hab] ? 1 : 0).filter((hab) => hab == 1);
-			const completedTrackers = selectedLog.customTrackers.filter((t) => {
-				if(t.tracker.type == "number" || t.tracker.type == "duration" || t.tracker.type == "check") return t.tracker.value >= t.tracker.goal;
-				if(t.tracker.type == "rate") return false;
-				return t.tracker.value.length >= t.tracker.goal;
-			})
+			const [value, max] = getProgressValues(selectedLog, plugin);
 
 			statusBarItem.empty()
 			statusBarItem.createEl("progress", {
 				attr: {
-					value: completedHabits.length + completedTrackers.length,
-					max: actvHabits.length + plugin.settings.customTrackers.filter((t) => t.tracker.type != "rate").length
+					value: value,
+					max: max
 				}
 			});
 		}
