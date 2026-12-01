@@ -57,7 +57,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 			}
 		}
 		updateNumberType()
-	}, [draftTrackerInfos]);
+	}, [draftTrackerInfos.type]);
 
 	return (
 		<div>
@@ -67,7 +67,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 				gap: "1rem"
 			}} onSubmit={(e) => {
 				e.preventDefault();
-				if(plugin.settings.customTrackers.map((t) => t.name).includes(draftTrackerInfos.name)) return;
+				if(draftTrackerInfos.name == "" || plugin.settings.customTrackers.map((t) => t.name).includes(draftTrackerInfos.name)) return;
 
 
 				if(["number", "duration", "rate"].includes(draftTrackerInfos.type)){
@@ -154,7 +154,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 						</div>
 					)
 				}
-				<button type="submit">T</button>
+				<button type="submit">Create tracker</button>
 			</form>
 		</div>
 	)

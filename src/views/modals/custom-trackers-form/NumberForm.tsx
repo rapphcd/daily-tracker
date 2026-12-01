@@ -24,7 +24,7 @@ function NumberForm({ draftNumberTracker, setDraftNumberTracker} : Props) {
 
 			<div className={"daily-tracker-custom-trackers-form-element"}>
 				<label htmlFor={"daily-tracker-custom-number"}>Default value</label>
-				<input id={"daily-tracker-custom-number"} type={"number"} max={draftNumberTracker.goal} value={draftNumberTracker.value} onChange={(e) => setDraftNumberTracker((p) => ({...p, value: e.target.valueAsNumber}))}/>
+				<input id={"daily-tracker-custom-number"} type={"number"} min={draftNumberTracker.type == "rate" ? 1 : 0} max={draftNumberTracker.goal} value={draftNumberTracker.value} onChange={(e) => setDraftNumberTracker((p) => ({...p, value: e.target.valueAsNumber}))}/>
 			</div>
 
 			{
