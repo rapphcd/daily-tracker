@@ -1,14 +1,24 @@
 import DailyTracker from "../../main";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import RecapWidget from "./RecapWidget";
-import {getRecap} from "../utils/logs";
+import {buildRecap} from "../utils/logs";
+import {GlobalRecap} from "../../types";
 
 interface Props {
 	plugin: DailyTracker
 }
 
 function Recaps({ plugin } : Props) {
-	const [recapMode, setRecapMode] = useState<"month" | "year">("month");
+	const [recapMode, setRecapMode] = useState<"months" | "years">("months");
+	const [selectedRecap, setSelectedRecap] = useState<GlobalRecap | null>(null);
+
+	useEffect(() => {
+		const updateRecap = () => {
+			setSelectedRecap(buildRecap(recapMode, new Date().getMonth() + 1, new Date(new Date().toLocaleDateString("fr-CA")).getFullYear(), plugin.settings.logs))
+		}
+
+		updateRecap();
+	}, [recapMode])
 
 	return (
 		<div  style={{
@@ -25,27 +35,31 @@ function Recaps({ plugin } : Props) {
 				border: "3px solid var(--background-modifier-border)"
 			}}>
 				{
-					["Month", "Year"].map((t, i) => (
+					["Months", "Years"].map((t, i) => (
 						<button key={t} style={{
 							width: "10rem",
 							borderRadius: i == 0 ? "var(--radius-m) 0 0 var(--radius-m)" : "0 var(--radius-m) var(--radius-m) 0"
 						}} disabled={recapMode == t.toLowerCase()} onClick={() => {
-							setRecapMode(t.toLowerCase() as "month" | "year")
+							setRecapMode(t.toLowerCase() as "months" | "years")
 						}}>{t}</button>
 					))
 				}
 			</div>
-			<div style={{
-				width: "100%"
-			}}>
-				{
-					recapMode == "month" ? (
-						<RecapWidget recap={getRecap("months", new Date().getMonth() + 1, plugin)}></RecapWidget>
-					) : (
-						<RecapWidget recap={getRecap("year", new Date(new Date().toLocaleDateString("fr-CA")).getFullYear(), plugin)}></RecapWidget>
-					)
-				}
-			</div>
+			{
+				selectedRecap != null && (
+					<div style={{
+						width: "100%"
+					}}>
+						{
+							recapMode == "months" ? (
+								<RecapWidget recap={selectedRecap}></RecapWidget>
+							) : (
+								<RecapWidget recap={selectedRecap}></RecapWidget>
+							)
+						}
+					</div>
+				)
+			}
 		</div>
 	)
 }

@@ -101,10 +101,10 @@ export const getValueCompletion = (selectedLog : DailyLog, key : "mood" | "energ
 	return [val, 5]
 }
 
-const createRecap = (type: "months" | "year", number: number, logs: Logs) : GlobalRecap => {
+export const buildRecap = (type: "months" | "years", month: number, year: number, logs: Logs) : GlobalRecap => {
 	const date = new Date();
-	let startDate = type == "months" ? `${date.getFullYear()}-${number}-01` : `${number}-01-01`
-	let endDate = type == "months" ? `${date.getFullYear()}-${number}-${monthEnd[number as MonthNumber]}` : `${number}-12-31`
+	let startDate = type == "months" ? `${date.getFullYear()}-${month}-01` : `${year}-01-01`
+	let endDate = type == "months" ? `${date.getFullYear()}-${month}-${monthEnd[month as MonthNumber]}` : `${year}-12-31`
 
 	const logsInRange = Object.keys(logs).filter((k) => new Date(k) >= new Date(startDate) &&  new Date(k) <= new Date(endDate)).map((k) => logs[k]);
 
@@ -178,14 +178,4 @@ const createRecap = (type: "months" | "year", number: number, logs: Logs) : Glob
 		bestHabit: bestHab
 	}
 
-}
-
-export const getRecap = (type: "months" | "year", number: number, plugin: DailyTracker) => {
-	let recap = plugin.settings.recaps["months"][number];
-
-	if(!recap){
-		recap = createRecap(type, number, plugin.settings.logs);
-	}
-
-	return recap;
 }

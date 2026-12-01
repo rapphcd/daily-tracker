@@ -8,11 +8,7 @@ export interface DailyTrackerSettings {
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
-	customTrackers: CustomTracker[],
-	recaps: {
-		months: Record<number, GlobalRecap>,
-		years: Record<number, GlobalRecap>
-	}
+	customTrackers: CustomTracker[]
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -20,11 +16,7 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	archivedHabits: [],
 	logs: {},
 	streaks: true,
-	customTrackers: [],
-	recaps: {
-		months: {},
-		years: {}
-	}
+	customTrackers: []
 };
 
 export class SettingsTab extends PluginSettingTab {
