@@ -93,7 +93,9 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 						}
 					});
 				}
-				return modal.close();
+				return plugin.saveSettings().then(() => {
+					modal.close();
+				})
 			}}>
 				<div style={{
 					display: "flex",
