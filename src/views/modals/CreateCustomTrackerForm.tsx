@@ -93,7 +93,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 						}
 					});
 				}
-				return plugin.saveSettings().then(() => {
+				void plugin.saveSettings().then(() => {
 					modal.close();
 				})
 			}}>
