@@ -37,10 +37,6 @@ function HabitsFields() {
 								toReturn = <TextInputTracker name={tracker.name} color={tracker.color}
 															 tracker={tracker.tracker}/>;
 								break;
-							case "rate":
-								toReturn = <RateInputTracker name={tracker.name} color={tracker.color}
-															 tracker={tracker.tracker}/>;
-								break;
 						}
 						return (
 							<div key={tracker.name}

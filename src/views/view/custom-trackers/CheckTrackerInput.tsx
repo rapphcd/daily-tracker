@@ -17,7 +17,7 @@ function CheckTrackerInput({tracker, name, color}: Props) {
 			id={`tracker-${name}`}
 			name={name}
 			type={"checkbox"}
-			defaultChecked={tracker.value}
+			checked={tracker.value}
 			onChange={(e) => {
 				saveTodayLog({
 					...selectedLog,
