@@ -259,7 +259,7 @@
 .daily-tracker-custom-tracker {
 	display: flex;
 	flex-direction: column;
-	gap: 0.1rem;
+	gap: 0.3rem;
 	justify-content: center;
 	align-items: start;
 	width: 100%;

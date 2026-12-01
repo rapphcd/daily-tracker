@@ -64,7 +64,8 @@ function HabitsFields() {
 			<div style={{
 				display: "flex",
 				flexDirection: "column",
-				gap: "1rem"
+				gap: "1rem",
+				width: "100%"
 			}}>
 				{
 					selectedLog.customTrackers.filter((t) => t.tracker.type == "rate").map((tracker) => {
