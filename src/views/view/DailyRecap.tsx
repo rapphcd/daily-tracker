@@ -8,9 +8,10 @@ import WorkField from "./WorkField";
 import {setIcon} from "obsidian";
 import EnergyField from "./EnergyField";
 import CustomTrackersFields from "./CustomTrackersFields";
+import RecapsModal from "../RecapsModal";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog, plugin} = useTracking();
+	const {saveTodayLog, selectedLog, plugin, app} = useTracking();
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
 	const reloadIconRef = useRef<HTMLButtonElement>(null);
@@ -132,9 +133,18 @@ function DailyRecap() {
 					{
 						selectedLog.customTrackers && selectedLog.customTrackers.length > 0 && <CustomTrackersFields/>
 					}
-					<button className="daily-tracker-open-stats" onClick={() => {
-						plugin.activateStatsView().catch(() => {})
-					}}>Open statistics</button>
+					<div style={{
+						display: "flex",
+						width: "100%",
+						gap: "0.5rem"
+					}}>
+						<button className="daily-tracker-open-stats" onClick={() => {
+							plugin.activateStatsView().catch(() => {})
+						}}>Open statistics</button>
+						<button className="daily-tracker-open-stats" onClick={() => {
+							new RecapsModal(app, plugin).open()
+						}}>Open recaps</button>
+					</div>
 				</div>
 			)}
 		</div>
