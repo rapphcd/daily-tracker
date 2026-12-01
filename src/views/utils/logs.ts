@@ -77,11 +77,11 @@ export const getSleepCompletion = (selectedLog : DailyLog) : [number, number] =>
 	return [sleep, 12]
 }
 
-export const getMoodCompletion = (selectedLog : DailyLog) : [number, number] => {
-	let mood = 0;
+export const getValueCompletion = (selectedLog : DailyLog, key : "mood" | "energy") : [number, number] => {
+	let val = 0;
 
-	if(selectedLog.mood){
-		mood = selectedLog.mood
+	if(selectedLog[key]){
+		val = selectedLog[key]
 	}
-	return [mood, 5]
+	return [val, 5]
 }

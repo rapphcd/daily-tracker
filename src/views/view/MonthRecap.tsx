@@ -1,13 +1,13 @@
 import {useState} from "react";
 import {useTracking} from "../TrackingContext";
-import {getMoodCompletion, getProgressValues, getSleepCompletion} from "../utils/logs";
+import {getValueCompletion, getProgressValues, getSleepCompletion} from "../utils/logs";
 
 const monthsNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const daysNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function MonthRecap() {
 	const {logs, setActiveLog, selectedDate, plugin} = useTracking();
-	const [calendarMode, setCalendarMode] = useState<"mood" | "sleep" | "completion">("mood")
+	const [calendarMode, setCalendarMode] = useState<"mood" | "sleep" | "completion" | "energy">("energy")
 
 	const [actDate, setActDate] = useState(new Date());
 
@@ -88,7 +88,12 @@ function MonthRecap() {
 									break;
 								}
 								case "mood":{
-									const [val, max] = getMoodCompletion(note);
+									const [val, max] = getValueCompletion(note, "mood");
+									completedLevel = (val / max);
+									break;
+								}
+								case "energy":{
+									const [val, max] = getValueCompletion(note, "energy");
 									completedLevel = (val / max);
 									break;
 								}
