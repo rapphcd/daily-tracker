@@ -2,6 +2,7 @@ import {CustomTracker, Logs} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
+import {exportFile} from "./views/utils/settings";
 
 export interface DailyTrackerSettings {
 	habits: string[];
@@ -128,6 +129,30 @@ export class SettingsTab extends PluginSettingTab {
 					})),
 				],
 			},
+			{
+				type: 'group',
+				heading: 'Data',
+				items: [
+					{
+						name: 'Export',
+						desc: 'Export your data.',
+						render: (setting) => {
+							setting.addButton((button) => button
+								.setIcon('download')
+								.setTooltip('Download export file')
+								.onClick(async () => {
+									const data : unknown = await this.plugin.loadData();
+
+									exportFile(
+										"dailytracker-backup.json",
+										JSON.stringify(data, null, 2),
+										"application/json"
+									);
+								}));
+						},
+					}
+				],
+			}
 		];
 	}
 
