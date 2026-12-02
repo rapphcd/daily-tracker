@@ -33,6 +33,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
+	const [habitCommands, setHabitCommands] = useState<string[]>([])
 	const saveTimeoutRef = useRef<number | null>(null);
 
 	const selectedLog = logs[selectedDate];
@@ -40,6 +41,41 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 	const saveLog = (log: DailyLog) => {
 		setLogs((prev) => ({...prev, [log.date]: { ...log }}));
 	};
+
+	const updateHabitsCommand = () => {
+		for(const id of habitCommands){
+			plugin.removeCommand(id);
+		}
+
+		const habitsCom = [];
+
+		for (const habit of plugin.settings.habits) {
+			if (plugin.settings.archivedHabits.includes(habit)) continue;
+
+			const id = `complete-habit-${habit.trim()}`;
+
+			plugin.addCommand({
+				id,
+				name: `Complete habit: ${habit}`,
+				callback: () => {
+					const todayLog = logs[new Date().toLocaleDateString("fr-CA")];
+					if(todayLog){
+						saveLog({
+							...todayLog,
+							habits: {
+								...todayLog.habits,
+								[habit]: true
+							}
+						});
+					}
+				}
+			});
+
+			habitsCom.push(id);
+		}
+
+		setHabitCommands(habitsCom)
+	}
 
 	const setActiveLog = (date: string, create: boolean) => {
 		if (!logs[date]) {
@@ -57,6 +93,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 
 	useEffect(() => {
 		const handleHabitsChange = () => {
+			updateHabitsCommand();
 			setLogs(prev => {
 				const newLogs = { ...prev };
 				const log = newLogs[todayDate];
@@ -77,8 +114,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 		return () => {
 			app.workspace.offref(eventRef);
 		};
-	}, [app.workspace, plugin, todayDate]);
-
+	}, [app.workspace, plugin, todayDate, todayDate]);
 
 	useEffect(() => {
 		if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);

@@ -1,4 +1,5 @@
 import {
+	EventRef,
 	Plugin, WorkspaceLeaf,
 } from 'obsidian';
 import {
@@ -11,6 +12,8 @@ import {widgetPostProcessor} from "./views/widgetPostProcessor";
 
 export default class DailyTracker extends Plugin {
 	settings!: DailyTrackerSettings;
+	habitUpdatEvent: EventRef | undefined;
+	private habitCommands: string[] = [];
 
 	async onload() {
 		await this.loadSettings();
@@ -55,7 +58,11 @@ export default class DailyTracker extends Plugin {
 		this.addSettingTab(new SettingsTab(this.app, this));
 	}
 
-	onunload() {}
+	onunload() {
+		if(this.habitUpdatEvent){
+			this.app.workspace.offref(this.habitUpdatEvent)
+		}
+	}
 
 	async loadSettings() {
 		this.settings = Object.assign(

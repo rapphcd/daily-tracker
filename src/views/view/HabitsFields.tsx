@@ -24,7 +24,7 @@ function HabitsFields() {
 								id={habit}
 								name={habit}
 								type="checkbox"
-								defaultChecked={selectedLog.habits[habit]}
+								checked={selectedLog.habits[habit]}
 								onChange={(e) => {
 									if (selectedLog.habits[habit] == undefined) return;
 									saveTodayLog({

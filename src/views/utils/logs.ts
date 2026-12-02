@@ -176,5 +176,4 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 		totalWork: Math.floor(totalWork) || 0,
 		bestHabit: bestHab
 	}
-
 }
