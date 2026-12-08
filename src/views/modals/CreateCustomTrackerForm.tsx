@@ -179,29 +179,33 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 					)
 				}
 
-				<div className={"daily-tracker-frequency-list"}>
-					{
-						weekdays.map((d) => (
-							<label key={d.id} style={{
-								position: "relative"
-							}}>
-								<span className={"daily-tracker-frequency-span"}>{d.name.charAt(0)}</span>
-								<input id={`daily-tracker-${d.name}`} className={"daily-tracker-frequency-input"} type="checkbox" checked={draftTrackerInfos.frequency?.days?.includes(d.id) || false} onChange={(e) => {
-									setDraftTrackerInfos((p) => {
-										let days = p.frequency?.days || []
 
-										if(e.target.checked){
-											days.push(d.id)
-										} else {
-											days = days.filter((day) => day != d.id)
-										}
+				<div className={"daily-tracker-custom-trackers-form-element"}>
+					<label htmlFor={"daily-tracker-custom-text-length"}>Frequency</label>
+					<div className={"daily-tracker-frequency-list"}>
+						{
+							weekdays.map((d) => (
+								<label key={d.id} style={{
+									position: "relative"
+								}}>
+									<span className={"daily-tracker-frequency-span"}>{d.name.charAt(0)}</span>
+									<input id={`daily-tracker-${d.name}`} className={"daily-tracker-frequency-input"} type="checkbox" checked={draftTrackerInfos.frequency?.days?.includes(d.id) || false} onChange={(e) => {
+										setDraftTrackerInfos((p) => {
+											let days = p.frequency?.days || []
 
-										return ({...p, frequency: { type: "weekdays", days: days} as Frequency})
-									})
-								}}/>
-							</label>
-						))
-					}
+											if(e.target.checked){
+												days.push(d.id)
+											} else {
+												days = days.filter((day) => day != d.id)
+											}
+
+											return ({...p, frequency: { type: "weekdays", days: days} as Frequency})
+										})
+									}}/>
+								</label>
+							))
+						}
+					</div>
 				</div>
 
 				<button type="submit">Create tracker</button>
