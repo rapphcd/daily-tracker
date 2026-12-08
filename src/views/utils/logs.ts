@@ -159,6 +159,12 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 			const habrecord = habits[habit] || 0;
 			habits[habit] = habrecord + 1
 		}
+
+		for(let tracker of log.customTrackers){
+			if(tracker.tracker.type == "rate" || tracker.tracker.value != tracker.tracker.goal) continue;
+			const trackRecord = habits[tracker.name] || 0;
+			habits[tracker.name] = trackRecord + 1
+		}
 	}
 
 	let maxHab = 0;
