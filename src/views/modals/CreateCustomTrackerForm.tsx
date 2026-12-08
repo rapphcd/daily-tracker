@@ -1,8 +1,18 @@
 import DailyTracker from "../../main";
 import {useEffect, useState} from "react";
-import {CustomTrackerType, DurationTracker, NumberTracker, RateTracker, TextTracker} from "../../types";
+import {CustomTrackerType, DurationTracker, Frequency, NumberTracker, RateTracker, TextTracker} from "../../types";
 import NumberForm from "./custom-trackers-form/NumberForm";
 import {Modal} from "obsidian";
+
+const weekdays: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7, name: string}[] = [
+	{ id: 1, name: "Monday" },
+	{ id: 2, name: "Tuesday" },
+	{ id: 3, name: "Wednesday" },
+	{ id: 4, name: "Thursday" },
+	{ id: 5, name: "Friday" },
+	{ id: 6, name: "Saturday" },
+	{ id: 7, name: "Sunday" }
+]
 
 interface Props {
 	plugin: DailyTracker,
@@ -13,8 +23,9 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 	const [draftTrackerInfos, setDraftTrackerInfos] = useState<{
 		name: string,
 		color: string,
+		frequency: Frequency
 		type: CustomTrackerType
-	}>({color: "#000000", name: "", type: "check"});
+	}>({color: "#000000", name: "", type: "check", frequency: undefined});
 	const [draftNumberTracker, setDraftNumberTracker] = useState<NumberTracker | DurationTracker | RateTracker>({
 		goal: 0,
 		step: 1,
@@ -74,13 +85,15 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 					plugin.settings.customTrackers.push({
 						name: draftTrackerInfos.name,
 						color: draftTrackerInfos.color,
-						tracker: {...draftNumberTracker}
+						tracker: {...draftNumberTracker},
+						frequency: draftTrackerInfos.frequency
 					});
 				} else if(draftTrackerInfos.type == "text"){
 					plugin.settings.customTrackers.push({
 						name: draftTrackerInfos.name,
 						color: draftTrackerInfos.color,
-						tracker: {...draftTextTracker}
+						tracker: {...draftTextTracker},
+						frequency: draftTrackerInfos.frequency
 					});
 				} else {
 					plugin.settings.customTrackers.push({
@@ -90,7 +103,8 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 							type: "check",
 							goal: true,
 							value: false
-						}
+						},
+						frequency: draftTrackerInfos.frequency
 					});
 				}
 				void plugin.saveSettings().then(() => {
@@ -164,6 +178,35 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 						</div>
 					)
 				}
+
+				<div className={"daily-tracker-frequency-list"}>
+					{
+						weekdays.map((d) => (
+							<div key={d.id}>
+								<label htmlFor={`daily-tracker-${d.name}`}>Frequency</label>
+								<div style={{
+									display: "flex",
+									gap: "10px"
+								}}>
+									<input id={`daily-tracker-${d.name}`} className={"daily-tracker-frequency"} type="checkbox" checked={draftTrackerInfos.frequency?.days?.includes(d.id) || false} onChange={(e) => {
+										setDraftTrackerInfos((p) => {
+											let days = p.frequency?.days || []
+
+											if(e.target.checked){
+												days.push(d.id)
+											} else {
+												days = days.filter((day) => day != d.id)
+											}
+
+											return ({...p, frequency: { type: "weekdays", days: days} as Frequency})
+										})
+									}}/>
+								</div>
+							</div>
+						))
+					}
+				</div>
+
 				<button type="submit">Create tracker</button>
 			</form>
 		</div>

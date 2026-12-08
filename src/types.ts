@@ -22,8 +22,11 @@ export type MonthNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 
 export type CustomTrackerType = "text" | "duration" | "number" | "rate" | "check";
 
+export type Frequency = { type: "daily" | "weekdays" | "interval", days: (1 | 2 | 3 | 4 | 5 | 6 | 7)[] | undefined, interval: number  } | undefined
+
 export type CustomTracker = {
 	name: string,
+	frequency: Frequency,
 	color: string,
 	tracker: DurationTracker | TextTracker | NumberTracker | CheckTracker | RateTracker
 }

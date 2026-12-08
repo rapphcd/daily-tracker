@@ -98,7 +98,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 				const newLogs = { ...prev };
 				const log = newLogs[todayDate];
 				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits);
-				const trackers = buildTrackers([...plugin.settings.customTrackers], log?.customTrackers);
+				const trackers = buildTrackers([...plugin.settings.customTrackers], log?.customTrackers, log?.date);
 
 				if (!log) {
 					return {...newLogs, [todayDate]: defaultLog(todayDate, habits, [...trackers])}

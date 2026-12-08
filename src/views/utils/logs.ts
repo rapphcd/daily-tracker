@@ -38,15 +38,21 @@ export const buildHabits = (habits : string[], archived : string[], previous : R
 	return builtHabits
 }
 
-export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = []) : CustomTracker[] => {
+export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA") ) : CustomTracker[] => {
 	const builtTrackers : CustomTracker[] = [];
+
+	const day = new Date(date).getDay();
 
 	for( const tracker of trackers){
 		const previousTracker = previous.find((t) => t.name == tracker.name);
+
+		const trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+
+		if(tracker.frequency != undefined && !trackerToday) continue;
+
 		if(previousTracker){
 			builtTrackers.push(previousTracker)
 		} else {
-
 			builtTrackers.push(tracker)
 		}
 	}
