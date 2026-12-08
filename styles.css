@@ -1,0 +1,361 @@
+.daily-tracker-recap {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	height: 100%
+}
+
+.daily-tracker-recap .daily-tracker-recap-date {
+	text-align: center;
+	padding: 1rem;
+	margin: 0;
+}
+
+.daily-tracker-recap .daily-tracker-field-heading {
+	margin: 0;
+	margin-bottom: 8px;
+}
+
+.daily-tracker-recap textarea.daily-tracker-summary {
+	width: 100%;
+	height: fit-content;
+	resize: none;
+	border: 1px solid lightgrey;
+	background-color: var(--background-primary);
+	box-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.daily-tracker-mood,
+.daily-tracker-mood-labels {
+	width: 100%;
+}
+
+.daily-tracker-mood-labels {
+	display: flex;
+	justify-content: space-between;
+	align-items: start;
+	padding: 0 0.3rem 0 0.5rem;
+}
+
+.daily-tracker-habits,
+.daily-tracker-durations {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.daily-tracker-habits {
+	gap: 1rem;
+	flex-direction: column;
+}
+
+.daily-tracker-habit,
+.daily-tracker-work-controls {
+	display: flex;
+	align-items: center;
+
+}
+
+.daily-tracker-durations {
+	display: flex;
+	gap: 1rem;
+	align-items: stretch;
+	flex-wrap: wrap;
+	width: 100%;
+}
+
+.daily-tracker-work,
+.daily-tracker-sleep {
+	display: flex;
+	flex-direction: column;
+}
+
+.daily-tracker-work {
+	justify-content: start;
+	align-items: center;
+}
+
+.daily-tracker-recap .daily-tracker-duration-heading {
+	margin: 0;
+	margin-bottom: 10px;
+	text-wrap: nowrap;
+}
+
+.daily-tracker-work-controls {
+	justify-content: space-around;
+}
+
+.daily-tracker-recap input.daily-tracker-work-input {
+	width: min-content;
+	border: none;
+	padding: 0;
+	box-shadow: none;
+	background-color: var(--background-primary);
+	text-align: center;
+}
+
+.daily-tracker-sleep {
+	width: 100%;
+	justify-content: start;
+	align-items: start;
+}
+
+.daily-tracker-sleep .daily-tracker-sleep-controls {
+	display: grid;
+	width: 100%;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: repeat(2, 1fr);
+	gap: 0.5rem;
+}
+
+.daily-tracker-sleep-controls p {
+	margin: 0;
+	width: fit-content;
+}
+
+.daily-tracker-sleep-controls input[type="time"].dropdown {
+	background-image: none;
+	padding-right: 4px;
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-normal);
+	font-family: var(--font-interface);
+	border-radius: var(--radius-s);
+	outline: none;
+}
+
+.daily-tracker-open-stats {
+	width: 100%;
+}
+
+.daily-tracker-stats,
+.daily-tracker-stats-overview,
+.daily-tracker-stats-breakdown {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.daily-tracker-stats {
+	height: 100%;
+	width: 100%;
+}
+
+.daily-tracker-stats .daily-tracker-stats-title {
+	text-align: center;
+	padding: 0 1rem 0.5rem;
+	margin: 0;
+}
+
+.daily-tracker-stats-columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	width: 100%;
+	gap: 10px;
+}
+
+.daily-tracker-stats-mobile {
+	flex-direction: column;
+}
+
+.daily-tracker-stats-overview,
+.daily-tracker-stats-overview-card {
+	justify-content: space-between;
+}
+
+.daily-tracker-stats-overview,
+.daily-tracker-stats-card {
+	width: 100%;
+}
+
+.daily-tracker-stats-overview,
+.daily-tracker-stats-overview-card,
+.daily-tracker-stats-compact-card {
+	flex: 1;
+}
+
+.daily-tracker-stats-card {
+	background-color: var(--background-primary);
+	border-radius: var(--radius-l);
+	border: 2px solid var(--background-modifier-border);
+	padding: 1rem;
+}
+
+.daily-tracker-stats-overview-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.daily-tracker-stats-compact-card {
+	padding: 0.5rem;
+}
+
+.daily-tracker-stats .daily-tracker-stats-heading {
+	text-align: center;
+	padding: 0 1rem;
+	margin: 0 0 10px;
+}
+
+.daily-tracker-stats-averages,
+.daily-tracker-sleep-work-chart {
+	height: fit-content;
+}
+
+.daily-tracker-average-values {
+	display: flex;
+	justify-content: space-around;
+	align-items: start;
+	gap: 10px;
+}
+
+.daily-tracker-average-value {
+	font-size: 20px;
+	margin: 0;
+}
+
+.daily-tracker-average-label {
+	font-size: 8px;
+	margin-top: 0;
+}
+
+.daily-tracker-sleep-work-chart {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.daily-tracker-recap-subcard {
+	background-color: var(--background-primary);
+	border-radius: var(--radius-l);
+	height: 100%;
+	width: 100%;
+	padding: 1rem;
+}
+.daily-tracker-bento-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.daily-tracker-bento-row > :only-child {
+	grid-column: 1 / -1;
+}
+
+.truncate {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.daily-tracker-custom-trackers-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.daily-tracker-custom-tracker {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	justify-content: center;
+	align-items: start;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: start;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input-number {
+	display: flex;
+	justify-content: center;
+	align-items: start;
+	gap: 5px;
+	width: 100%;
+}
+
+.daily-tracker-custom-tracker-input-check {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: start;
+	align-items: start;
+	gap: 0.5rem;
+}
+
+.daily-tracker-custom-trackers-form-element {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.daily-tracker-custom-trackers-form-element input,
+.daily-tracker-custom-trackers-form-element select {
+	width: 100%;
+}
+
+.daily-tracker-recap-card {
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-m);
+	height: 100%;
+	width: 100%;
+	padding: 1rem;
+}
+
+.daily-tracker-recap-item-info {
+	margin: 0;
+	font-size: 35px;
+}
+
+.daily-tracker-recap-item-subtext {
+	font-size: 15px;
+}
+
+.daily-tracker-frequency-list {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	font-size: 20px;
+	gap: 0.5rem;
+	font-weight: bold;
+}
+
+.daily-tracker-frequency-span {
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid black;
+	border-radius: 50%;
+}
+
+.daily-tracker-frequency-input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.daily-tracker-frequency-span {
+	cursor: pointer;
+}
+
+.daily-tracker-frequency-list label:has(input:checked) span {
+	background-color: var(--interactive-accent);
+	border: var(--interactive-accent);
+	color: white;
+}
+
+@container (max-width: 290px) {
+	.daily-tracker-bento-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
