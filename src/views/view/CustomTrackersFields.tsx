@@ -25,19 +25,19 @@ function HabitsFields() {
 						switch (tracker.tracker.type) {
 							case "number":
 								toReturn = <NumberTrackerInput name={tracker.name} color={tracker.color}
-															   tracker={tracker.tracker}/>;
+															   tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 							case "duration":
 								toReturn = <NumberTrackerInput name={tracker.name} color={tracker.color}
-															   tracker={tracker.tracker}/>;
+															   tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 							case "check":
 								toReturn = <CheckTrackerInput name={tracker.name} color={tracker.color}
-															  tracker={tracker.tracker}/>;
+															  tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 							case "text":
 								toReturn = <TextInputTracker name={tracker.name} color={tracker.color}
-															 tracker={tracker.tracker}/>;
+															 tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 						}
 						return (
@@ -85,7 +85,7 @@ function HabitsFields() {
 									backgroundColor: tracker.color
 								}}></span><span>{tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
 								</label>
-								<RateInputTracker name={tracker.name} color={tracker.color} tracker={tracker.tracker}/>
+								<RateInputTracker name={tracker.name} color={tracker.color} tracker={tracker.tracker} frequency={tracker.frequency}/>
 							</div>
 						)
 					})

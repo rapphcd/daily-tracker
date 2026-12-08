@@ -1,13 +1,14 @@
-import {CheckTracker} from "../../../types";
+import {CheckTracker, Frequency} from "../../../types";
 import {useTracking} from "../../TrackingContext";
 
 interface Props {
 	name: string,
 	color: string,
-	tracker: CheckTracker
+	tracker: CheckTracker,
+	frequency: Frequency
 }
 
-function CheckTrackerInput({tracker, name, color}: Props) {
+function CheckTrackerInput({tracker, name, color, frequency}: Props) {
 	const {selectedLog, saveTodayLog} = useTracking();
 
 	if (!selectedLog) return null;
@@ -24,6 +25,7 @@ function CheckTrackerInput({tracker, name, color}: Props) {
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
 						name,
 						color,
+						frequency,
 						tracker: {...tracker, value: e.target.checked}
 					}]
 				});

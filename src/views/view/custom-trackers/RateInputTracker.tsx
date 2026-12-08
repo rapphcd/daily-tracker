@@ -1,13 +1,14 @@
-import {RateTracker} from "../../../types";
+import {Frequency, RateTracker} from "../../../types";
 import {useTracking} from "../../TrackingContext";
 
 interface Props {
 	name: string,
 	color: string,
-	tracker: RateTracker
+	tracker: RateTracker,
+	frequency: Frequency
 }
 
-function NumberTrackerInput({tracker, name, color}: Props) {
+function NumberTrackerInput({tracker, name, color, frequency}: Props) {
 	const {selectedLog, saveTodayLog} = useTracking();
 	if (!selectedLog) return null;
 	return (
@@ -30,6 +31,7 @@ function NumberTrackerInput({tracker, name, color}: Props) {
 						customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
 							name,
 							color,
+							frequency,
 							tracker: {...tracker, value: e.target.valueAsNumber}
 						}]
 					});

@@ -1,13 +1,14 @@
-import {TextTracker} from "../../../types";
+import {Frequency, TextTracker} from "../../../types";
 import {useTracking} from "../../TrackingContext";
 
 interface Props {
 	name: string,
 	color: string,
-	tracker: TextTracker
+	tracker: TextTracker,
+	frequency: Frequency
 }
 
-function TextInputTracker({tracker, name, color}: Props) {
+function TextInputTracker({tracker, name, color, frequency}: Props) {
 	const {selectedLog, saveTodayLog} = useTracking();
 	if (!selectedLog) return null;
 	return (
@@ -25,6 +26,7 @@ function TextInputTracker({tracker, name, color}: Props) {
 					customTrackers: [...selectedLog.customTrackers.filter((t) => t.name != name), {
 						name,
 						color,
+						frequency,
 						tracker: {...tracker, value: e.target.value}
 					}]
 				});
