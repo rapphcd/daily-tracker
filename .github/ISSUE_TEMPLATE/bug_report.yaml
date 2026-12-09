@@ -1,0 +1,41 @@
+name: Bug report
+description: Describe a problem encountered on Daily tracker
+title: "[Bug] "
+body:
+    - type: markdown
+      id: already-exists
+      attributes:
+          value: Please check if an issue already exists for the bug you encountered.
+    - type: textarea
+      id: problem
+      attributes:
+          label: What is the problem ?
+          description: Describe what's happening.
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproduce
+      attributes:
+          label: How to reproduce ?
+          description: Describe steps to reproduce the bug.
+          placeholder: |
+              1. Open...
+              2. Click on...
+              3. See that...
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+      validations:
+          required: false
+
+    - type: input
+      id: versions
+      attributes:
+          label: Obsidian version and Daily tracker version
+      validations:
+          required: true
