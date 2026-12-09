@@ -41,7 +41,7 @@ function RecapWidget({ recap } : Props) {
 			</div>
 			<div className={"daily-tracker-recap-card"}>
 				<h2 className={"daily-tracker-recap-item-info"}>{recap.bestHabit}</h2>
-				<p className={"daily-tracker-recap-item-subtext"}>best habit</p>
+				<p className={"daily-tracker-recap-item-subtext"}>best habit with { recap.timesOfBestHab } times completed</p>
 			</div>
 		</div>
 	)

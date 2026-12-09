@@ -153,7 +153,6 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 			workDays+=1
 		}
 
-
 		for(let habit of Object.keys(log.habits)){
 			if(!log.habits[habit]) continue;
 			const habrecord = habits[habit] || 0;
@@ -161,7 +160,9 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 		}
 
 		for(let tracker of log.customTrackers){
-			if(tracker.tracker.type == "rate" || tracker.tracker.value != tracker.tracker.goal) continue;
+			if(tracker.tracker.type == "rate") continue;
+			if(tracker.tracker.type == "text" && tracker.tracker.value.length != tracker.tracker.goal) continue;
+			if(tracker.tracker.type != "text" && tracker.tracker.value != tracker.tracker.goal) continue;
 			const trackRecord = habits[tracker.name] || 0;
 			habits[tracker.name] = trackRecord + 1
 		}
@@ -186,6 +187,7 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 		studyDays: studyDays || 0,
 		workDays: workDays || 0,
 		totalWork: Math.floor(totalWork) || 0,
-		bestHabit: bestHab
+		bestHabit: bestHab,
+		timesOfBestHab: habits[bestHab] || 0
 	}
 }
