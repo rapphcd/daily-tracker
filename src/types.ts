@@ -74,7 +74,8 @@ export type GlobalRecap = {
 	studyDays: number,
 	workDays: number,
 	totalWork: number,
-	bestHabit: string
+	bestHabit: string,
+	timesOfBestHab: number
 }
 
 declare module "obsidian" {
