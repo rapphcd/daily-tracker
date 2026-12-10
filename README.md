@@ -1,4 +1,4 @@
-# Daily Tracker
+# Daily Tracker v1.2.0
 
 Habit tracking and daily statistics directly in Obsidian.
 ## Overview
