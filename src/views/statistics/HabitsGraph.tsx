@@ -1,4 +1,4 @@
-import {Legend, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart} from "recharts";
+import {Legend, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer} from "recharts";
 import {useEffect, useState} from "react";
 import {Logs} from "../../types";
 
@@ -9,7 +9,7 @@ interface Props {
 	archived: string[]
 }
 
-function HabitsGraph({ logs, archived } : Props) {
+function HabitsGraph({logs, archived}: Props) {
 	const [data, setData] = useState<{ habit: string, A: number, B: number, letter: string }[]>([]);
 
 	useEffect(() => {
@@ -34,7 +34,7 @@ function HabitsGraph({ logs, archived } : Props) {
 					regist.times += 1;
 
 
-					if(habit){
+					if (habit) {
 						regist.completed += 1;
 					}
 
@@ -70,38 +70,35 @@ function HabitsGraph({ logs, archived } : Props) {
 		<>
 			{
 				data.length >= 3 ? (
-					<RadarChart
-						style={{width: '100%', height: "100%", minWidth: "10rem", aspectRatio: 1.2}}
-						responsive
-						outerRadius="70%"
-						data={data}
-					>
-						<PolarGrid/>
-						<PolarAngleAxis dataKey="habit" tickFormatter={(value: string) => {
-							const item = data.find((v) => v.habit == value);
-							return item ? item.letter : value;
-						}}/>
-						<Legend
-							content={() => (
-								<div style={{
-									display: 'flex',
-									justifyContent: 'center',
-									gap: '5px',
-									marginTop: '5px',
-									flexWrap: "wrap"
-								}}>
-									{data.map((item, index) => (
-										<div key={index} style={{fontSize: '10px'}}>
-											<strong>{item.letter}</strong>: {item.habit}
-										</div>
-									))}
-								</div>
-							)}
-						/>
-						<PolarRadiusAxis/>
-						<Radar name="n" dataKey="B" stroke="#8884d8" fill="#8884d8"
-							   fillOpacity={0.6}/>
-					</RadarChart>
+					<ResponsiveContainer width="100%" aspect={1.2} minWidth="10rem">
+						<RadarChart outerRadius="70%" data={data}>
+							<PolarGrid/>
+							<PolarAngleAxis dataKey="habit" tickFormatter={(value: string) => {
+								const item = data.find((v) => v.habit == value);
+								return item ? item.letter : value;
+							}}/>
+							<Legend
+								content={() => (
+									<div style={{
+										display: 'flex',
+										justifyContent: 'center',
+										gap: '5px',
+										marginTop: '5px',
+										flexWrap: "wrap"
+									}}>
+										{data.map((item, index) => (
+											<div key={index} style={{fontSize: '10px'}}>
+												<strong>{item.letter}</strong>: {item.habit}
+											</div>
+										))}
+									</div>
+								)}
+							/>
+							<PolarRadiusAxis/>
+							<Radar name="n" dataKey="B" stroke="#8884d8" fill="#8884d8"
+								   fillOpacity={0.6}/>
+						</RadarChart>
+					</ResponsiveContainer>
 				) : (
 					<div style={{
 						width: '100%',
