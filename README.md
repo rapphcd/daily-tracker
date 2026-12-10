@@ -8,7 +8,7 @@ Daily Tracker is an Obsidian plugin for tracking habits, productivity, mood, and
 
 - **Right sidebar view** for quick daily logging.
 - **Habit tracking** with up to 5 active habits, optional streaks, and habit archiving.
-- **Custom trackers** for checkboxes, numbers, durations, ratings, and text.
+- **Custom trackers** for checkboxes, numbers, durations, ratings, and text. Custom frequencies, defined by either weekdays or interval.
 - **Daily progress** in Obsidian's status bar based on completed habits and goals from Check, Number, Duration, and Text trackers. The completion calendar uses the same score.
 - **Time logging** for work and sleep. Log 0–24 hours of work, with 30-minute steps using the buttons. Set a bedtime and wake-up time to calculate sleep duration, including across midnight.
 - **Mood and energy** on separate 1–5 scales.
