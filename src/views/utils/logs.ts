@@ -24,6 +24,16 @@ const priorities = {
 	rate: 5,
 }
 
+export const weekdays: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7, name: string}[] = [
+	{ id: 1, name: "Monday" },
+	{ id: 2, name: "Tuesday" },
+	{ id: 3, name: "Wednesday" },
+	{ id: 4, name: "Thursday" },
+	{ id: 5, name: "Friday" },
+	{ id: 6, name: "Saturday" },
+	{ id: 7, name: "Sunday" }
+]
+
 export const defaultLog = (date: string, hab: Record<string, boolean>, trackers : CustomTracker[]) : DailyLog => (
 	{habits: hab, tag: "", sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: date, mood: 3, energy: 3, customTrackers: trackers}
 )
@@ -38,15 +48,30 @@ export const buildHabits = (habits : string[], archived : string[], previous : R
 	return builtHabits
 }
 
-export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA") ) : CustomTracker[] => {
+export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA"), plugin : DailyTracker ) : CustomTracker[] => {
 	const builtTrackers : CustomTracker[] = [];
 
 	const day = new Date(date).getDay();
 
-	for( const tracker of trackers){
+	for( let tracker of trackers){
 		const previousTracker = previous.find((t) => t.name == tracker.name);
 
-		const trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+		let trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+
+		if(tracker.frequency?.type == "interval" && tracker.frequency.interval != undefined && (tracker.frequency.interval.nextDate <= date || tracker.frequency.interval.lastDate == date)){
+			trackerToday = true;
+			if(tracker.frequency.interval.nextDate <= date){
+				tracker.frequency.interval.lastDate = date;
+
+				const nextDate = new Date(tracker.frequency.interval.nextDate);
+				while (nextDate.toLocaleDateString("fr-CA") <= date){
+					nextDate.setDate(nextDate.getDate() + tracker.frequency.interval.interval)
+				}
+
+				tracker.frequency.interval.nextDate = nextDate.toLocaleDateString("fr-CA");
+				plugin.settings.customTrackers = [...plugin.settings.customTrackers.filter((t) => t.name != tracker.name), tracker]
+			}
+		}
 
 		if(tracker.frequency != undefined && !trackerToday) continue;
 

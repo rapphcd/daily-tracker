@@ -3,6 +3,7 @@ import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender }
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
 import {exportFile} from "./views/utils/settings";
+import {weekdays} from "./views/utils/logs";
 
 export interface DailyTrackerSettings {
 	habits: string[];
@@ -114,19 +115,33 @@ export class SettingsTab extends PluginSettingTab {
 								}));
 						},
 					},
-					...customTrackers.map((customTracker): SettingDefinitionRender => ({
-						name: customTracker.name,
-						render: (setting) => {
-							setting.addButton((button) => button
-								.setIcon('trash')
-								.setTooltip('Delete custom tracker')
-								.setDestructive()
-								.onClick(async () => {
-									this.plugin.settings.customTrackers = customTrackers.filter((tracker) => tracker.name !== customTracker.name);
-									await this.saveAndRefresh();
-								}));
-						},
-					})),
+					...customTrackers.map((customTracker): SettingDefinitionRender => {
+
+						let desc = "No frequency"
+
+						if(customTracker.frequency?.type == "weekdays"){
+							desc = `${customTracker.frequency.days?.map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
+						}
+
+						if(customTracker.frequency?.type == "interval"){
+							desc = customTracker.frequency.interval?.interval == 1 ? "Everyday" : `Every ${customTracker.frequency.interval?.interval} days.`
+						}
+
+						return {
+							name: customTracker.name,
+							desc: desc,
+							render: (setting) => {
+								setting.addButton((button) => button
+									.setIcon('trash')
+									.setTooltip('Delete custom tracker')
+									.setDestructive()
+									.onClick(async () => {
+										this.plugin.settings.customTrackers = customTrackers.filter((tracker) => tracker.name !== customTracker.name);
+										await this.saveAndRefresh();
+									}));
+							},
+						};
+					}),
 				],
 			},
 			{
