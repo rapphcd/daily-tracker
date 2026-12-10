@@ -3,16 +3,7 @@ import {useEffect, useState} from "react";
 import {CustomTrackerType, DurationTracker, Frequency, NumberTracker, RateTracker, TextTracker} from "../../types";
 import NumberForm from "./custom-trackers-form/NumberForm";
 import {Modal} from "obsidian";
-
-const weekdays: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7, name: string}[] = [
-	{ id: 1, name: "Monday" },
-	{ id: 2, name: "Tuesday" },
-	{ id: 3, name: "Wednesday" },
-	{ id: 4, name: "Thursday" },
-	{ id: 5, name: "Friday" },
-	{ id: 6, name: "Saturday" },
-	{ id: 7, name: "Sunday" }
-]
+import {weekdays} from "../utils/logs";
 
 interface Props {
 	plugin: DailyTracker,
@@ -185,7 +176,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 				}}>
 					<label htmlFor={"daily-tracker-custom-type"}>Frequency type</label>
 					<select id={"daily-tracker-custom-type"} value={frequencyType} onChange={(e) => {
-						setFrequencyType((p) => e.target.value as "weekdays" | "interval")
+						setFrequencyType(e.target.value as "weekdays" | "interval")
 					}}>
 						<option value={"weekdays"}>Weekdays</option>
 						<option value={"interval"}>Interval</option>

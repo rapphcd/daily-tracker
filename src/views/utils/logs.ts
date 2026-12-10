@@ -24,6 +24,16 @@ const priorities = {
 	rate: 5,
 }
 
+export const weekdays: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7, name: string}[] = [
+	{ id: 1, name: "Monday" },
+	{ id: 2, name: "Tuesday" },
+	{ id: 3, name: "Wednesday" },
+	{ id: 4, name: "Thursday" },
+	{ id: 5, name: "Friday" },
+	{ id: 6, name: "Saturday" },
+	{ id: 7, name: "Sunday" }
+]
+
 export const defaultLog = (date: string, hab: Record<string, boolean>, trackers : CustomTracker[]) : DailyLog => (
 	{habits: hab, tag: "", sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: date, mood: 3, energy: 3, customTrackers: trackers}
 )
