@@ -38,7 +38,7 @@ export const buildHabits = (habits : string[], archived : string[], previous : R
 	return builtHabits
 }
 
-export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA") ) : CustomTracker[] => {
+export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA"), plugin : DailyTracker ) : CustomTracker[] => {
 	const builtTrackers : CustomTracker[] = [];
 
 	const day = new Date(date).getDay();
@@ -46,7 +46,21 @@ export const buildTrackers = (trackers : CustomTracker[], previous : CustomTrack
 	for( const tracker of trackers){
 		const previousTracker = previous.find((t) => t.name == tracker.name);
 
-		const trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+		let trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+
+		if(tracker.frequency?.type == "interval" && date == new Date().toLocaleDateString("fr-CA") && date != tracker.frequency.interval.lastProcessed){
+			let remaining = 0;
+			if (tracker.frequency.interval.remaining == 0){
+				remaining = tracker.frequency.interval.set
+				trackerToday = true;
+			} else {
+				remaining = tracker.frequency.interval.remaining - 1;
+			}
+
+			tracker.frequency.interval.remaining = remaining;
+			tracker.frequency.interval.lastProcessed = date;
+			plugin.settings.customTrackers = [...plugin.settings.customTrackers.filter((t) => t.name != tracker.name), tracker]
+		}
 
 		if(tracker.frequency != undefined && !trackerToday) continue;
 
