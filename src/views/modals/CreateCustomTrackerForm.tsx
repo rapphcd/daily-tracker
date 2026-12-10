@@ -75,7 +75,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 			if(frequencyType == "weekdays"){
 				setDraftTrackerInfos((p) => ({...p, frequency: { type: "weekdays", days: [] as DayNumber[] } as Frequency}));
 			} else {
-				setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { set: 1, remaining: 1 } } as Frequency}));
+				setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { interval: 1, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") } } as Frequency}));
 			}
 		}
 
@@ -242,8 +242,8 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 								alignItems: "center"
 							}}>
 								<label htmlFor={"ddaily-tracker-custom-text-length"}>Every</label>
-								<input id={`daily-tracker-frequency-interval`} type="number" value={draftTrackerInfos.frequency?.interval?.set || 1} min={1} onChange={(e) => {
-									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { set: e.target.valueAsNumber, remaining: 1 }} as Frequency}))
+								<input id={`daily-tracker-frequency-interval`} type="number" value={draftTrackerInfos.frequency?.interval?.interval || 1} step={1} min={1} onChange={(e) => {
+									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { interval: e.target.valueAsNumber, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") }} as Frequency}))
 								}}/>
 								<span>days</span>
 							</div>

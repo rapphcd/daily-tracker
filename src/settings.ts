@@ -124,7 +124,7 @@ export class SettingsTab extends PluginSettingTab {
 						}
 
 						if(customTracker.frequency?.type == "interval"){
-							desc = `Every ${customTracker.frequency?.interval.set} days.`
+							desc = customTracker.frequency.interval?.interval == 1 ? "Everyday" : `Every ${customTracker.frequency.interval?.interval} days.`
 						}
 
 						return {

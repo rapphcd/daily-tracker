@@ -24,7 +24,7 @@ export type CustomTrackerType = "text" | "duration" | "number" | "rate" | "check
 
 export type DayNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7
 
-export type Frequency = { type: "weekdays" | "interval", days: DayNumber[] | undefined, interval: { set: number, remaining: number, lastProcessed: string}  } | undefined
+export type Frequency = { type: "weekdays" | "interval", days: DayNumber[] | undefined, interval: { interval: number, lastDate: string, nextDate: string} | undefined  } | undefined
 
 export type CustomTracker = {
 	name: string,
