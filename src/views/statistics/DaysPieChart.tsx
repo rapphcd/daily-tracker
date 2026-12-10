@@ -1,5 +1,5 @@
 import {
-	Pie, PieChart
+	Pie, PieChart, ResponsiveContainer
 } from "recharts";
 import {Logs} from "../../types";
 import {useEffect, useState} from "react";
@@ -11,7 +11,7 @@ interface Props {
 	logs: Logs
 }
 
-function DaysPieChart({ logs} : Props) {
+function DaysPieChart({logs}: Props) {
 	const [data, setData] = useState<string[]>([])
 
 	useEffect(() => {
@@ -35,12 +35,12 @@ function DaysPieChart({ logs} : Props) {
 						const [m, j] = log.date.split("-").slice(1);
 
 						let otherTime = 0
-						if(log.sleep == undefined) {
+						if (log.sleep == undefined) {
 							otherTime = 24 - log.workTime;
 						} else {
 							otherTime = 24 - log.workTime - (log.sleep.time / 60)
 						}
-						if(otherTime < 0){
+						if (otherTime < 0) {
 							otherTime = 0
 						}
 						return (
@@ -56,38 +56,38 @@ function DaysPieChart({ logs} : Props) {
 									paddingBottom: "10px",
 									fontSize: "9px",
 								}}>{j}/{m}</h4>
-								<PieChart
-									style={{width: '100%', height: 'fit-content', aspectRatio: 1}}
-									responsive>
-									<Pie
-										data={[
-											{
-												name: "Sleep time",
-												value: (log.sleep != undefined ? log.sleep.time : 0) / 60,
-												fill: "#8884d8"
-											},
-											{
-												name: "Work time",
-												value: log.workTime,
-												fill: "#82ca9d"
-											},
-											{
-												name: "Other",
-												value:  otherTime,
-												fill: "#FFBB28"
-											}
-										]}
-										cx="50%"
-										cy="50%"
-										innerRadius="75%"
-										outerRadius="100%"
-										cornerRadius="50%"
-										fill="#8884d8"
-										paddingAngle={5}
-										dataKey="value"
-										isAnimationActive={true}
-									/>
-								</PieChart>
+								<ResponsiveContainer width="100%" aspect={1}>
+									<PieChart>
+										<Pie
+											data={[
+												{
+													name: "Sleep time",
+													value: (log.sleep != undefined ? log.sleep.time : 0) / 60,
+													fill: "#8884d8"
+												},
+												{
+													name: "Work time",
+													value: log.workTime,
+													fill: "#82ca9d"
+												},
+												{
+													name: "Other",
+													value: otherTime,
+													fill: "#FFBB28"
+												}
+											]}
+											cx="50%"
+											cy="50%"
+											innerRadius="75%"
+											outerRadius="100%"
+											cornerRadius="50%"
+											fill="#8884d8"
+											paddingAngle={5}
+											dataKey="value"
+											isAnimationActive={true}
+										/>
+									</PieChart>
+								</ResponsiveContainer>
 							</div>
 						)
 					})
