@@ -1,6 +1,14 @@
 import DailyTracker from "../../main";
 import {useEffect, useState} from "react";
-import {CustomTrackerType, DurationTracker, Frequency, NumberTracker, RateTracker, TextTracker} from "../../types";
+import {
+	CustomTrackerType,
+	DayNumber,
+	DurationTracker,
+	Frequency,
+	NumberTracker,
+	RateTracker,
+	TextTracker
+} from "../../types";
 import NumberForm from "./custom-trackers-form/NumberForm";
 import {Modal} from "obsidian";
 import {weekdays} from "../utils/logs";
@@ -61,6 +69,18 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 		}
 		updateNumberType()
 	}, [draftTrackerInfos.type]);
+
+	useEffect(() => {
+		const updateFrequencyType = () => {
+			if(frequencyType == "weekdays"){
+				setDraftTrackerInfos((p) => ({...p, frequency: { type: "weekdays", days: [] as DayNumber[] } as Frequency}));
+			} else {
+				setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { set: 1, remaining: 1 } } as Frequency}));
+			}
+		}
+
+		updateFrequencyType()
+	}, [frequencyType])
 
 	return (
 		<div>
@@ -222,8 +242,8 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 								alignItems: "center"
 							}}>
 								<label htmlFor={"ddaily-tracker-custom-text-length"}>Every</label>
-								<input id={`daily-tracker-frequency-interval`} type="number" value={draftTrackerInfos.frequency?.interval?.set || 0} onChange={(e) => {
-									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { set: e.target.valueAsNumber, remaining: 0}} as Frequency}))
+								<input id={`daily-tracker-frequency-interval`} type="number" value={draftTrackerInfos.frequency?.interval?.set || 1} min={1} onChange={(e) => {
+									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { set: e.target.valueAsNumber, remaining: 1 }} as Frequency}))
 								}}/>
 								<span>days</span>
 							</div>

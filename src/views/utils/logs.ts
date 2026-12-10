@@ -58,18 +58,23 @@ export const buildTrackers = (trackers : CustomTracker[], previous : CustomTrack
 
 		let trackerToday = tracker.frequency?.type == 'weekdays' && (tracker.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
 
-		if(tracker.frequency?.type == "interval" && date == new Date().toLocaleDateString("fr-CA") && date != tracker.frequency.interval.lastProcessed){
-			let remaining = 0;
-			if (tracker.frequency.interval.remaining == 0){
+		if(tracker.frequency?.type == "interval" && date == new Date().toLocaleDateString("fr-CA")){
+			let remaining = 1;
+			if (tracker.frequency.interval.remaining == 1 || tracker.frequency.interval.set == 1){
 				remaining = tracker.frequency.interval.set
 				trackerToday = true;
 			} else {
 				remaining = tracker.frequency.interval.remaining - 1;
 			}
 
-			tracker.frequency.interval.remaining = remaining;
-			tracker.frequency.interval.lastProcessed = date;
-			plugin.settings.customTrackers = [...plugin.settings.customTrackers.filter((t) => t.name != tracker.name), tracker]
+
+			if(date != tracker.frequency.interval.lastProcessed){
+				tracker.frequency.interval.remaining = remaining;
+				tracker.frequency.interval.lastProcessed = date;
+				plugin.settings.customTrackers = [...plugin.settings.customTrackers.filter((t) => t.name != tracker.name), tracker]
+			} else {
+				trackerToday = true;
+			}
 		}
 
 		if(tracker.frequency != undefined && !trackerToday) continue;
