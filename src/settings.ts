@@ -120,7 +120,7 @@ export class SettingsTab extends PluginSettingTab {
 						let desc = "No frequency"
 
 						if(customTracker.frequency?.type == "weekdays"){
-							desc = `${customTracker.frequency.days?.map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
+							desc = `${customTracker.frequency.days?.sort((a, b) => a < b ? -1 : 1).map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
 						}
 
 						if(customTracker.frequency?.type == "interval"){
