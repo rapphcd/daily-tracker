@@ -4,9 +4,10 @@ import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 import RateInputTracker from "./custom-trackers/RateInputTracker";
 import TextInputTracker from "./custom-trackers/TextInputTracker";
 import {sortTrackers} from "../utils/logs";
+import {getStreakForHabit, getStreakForTracker} from "../utils/streaks";
 
 function HabitsFields() {
-	const {selectedLog} = useTracking();
+	const {selectedLog, plugin, logs} = useTracking();
 	if (selectedLog == undefined) return <div></div>;
 
 	return (
@@ -40,6 +41,12 @@ function HabitsFields() {
 															 tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 						}
+
+						let streak = 0;
+						if (plugin.settings.streaks) {
+							streak = getStreakForTracker(logs, tracker.name, tracker.frequency);
+						}
+
 						return (
 							<div key={tracker.name}
 							     className={`daily-tracker-custom-tracker ${tracker.tracker.type == "check" ? "daily-tracker-custom-tracker-input-check" : ""}`}>
@@ -53,7 +60,7 @@ function HabitsFields() {
 									width: "1rem",
 									borderRadius: "100%",
 									backgroundColor: tracker.color
-								}}></span><span>{tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
+								}}></span><span>{streak > 0 && `${streak}🔥 `} {tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
 								</label>
 								{toReturn}
 							</div>
