@@ -23,6 +23,8 @@ export const getStreakForHabit = (logs : Logs, habitId : string) => {
 }
 
 export const getStreakForTracker = (logs : Logs, trackerName : string, frequency: Frequency) => {
+	if(!frequency) return 0;
+
 	let streak = 0;
 	const date = new Date();
 
@@ -32,13 +34,20 @@ export const getStreakForTracker = (logs : Logs, trackerName : string, frequency
 		date.setDate(date.getDate() - 1);
 	}
 
+	let lastDate = frequency.interval?.lastDate;
+
 	while (true) {
 		const data = logs[date.toLocaleDateString("fr-CA")];
 
 		if(!data) break;
 
 		const day = date.getDay();
-		let trackerToday = frequency?.type == 'weekdays' && (frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+		let trackerToday = false;
+		if(frequency.type == "weekdays"){
+			trackerToday = (frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+		} else {
+			trackerToday = date.toLocaleDateString("fr-CA") == lastDate;
+		}
 
 		if(!trackerToday){
 			date.setDate(date.getDate() - 1);
@@ -52,6 +61,11 @@ export const getStreakForTracker = (logs : Logs, trackerName : string, frequency
 		if (tracker.tracker.value != tracker.tracker.goal) break;
 
 		streak += 1;
+		if(frequency.type == "interval"){
+			const d = new Date();
+			d.setDate((new Date(lastDate || date).getDate() - (frequency.interval?.interval || 1) ))
+			lastDate = d.toLocaleDateString("fr-CA");
+		}
 		date.setDate(date.getDate() - 1);
 	}
 
