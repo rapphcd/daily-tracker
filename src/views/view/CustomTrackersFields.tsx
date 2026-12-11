@@ -4,7 +4,7 @@ import CheckTrackerInput from "./custom-trackers/CheckTrackerInput";
 import RateInputTracker from "./custom-trackers/RateInputTracker";
 import TextInputTracker from "./custom-trackers/TextInputTracker";
 import {sortTrackers} from "../utils/logs";
-import {getStreakForHabit, getStreakForTracker} from "../utils/streaks";
+import {getStreakForTracker} from "../utils/streaks";
 
 function HabitsFields() {
 	const {selectedLog, plugin, logs} = useTracking();
