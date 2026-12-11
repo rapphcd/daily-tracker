@@ -212,12 +212,14 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 						frequencyType == "weekdays" ? (
 							<div className={"daily-tracker-frequency-list"}>
 								{
-									weekdays.map((d) => (
-										<label key={d.id} style={{
-											position: "relative"
-										}}>
-											<span className={"daily-tracker-frequency-span"}>{d.name.charAt(0)}</span>
-											<input id={`daily-tracker-${d.name}`} className={"daily-tracker-frequency-input"} type="checkbox" checked={draftTrackerInfos.frequency?.days?.includes(d.id) || false} onChange={(e) => {
+									weekdays.map((d) => {
+										const isSelected = draftTrackerInfos.frequency?.days?.includes(d.id) || false;
+										return (
+											<label key={d.id} style={{
+												position: "relative"
+											}} className={isSelected ? "daily-tracker-frequency-label-selected" : undefined}>
+												<span className={"daily-tracker-frequency-span"}>{d.name.charAt(0)}</span>
+												<input id={`daily-tracker-${d.name}`} className={"daily-tracker-frequency-input"} type="checkbox" checked={isSelected} onChange={(e) => {
 												setDraftTrackerInfos((p) => {
 													let days = p.frequency?.days || []
 
@@ -231,8 +233,9 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 												})
 											}}/>
 										</label>
-									))
-								}
+									);
+								})
+							}
 							</div>
 						) : (
 							<div className={"daily-tracker-custom-text-length"} style={{

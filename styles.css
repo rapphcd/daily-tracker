@@ -348,7 +348,7 @@
 	cursor: pointer;
 }
 
-.daily-tracker-frequency-list label:has(input:checked) span {
+.daily-tracker-frequency-label-selected span {
 	background-color: var(--interactive-accent);
 	border: var(--interactive-accent);
 	color: white;
