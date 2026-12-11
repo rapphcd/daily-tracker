@@ -1,7 +1,7 @@
 {
 	"id": "daily-tracker",
 	"name": "Daily Tracker",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"minAppVersion": "1.14.4",
 	"description": "Habit tracking, custom trackers and daily statistics.",
 	"author": "rapphcd",
