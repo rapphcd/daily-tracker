@@ -4,7 +4,7 @@ export type DailyLog = {
 	date: string;
 	tag: Tag |undefined;
 	summary: string;
-	habits: Record<string, boolean>;
+	habits: Record<string, Habit | boolean>;
 	workTime: number;
 	sleep: {
 		time: number,
@@ -17,6 +17,12 @@ export type DailyLog = {
 }
 
 export type Logs = Record<string, DailyLog>
+
+export type Habit = {
+	name: string,
+	frequency: Frequency,
+	completed: boolean
+}
 
 export type MonthNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 

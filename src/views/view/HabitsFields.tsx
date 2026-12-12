@@ -24,14 +24,14 @@ function HabitsFields() {
 								id={habit}
 								name={habit}
 								type="checkbox"
-								checked={selectedLog.habits[habit]}
+								checked={typeof selectedLog.habits[habit] == "boolean" ? selectedLog.habits[habit] : selectedLog.habits[habit]?.completed}
 								onChange={(e) => {
 									if (selectedLog.habits[habit] == undefined) return;
 									saveTodayLog({
 										...selectedLog,
 										habits: {
 											...selectedLog.habits,
-											[habit]: e.target.checked
+											[habit]: typeof selectedLog.habits[habit] == "boolean" ? e.target.checked : {...selectedLog.habits[habit], completed: e.target.checked}
 										}
 									});
 								}}

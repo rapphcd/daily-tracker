@@ -1,4 +1,4 @@
-import {CustomTracker, Logs} from './types';
+import {CustomTracker, Habit, Logs} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
@@ -6,7 +6,7 @@ import {exportFile} from "./views/utils/settings";
 import {weekdays} from "./views/utils/logs";
 
 export interface DailyTrackerSettings {
-	habits: string[];
+	habits: Habit[] | string[];
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
@@ -14,7 +14,11 @@ export interface DailyTrackerSettings {
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
-	habits: ['Lire', 'Sport', 'Détente'],
+	habits: [
+		{ name: 'Lire', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
+		{ name: 'Sport', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
+		{ name: 'Détente', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } }
+	],
 	archivedHabits: [],
 	logs: {},
 	streaks: true,
@@ -31,7 +35,7 @@ export class SettingsTab extends PluginSettingTab {
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		const { habits, archivedHabits, customTrackers } = this.plugin.settings;
-		const activeHabitCount = habits.filter((habit) => !archivedHabits.includes(habit)).length;
+		const activeHabitCount = habits.filter((habit) => !archivedHabits.includes(typeof habit == "string" ? habit : habit.name)).length;
 
 		return [
 			{
@@ -56,16 +60,20 @@ export class SettingsTab extends PluginSettingTab {
 									.setButtonText('Add')
 									.setDisabled(activeHabitCount >= 5)
 									.onClick(async () => {
-										if (newHabit === '' || habits.includes(newHabit)) return;
-										habits.push(newHabit);
+										if (newHabit === '' || habits.find((h) => (typeof h == "string" ? h : h.name) == newHabit)) return;
+
+										const formatedHab : Habit[] = habits.map((hab) => typeof hab == "string" ? { name: hab, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined}, completed: false } : hab)
+										this.plugin.settings.habits = formatedHab
+										this.plugin.settings.habits.push({ name: (newHabit), completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined }});
+
 										await this.saveAndRefresh();
 									}));
 						},
 					},
-					...habits.map((habit): SettingDefinitionRender => {
-						const isArchived = archivedHabits.includes(habit);
+					...habits.map((hab) => typeof hab == "string" ? { name: hab, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined}, completed: false } : hab).map((habit): SettingDefinitionRender => {
+						const isArchived = archivedHabits.includes(habit.name);
 						return {
-							name: habit,
+							name: habit.name,
 							render: (setting) => {
 								setting
 									.addButton((button) => button
@@ -74,9 +82,9 @@ export class SettingsTab extends PluginSettingTab {
 										.setDisabled(isArchived && activeHabitCount >= 5)
 										.onClick(async () => {
 											if (isArchived) {
-												this.plugin.settings.archivedHabits = archivedHabits.filter((name) => name !== habit);
+												this.plugin.settings.archivedHabits = archivedHabits.filter((name) => name !== habit.name);
 											} else {
-												archivedHabits.push(habit);
+												archivedHabits.push(habit.name);
 											}
 											await this.saveAndRefresh();
 										}))
@@ -85,7 +93,11 @@ export class SettingsTab extends PluginSettingTab {
 										.setTooltip('Delete habit')
 										.setDestructive()
 										.onClick(async () => {
-											this.plugin.settings.habits = habits.filter((name) => name !== habit);
+
+											const formatedHab : Habit[] = habits.map((hab) => typeof hab == "string" ? { name: hab, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined}, completed: false } : hab)
+
+											this.plugin.settings.habits = formatedHab.filter((hab) => hab.name != habit.name);
+
 											await this.saveAndRefresh();
 										}));
 							},
