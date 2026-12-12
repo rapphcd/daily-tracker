@@ -48,6 +48,10 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			plugin.removeCommand(id);
 		}
 
+		const date = new Date().toLocaleDateString("fr-CA");
+
+		if(!logs[date]) return;
+
 		const habitsCom = [];
 
 		for (const habit of normalizedHabits(plugin.settings.habits)) {
@@ -60,15 +64,18 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 				name: `Complete habit: ${habit.name}`,
 				callback: () => {
 					const todayLog = logs[new Date().toLocaleDateString("fr-CA")];
-					if(todayLog){
-						saveLog({
-							...todayLog,
-							habits: {
-								...todayLog.habits,
-								[habit.name]: {...habit, completed: true}
-							}
-						});
-					}
+					if (!todayLog) return;
+
+					const isPresentToday = todayLog.habits[habit.name] !== undefined;
+					if (!isPresentToday) return;
+
+					saveLog({
+						...todayLog,
+						habits: {
+							...todayLog.habits,
+							[habit.name]: {...habit, completed: true}
+						}
+					});
 				}
 			});
 

@@ -43,7 +43,10 @@ export const buildHabits = (settingsHabits : Habit[] | string[], archived : stri
 	let builtHabits :  Record<string, Habit> = {};
 	const habits = normalizedHabits(settingsHabits);
 
-	const day = new Date(date).getDay() + 1;
+	let day = new Date(date).getDay();
+	if (day == 0){
+		day = 7
+	}
 
 	for(let habit of habits){
 		if(archived.includes(habit.name)) continue;
@@ -86,7 +89,10 @@ export const buildHabits = (settingsHabits : Habit[] | string[], archived : stri
 export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA"), plugin : DailyTracker ) : CustomTracker[] => {
 	const builtTrackers : CustomTracker[] = [];
 
-	const day = new Date(date).getDay() + 1;
+	let day = new Date(date).getDay();
+	if (day == 0){
+		day = 7;
+	}
 
 	for( let tracker of trackers){
 		const previousTracker = previous.find((t) => t.name == tracker.name);
