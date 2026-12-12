@@ -6,14 +6,18 @@ export const getStreakForHabit = (logs : Logs, habitId : string) => {
 
 	const today = logs[date.toLocaleDateString("fr-CA")];
 
-	if (!today?.habits[habitId]) {
+	const habitChecked = typeof today?.habits[habitId] == "boolean" && !today?.habits[habitId] || typeof today?.habits[habitId] != "boolean" && !today?.habits[habitId]?.completed
+
+	if (habitChecked) {
 		date.setDate(date.getDate() - 1);
 	}
 
 	while (true) {
 		const data = logs[date.toLocaleDateString("fr-CA")];
 
-		if (!data?.habits[habitId]) break;
+		if(typeof data?.habits[habitId] == "boolean" && !data?.habits[habitId]) break;
+
+		if(typeof data?.habits[habitId] != "boolean" && !data?.habits[habitId]?.completed) break;
 
 		streak += 1;
 		date.setDate(date.getDate() - 1);
