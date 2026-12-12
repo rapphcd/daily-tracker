@@ -120,7 +120,7 @@ function CreateHabitForm({ plugin, modal }: Props) {
 							}}>
 								<label htmlFor={"ddaily-tracker-custom-text-length"}>Every</label>
 								<input id={`daily-tracker-frequency-interval`} type="number" value={draftHabit.frequency?.interval?.interval || 1} step={1} min={1} onChange={(e) => {
-									setDraftHabit((p) => ({...p, frequency: { type: "interval", interval: { interval: e.target.valueAsNumber, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") }} as Frequency}))
+									setDraftHabit((p) => ({...p, frequency: { type: "interval", interval: { interval: e.target.valueAsNumber || 1, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") }} as Frequency}))
 								}}/>
 								<span>days</span>
 							</div>
