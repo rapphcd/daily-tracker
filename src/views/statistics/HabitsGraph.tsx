@@ -33,8 +33,9 @@ function HabitsGraph({logs, archived}: Props) {
 
 					regist.times += 1;
 
+					const habitChecked = typeof habit == "boolean" && habit || typeof habit != "boolean" && habit?.completed
 
-					if (habit) {
+					if (habitChecked) {
 						regist.completed += 1;
 					}
 

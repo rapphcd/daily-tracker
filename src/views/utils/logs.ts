@@ -132,7 +132,7 @@ export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker)
 	let completedTrackers = [];
 	let trackerNumber = 0;
 
-	const completedHabits = activeHabits.map((hab) => selectedLog.habits[hab] ? 1 : 0).filter((hab) => hab == 1);
+	const completedHabits = activeHabits.map((hab) => (typeof selectedLog.habits[hab] == "boolean" ? selectedLog.habits[hab] : selectedLog.habits[hab]?.completed) ? 1 : 0).filter((hab) => hab == 1);
 
 	if(selectedLog.customTrackers){
 		completedTrackers = selectedLog.customTrackers.filter((t) => {
@@ -214,7 +214,9 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 		}
 
 		for(let habit of Object.keys(log.habits)){
-			if(!log.habits[habit]) continue;
+			const habitChecked = typeof log.habits[habit] == "boolean" && log.habits[habit] || typeof log.habits[habit] != "boolean" && log.habits[habit]?.completed
+			if (!habitChecked) continue;
+
 			const habrecord = habits[habit] || 0;
 			habits[habit] = habrecord + 1
 		}
