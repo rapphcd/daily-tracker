@@ -63,18 +63,25 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 				id,
 				name: `Complete habit: ${habit.name}`,
 				callback: () => {
-					const todayLog = logs[new Date().toLocaleDateString("fr-CA")];
-					if (!todayLog) return;
+					const date = new Date().toLocaleDateString("fr-CA");
 
-					const isPresentToday = todayLog.habits[habit.name] !== undefined;
-					if (!isPresentToday) return;
+					setLogs((prev) => {
+						const todayLog = prev[date];
 
-					saveLog({
-						...todayLog,
-						habits: {
-							...todayLog.habits,
-							[habit.name]: {...habit, completed: true}
+						if (!todayLog || todayLog.habits[habit.name] === undefined) {
+							return prev;
 						}
+
+						return {
+							...prev,
+							[date]: {
+								...todayLog,
+								habits: {
+									...todayLog.habits,
+									[habit.name]: { ...habit, completed: true }
+								}
+							}
+						};
 					});
 				}
 			});
