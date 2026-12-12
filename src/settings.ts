@@ -55,8 +55,8 @@ export class SettingsTab extends PluginSettingTab {
 							setting.addButton((button) => button
 								.setIcon('plus')
 								.setTooltip('Create habit')
+								.setDisabled(activeHabitCount >= 5)
 								.onClick(() => {
-									if(habits.length == 5) return;
 									const modal = new HabitCreationModal(this.app, this.plugin);
 									const onClose = modal.onClose.bind(modal);
 									modal.onClose = () => {

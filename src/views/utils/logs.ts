@@ -71,7 +71,7 @@ export const buildHabits = (settingsHabits : Habit[] | string[], archived : stri
 
 		if(previousHabit){
 			if(typeof previousHabit == "boolean"){
-				builtHabits[habit.name] = { name: habit.name, frequency: habit.frequency, completed: false}
+				builtHabits[habit.name] = { name: habit.name, frequency: habit.frequency, completed: previousHabit}
 			} else {
 				builtHabits[habit.name] = previousHabit
 			}
