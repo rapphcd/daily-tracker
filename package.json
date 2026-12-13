@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"name": "daily-tracker",
+	"version": "1.2.2",
+	"description": "Habit tracking, custom trackers, streaks, wrapped and daily statistics.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
