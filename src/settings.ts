@@ -69,8 +69,22 @@ export class SettingsTab extends PluginSettingTab {
 					},
 					...normalizedHabits(habits).map((habit): SettingDefinitionRender => {
 						const isArchived = archivedHabits.includes(habit.name);
+						let desc = "No frequency"
+
+						if(habit.frequency?.type == "weekdays"){
+							desc = `${habit.frequency.days?.sort((a, b) => a < b ? -1 : 1).map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
+							if(habit.frequency.days?.length == 7){
+								desc = "Everyday"
+							}
+						}
+
+						if(habit.frequency?.type == "interval"){
+							desc = habit.frequency.interval?.interval == 1 ? "Everyday" : `Every ${habit.frequency.interval?.interval} days.`
+						}
+
 						return {
 							name: habit.name,
+							desc: desc,
 							render: (setting) => {
 								setting
 									.addButton((button) => button
