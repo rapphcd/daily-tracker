@@ -23,6 +23,7 @@ function HabitsFields() {
 				{
 					selectedLog.customTrackers.filter((t) => t.tracker.type != "rate").sort((a, b) => sortTrackers(a, b)).map((tracker) => {
 						let toReturn = <div></div>;
+						let checked = tracker.tracker.value == tracker.tracker.goal;
 						switch (tracker.tracker.type) {
 							case "number":
 								toReturn = <NumberTrackerInput name={tracker.name} color={tracker.color}
@@ -37,13 +38,14 @@ function HabitsFields() {
 															  tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 							case "text":
+								checked = tracker.tracker.value.length == tracker.tracker.goal;
 								toReturn = <TextInputTracker name={tracker.name} color={tracker.color}
 															 tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 						}
 
 						let streak = 0;
-						if (plugin.settings.streaks) {
+						if (plugin.settings.streaks && tracker.tracker.type != "rate") {
 							streak = getStreakForTracker(logs, tracker.name, tracker.frequency);
 						}
 
@@ -60,7 +62,7 @@ function HabitsFields() {
 									width: "1rem",
 									borderRadius: "100%",
 									backgroundColor: tracker.color
-								}}></span><span>{streak > 0 && `${streak}🔥 `} {tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
+								}}></span><span>{streak > 0 && `${streak}${checked ? '🔥 ' : '⌛️ '}`} {tracker.name.charAt(0).toUpperCase() + tracker.name.slice(1)}</span>
 								</label>
 								{toReturn}
 							</div>
