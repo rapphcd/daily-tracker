@@ -130,7 +130,6 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 	useEffect(() => {
 		if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
 
-
 		if(selectedLog != undefined){
 			const [value, max] = getProgressValues(selectedLog, plugin);
 
@@ -144,7 +143,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 		}
 		saveTimeoutRef.current = window.setTimeout(() => {
 			saveLogs(logs).catch(() => {});
-		}, 1000);
+		}, 200);
 
 		return () => {
 			if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
