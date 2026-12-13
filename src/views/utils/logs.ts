@@ -146,7 +146,7 @@ export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker)
 			if(t.tracker.type == "rate") return false;
 			return t.tracker.value.length >= t.tracker.goal;
 		})
-		trackerNumber = plugin.settings.customTrackers.filter((t) => t.tracker.type != "rate").length;
+		trackerNumber = selectedLog.customTrackers.filter((t) => t.tracker.type != "rate").length;
 	}
 
 	const value = completedHabits.length + completedTrackers.length
