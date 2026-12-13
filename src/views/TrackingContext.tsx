@@ -135,6 +135,9 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			const [value, max] = getProgressValues(selectedLog, plugin);
 
 			statusBarItem.empty()
+
+			if(max == 0) return;
+
 			statusBarItem.createEl("progress", {
 				attr: {
 					value: value,
