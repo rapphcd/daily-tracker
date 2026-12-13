@@ -45,7 +45,7 @@ function HabitsFields() {
 						}
 
 						let streak = 0;
-						if (plugin.settings.streaks) {
+						if (plugin.settings.streaks && tracker.tracker.type != "rate") {
 							streak = getStreakForTracker(logs, tracker.name, tracker.frequency);
 						}
 
