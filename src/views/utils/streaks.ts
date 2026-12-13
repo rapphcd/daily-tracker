@@ -6,13 +6,23 @@ export const getStreakForHabit = (logs : Logs, habitName : string, frequency: Fr
 	let streak = 0;
 	const date = new Date();
 
-	const today = logs[date.toLocaleDateString("fr-CA")];
-
-	if (!today?.habits[habitName]) {
-		date.setDate(date.getDate() - 1);
-	}
+	const todayKey = date.toLocaleDateString("fr-CA");
+	const today = logs[todayKey];
+	const todayHabit = today?.habits[habitName];
 
 	let lastDate = frequency.interval?.lastDate;
+
+	const completedToday = typeof todayHabit == "boolean" ? todayHabit : todayHabit?.completed == true;
+
+	if (!completedToday) {
+		if (frequency.type === "interval" && frequency.interval && lastDate === todayKey) {
+			const prev = new Date(date);
+			prev.setDate(prev.getDate() - frequency.interval.interval);
+			lastDate = prev.toLocaleDateString("fr-CA");
+		}
+
+		date.setDate(date.getDate() - 1);
+	}
 
 	while (true) {
 		const data = logs[date.toLocaleDateString("fr-CA")];
@@ -44,9 +54,9 @@ export const getStreakForHabit = (logs : Logs, habitName : string, frequency: Fr
 
 		streak += 1;
 		if(frequency.type == "interval"){
-			const d = new Date();
-			d.setDate((new Date(lastDate || date).getDate() - (frequency.interval?.interval || 1) ))
-			lastDate = d.toLocaleDateString("fr-CA");
+			const prev = new Date(date);
+			prev.setDate(prev.getDate() - (frequency.interval?.interval || 1));
+			lastDate = prev.toLocaleDateString("fr-CA");
 		}
 		date.setDate(date.getDate() - 1);
 	}
@@ -56,21 +66,29 @@ export const getStreakForHabit = (logs : Logs, habitName : string, frequency: Fr
 
 export const getStreakForTracker = (logs : Logs, trackerName : string, frequency: Frequency) => {
 	if(!frequency) return 0;
-
 	let streak = 0;
+
 	const date = new Date();
-
-	const today = logs[date.toLocaleDateString("fr-CA")];
-
-	if (!today?.customTrackers.find((t) => t.name == trackerName)) {
-		date.setDate(date.getDate() - 1);
-	}
+	const todayKey = date.toLocaleDateString("fr-CA");
+	const today = logs[todayKey];
 
 	let lastDate = frequency.interval?.lastDate;
 
+	const todayTracker = today?.customTrackers.find((t) => t.name === trackerName);
+	const todayCompleted = todayTracker ? todayTracker.tracker.type === "text" ? todayTracker.tracker.value.length >= todayTracker.tracker.goal : todayTracker.tracker.value >= todayTracker.tracker.goal : false;
+
+	if (!todayCompleted) {
+		if (frequency.type === "interval" && frequency.interval && lastDate === todayKey) {
+			const prev = new Date(date);
+			prev.setDate(prev.getDate() - frequency.interval.interval);
+			lastDate = prev.toLocaleDateString("fr-CA");
+		}
+
+		date.setDate(date.getDate() - 1);
+	}
+
 	while (true) {
 		const data = logs[date.toLocaleDateString("fr-CA")];
-
 
 		let day = date.getDay();
 		if (day == 0){
@@ -94,14 +112,14 @@ export const getStreakForTracker = (logs : Logs, trackerName : string, frequency
 		const tracker = data?.customTrackers.find((t) => t.name == trackerName);
 
 		if (!tracker) break;
-		if(tracker.tracker.type == "text" && tracker.tracker.value.length != tracker.tracker.goal) break;
-		if (tracker.tracker.value != tracker.tracker.goal) break;
+		if(tracker.tracker.type == "text" && tracker.tracker.value.length < tracker.tracker.goal) break;
+		if(tracker.tracker.type != "text" && tracker.tracker.value < tracker.tracker.goal) break;
 
 		streak += 1;
 		if(frequency.type == "interval"){
-			const d = new Date();
-			d.setDate((new Date(lastDate || date).getDate() - (frequency.interval?.interval || 1) ))
-			lastDate = d.toLocaleDateString("fr-CA");
+			const prev = new Date(date);
+			prev.setDate(prev.getDate() - (frequency.interval?.interval || 1));
+			lastDate = prev.toLocaleDateString("fr-CA");
 		}
 		date.setDate(date.getDate() - 1);
 	}
