@@ -1,5 +1,6 @@
 import {useTracking} from "../TrackingContext";
 import {getStreakForHabit} from "../utils/streaks";
+import {Frequency} from "../../types";
 
 function HabitsFields() {
 	const {selectedLog, saveTodayLog, plugin, logs} = useTracking();
@@ -12,7 +13,8 @@ function HabitsFields() {
 				{Object.keys(selectedLog.habits).filter((h) => !plugin.settings.archivedHabits.includes(h) && selectedLog.habits[h] != undefined).map((habit) => {
 					let streak = 0;
 					if (plugin.settings.streaks) {
-						streak = getStreakForHabit(logs, habit);
+						const freq : Frequency = typeof selectedLog.habits[habit] == "boolean" ? { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } : selectedLog.habits[habit]?.frequency
+						streak = getStreakForHabit(logs, habit, freq);
 					}
 
 					return (
@@ -24,14 +26,14 @@ function HabitsFields() {
 								id={habit}
 								name={habit}
 								type="checkbox"
-								checked={selectedLog.habits[habit]}
+								checked={typeof selectedLog.habits[habit] == "boolean" ? selectedLog.habits[habit] : selectedLog.habits[habit]?.completed}
 								onChange={(e) => {
 									if (selectedLog.habits[habit] == undefined) return;
 									saveTodayLog({
 										...selectedLog,
 										habits: {
 											...selectedLog.habits,
-											[habit]: e.target.checked
+											[habit]: typeof selectedLog.habits[habit] == "boolean" ? e.target.checked : {...selectedLog.habits[habit], completed: e.target.checked}
 										}
 									});
 								}}

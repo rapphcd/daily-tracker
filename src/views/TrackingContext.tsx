@@ -6,6 +6,7 @@ import DailyTracker from "../main";
 import {DailyLog, Logs} from "../types";
 import {App} from "obsidian";
 import {buildHabits, buildTrackers, defaultLog, getProgressValues} from "./utils/logs";
+import {normalizedHabits} from "./utils/settings";
 
 interface TrackingContextType {
 	plugin: DailyTracker,
@@ -49,25 +50,35 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 
 		const habitsCom = [];
 
-		for (const habit of plugin.settings.habits) {
-			if (plugin.settings.archivedHabits.includes(habit)) continue;
+		for (const habit of normalizedHabits(plugin.settings.habits)) {
+			if (plugin.settings.archivedHabits.includes(habit.name)) continue;
 
-			const id = `complete-habit-${habit.trim()}`;
+			const id = `complete-habit-${habit.name.trim()}`;
 
 			plugin.addCommand({
 				id,
-				name: `Complete habit: ${habit}`,
+				name: `Complete habit: ${habit.name}`,
 				callback: () => {
-					const todayLog = logs[new Date().toLocaleDateString("fr-CA")];
-					if(todayLog){
-						saveLog({
-							...todayLog,
-							habits: {
-								...todayLog.habits,
-								[habit]: true
+					const date = new Date().toLocaleDateString("fr-CA");
+
+					setLogs((prev) => {
+						const todayLog = prev[date];
+
+						if (!todayLog || todayLog.habits[habit.name] === undefined) {
+							return prev;
+						}
+
+						return {
+							...prev,
+							[date]: {
+								...todayLog,
+								habits: {
+									...todayLog.habits,
+									[habit.name]: { ...habit, completed: true }
+								}
 							}
-						});
-					}
+						};
+					});
 				}
 			});
 
@@ -82,7 +93,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			if(!create) return;
 			if(new Date(date) > new Date(todayDate)) return;
 
-			const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits);
+			const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, {}, date, plugin);
 			const trackers = buildTrackers([...plugin.settings.customTrackers], [], date, plugin);
 
 			const newLog : DailyLog = defaultLog(date, habits, [...trackers]);
@@ -97,7 +108,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			setLogs(prev => {
 				const newLogs = { ...prev };
 				const log = newLogs[todayDate];
-				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits);
+				const habits = buildHabits(plugin.settings.habits, plugin.settings.archivedHabits, log?.habits, log?.date, plugin);
 				const trackers = buildTrackers([...plugin.settings.customTrackers], log?.customTrackers, log?.date, plugin);
 
 				if (!log) {

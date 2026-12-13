@@ -246,7 +246,7 @@ function CreateCustomTrackerForm({ plugin, modal }: Props) {
 							}}>
 								<label htmlFor={"ddaily-tracker-custom-text-length"}>Every</label>
 								<input id={`daily-tracker-frequency-interval`} type="number" value={draftTrackerInfos.frequency?.interval?.interval || 1} step={1} min={1} onChange={(e) => {
-									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { interval: e.target.valueAsNumber, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") }} as Frequency}))
+									setDraftTrackerInfos((p) => ({...p, frequency: { type: "interval", interval: { interval: e.target.valueAsNumber || 1, lastDate: "", nextDate: new Date().toLocaleDateString("fr-CA") }} as Frequency}))
 								}}/>
 								<span>days</span>
 							</div>

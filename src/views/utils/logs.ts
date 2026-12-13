@@ -1,5 +1,6 @@
-import {CustomTracker, DailyLog, GlobalRecap, Logs, MonthNumber} from "../../types";
+import {CustomTracker, DailyLog, GlobalRecap, Habit, Logs, MonthNumber} from "../../types";
 import DailyTracker from "../../main";
+import {normalizedHabits} from "./settings";
 
 const monthEnd = {
 	1: 31,
@@ -34,24 +35,64 @@ export const weekdays: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7, name: string}[] = [
 	{ id: 7, name: "Sunday" }
 ]
 
-export const defaultLog = (date: string, hab: Record<string, boolean>, trackers : CustomTracker[]) : DailyLog => (
+export const defaultLog = (date: string, hab: Record<string, Habit>, trackers : CustomTracker[]) : DailyLog => (
 	{habits: hab, tag: "", sleep: {time: 0, start: "", end: ""}, summary: "", workTime: 0, date: date, mood: 3, energy: 3, customTrackers: trackers}
 )
 
-export const buildHabits = (habits : string[], archived : string[], previous : Record<string, boolean> = {}) : Record<string, boolean> => {
-	const builtHabits : Record<string, boolean> = {};
+export const buildHabits = (settingsHabits : Habit[] | string[], archived : string[], previous : Record<string, Habit | boolean> = {}, date : string = new Date().toLocaleDateString("fr-CA"), plugin : DailyTracker) : Record<string, Habit> => {
+	let builtHabits :  Record<string, Habit> = {};
+	const habits = normalizedHabits(settingsHabits);
 
-	for( const habit of habits.filter((habit) => !archived.includes(habit))){
-		builtHabits[habit] = previous[habit] ?? false
+	let day = new Date(date).getDay();
+	if (day == 0){
+		day = 7
 	}
 
-	return builtHabits
+	for(let habit of habits){
+		if(archived.includes(habit.name)) continue;
+
+		let previousHabit = previous[habit.name]
+
+		let habitToday = habit.frequency?.type == 'weekdays' && (habit.frequency.days || []).includes(day as 1 | 2 | 3 | 4 | 5 | 6 | 7);
+
+		if(habit.frequency?.type == "interval" && habit.frequency.interval != undefined && (habit.frequency.interval.nextDate <= date || habit.frequency.interval.lastDate == date)){
+			habitToday = true;
+			if(habit.frequency.interval.nextDate <= date){
+				habit.frequency.interval.lastDate = date;
+
+				const nextDate = new Date(habit.frequency.interval.nextDate);
+				while (nextDate.toLocaleDateString("fr-CA") <= date){
+					nextDate.setDate(nextDate.getDate() + habit.frequency.interval.interval)
+				}
+
+				habit.frequency.interval.nextDate = nextDate.toLocaleDateString("fr-CA");
+				plugin.settings.habits = [...normalizedHabits(plugin.settings.habits).filter((h) => h.name != habit.name), habit]
+			}
+		}
+
+		if(habit.frequency != undefined && !habitToday) continue;
+
+		if(previousHabit){
+			if(typeof previousHabit == "boolean"){
+				builtHabits[habit.name] = { name: habit.name, frequency: habit.frequency, completed: previousHabit}
+			} else {
+				builtHabits[habit.name] = previousHabit
+			}
+		} else {
+			builtHabits[habit.name] = habit
+		}
+	}
+
+	return builtHabits;
 }
 
 export const buildTrackers = (trackers : CustomTracker[], previous : CustomTracker[] = [], date : string = new Date().toLocaleDateString("fr-CA"), plugin : DailyTracker ) : CustomTracker[] => {
 	const builtTrackers : CustomTracker[] = [];
 
-	const day = new Date(date).getDay();
+	let day = new Date(date).getDay();
+	if (day == 0){
+		day = 7;
+	}
 
 	for( let tracker of trackers){
 		const previousTracker = previous.find((t) => t.name == tracker.name);
@@ -97,7 +138,7 @@ export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker)
 	let completedTrackers = [];
 	let trackerNumber = 0;
 
-	const completedHabits = activeHabits.map((hab) => selectedLog.habits[hab] ? 1 : 0).filter((hab) => hab == 1);
+	const completedHabits = activeHabits.map((hab) => (typeof selectedLog.habits[hab] == "boolean" ? selectedLog.habits[hab] : selectedLog.habits[hab]?.completed) ? 1 : 0).filter((hab) => hab == 1);
 
 	if(selectedLog.customTrackers){
 		completedTrackers = selectedLog.customTrackers.filter((t) => {
@@ -179,7 +220,9 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 		}
 
 		for(let habit of Object.keys(log.habits)){
-			if(!log.habits[habit]) continue;
+			const habitChecked = typeof log.habits[habit] == "boolean" && log.habits[habit] || typeof log.habits[habit] != "boolean" && log.habits[habit]?.completed
+			if (!habitChecked) continue;
+
 			const habrecord = habits[habit] || 0;
 			habits[habit] = habrecord + 1
 		}

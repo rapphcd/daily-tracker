@@ -1,12 +1,13 @@
-import {CustomTracker, Logs} from './types';
+import {CustomTracker, Habit, Logs} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
-import {exportFile} from "./views/utils/settings";
+import {exportFile, normalizedHabits} from "./views/utils/settings";
 import {weekdays} from "./views/utils/logs";
+import HabitCreationModal from "./views/HabitCreationModal";
 
 export interface DailyTrackerSettings {
-	habits: string[];
+	habits: Habit[] | string[];
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
@@ -14,7 +15,11 @@ export interface DailyTrackerSettings {
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
-	habits: ['Lire', 'Sport', 'Détente'],
+	habits: [
+		{ name: 'Lire', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
+		{ name: 'Sport', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
+		{ name: 'Détente', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } }
+	],
 	archivedHabits: [],
 	logs: {},
 	streaks: true,
@@ -31,7 +36,7 @@ export class SettingsTab extends PluginSettingTab {
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		const { habits, archivedHabits, customTrackers } = this.plugin.settings;
-		const activeHabitCount = habits.filter((habit) => !archivedHabits.includes(habit)).length;
+		const activeHabitCount = normalizedHabits(habits).filter((habit) => !archivedHabits.includes(habit.name)).length;
 
 		return [
 			{
@@ -47,25 +52,39 @@ export class SettingsTab extends PluginSettingTab {
 						name: 'Create',
 						desc: 'Create a new habit.',
 						render: (setting) => {
-							let newHabit = '';
-							setting
-								.addText((text) => text.setPlaceholder('Habit name').onChange((value) => {
-									newHabit = value;
-								}))
-								.addButton((button) => button
-									.setButtonText('Add')
-									.setDisabled(activeHabitCount >= 5)
-									.onClick(async () => {
-										if (newHabit === '' || habits.includes(newHabit)) return;
-										habits.push(newHabit);
-										await this.saveAndRefresh();
-									}));
+							setting.addButton((button) => button
+								.setIcon('plus')
+								.setTooltip('Create habit')
+								.setDisabled(activeHabitCount >= 5)
+								.onClick(() => {
+									const modal = new HabitCreationModal(this.app, this.plugin);
+									const onClose = modal.onClose.bind(modal);
+									modal.onClose = () => {
+										onClose();
+										this.update();
+									};
+									modal.open();
+								}));
 						},
 					},
-					...habits.map((habit): SettingDefinitionRender => {
-						const isArchived = archivedHabits.includes(habit);
+					...normalizedHabits(habits).map((habit): SettingDefinitionRender => {
+						const isArchived = archivedHabits.includes(habit.name);
+						let desc = "No frequency"
+
+						if(habit.frequency?.type == "weekdays"){
+							desc = `${habit.frequency.days?.sort((a, b) => a < b ? -1 : 1).map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
+							if(habit.frequency.days?.length == 7){
+								desc = "Everyday"
+							}
+						}
+
+						if(habit.frequency?.type == "interval"){
+							desc = habit.frequency.interval?.interval == 1 ? "Everyday" : `Every ${habit.frequency.interval?.interval} days.`
+						}
+
 						return {
-							name: habit,
+							name: habit.name,
+							desc: desc,
 							render: (setting) => {
 								setting
 									.addButton((button) => button
@@ -74,9 +93,9 @@ export class SettingsTab extends PluginSettingTab {
 										.setDisabled(isArchived && activeHabitCount >= 5)
 										.onClick(async () => {
 											if (isArchived) {
-												this.plugin.settings.archivedHabits = archivedHabits.filter((name) => name !== habit);
+												this.plugin.settings.archivedHabits = archivedHabits.filter((name) => name !== habit.name);
 											} else {
-												archivedHabits.push(habit);
+												archivedHabits.push(habit.name);
 											}
 											await this.saveAndRefresh();
 										}))
@@ -85,7 +104,8 @@ export class SettingsTab extends PluginSettingTab {
 										.setTooltip('Delete habit')
 										.setDestructive()
 										.onClick(async () => {
-											this.plugin.settings.habits = habits.filter((name) => name !== habit);
+											this.plugin.settings.habits = normalizedHabits(habits).filter((hab) => hab.name != habit.name);
+
 											await this.saveAndRefresh();
 										}));
 							},
@@ -121,6 +141,9 @@ export class SettingsTab extends PluginSettingTab {
 
 						if(customTracker.frequency?.type == "weekdays"){
 							desc = `${customTracker.frequency.days?.sort((a, b) => a < b ? -1 : 1).map((d) => `${weekdays.find((i) => i.id == d)?.name}`).join(", ")}`
+							if(customTracker.frequency.days?.length == 7){
+								desc = "Everyday"
+							}
 						}
 
 						if(customTracker.frequency?.type == "interval"){
