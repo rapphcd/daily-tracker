@@ -48,10 +48,6 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 			plugin.removeCommand(id);
 		}
 
-		const date = new Date().toLocaleDateString("fr-CA");
-
-		if(!logs[date]) return;
-
 		const habitsCom = [];
 
 		for (const habit of normalizedHabits(plugin.settings.habits)) {
