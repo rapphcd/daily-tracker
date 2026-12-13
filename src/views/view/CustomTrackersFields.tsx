@@ -38,7 +38,7 @@ function HabitsFields() {
 															  tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;
 							case "text":
-								checked = tracker.tracker.value.length == tracker.tracker.goal;
+								checked = tracker.tracker.value.length >= tracker.tracker.goal;
 								toReturn = <TextInputTracker name={tracker.name} color={tracker.color}
 															 tracker={tracker.tracker} frequency={tracker.frequency}/>;
 								break;

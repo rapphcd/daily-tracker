@@ -229,7 +229,7 @@ export const buildRecap = (type: "months" | "years", month: number, year: number
 
 		for(let tracker of log.customTrackers){
 			if(tracker.tracker.type == "rate") continue;
-			if(tracker.tracker.type == "text" && tracker.tracker.value.length != tracker.tracker.goal) continue;
+			if(tracker.tracker.type == "text" && tracker.tracker.value.length < tracker.tracker.goal) continue;
 			if(tracker.tracker.type != "text" && tracker.tracker.value != tracker.tracker.goal) continue;
 			const trackRecord = habits[tracker.name] || 0;
 			habits[tracker.name] = trackRecord + 1
