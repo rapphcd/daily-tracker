@@ -36,11 +36,16 @@ export default class TrackingView extends ItemView {
 		await this.plugin.saveSettings();
 	}
 
+	async refresh(){
+		this.root?.unmount();
+		await this.onOpen();
+	}
+
 	async onOpen() {
 		this.root = createRoot(this.contentEl);
 		this.root.render(
 			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem}>
+				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem} refreshView={() => this.refresh()}>
 					<ReactView />
 				</TrackingContext>
 			</StrictMode>
@@ -48,6 +53,7 @@ export default class TrackingView extends ItemView {
 	}
 
 	async onClose() {
+
 		this.statusBarItem.detach()
 		this.root?.unmount();
 	}

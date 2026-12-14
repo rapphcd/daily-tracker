@@ -1,6 +1,6 @@
 {
 	"name": "daily-tracker",
-	"version": "1.2.2",
+	"version": "1.2.3",
 	"description": "Habit tracking, custom trackers, streaks, wrapped and daily statistics.",
 	"main": "main.js",
 	"type": "module",
