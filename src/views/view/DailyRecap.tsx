@@ -11,7 +11,7 @@ import CustomTrackersFields from "./CustomTrackersFields";
 import RecapsModal from "../RecapsModal";
 
 function DailyRecap() {
-	const {saveTodayLog, selectedLog, plugin, app} = useTracking();
+	const {saveTodayLog, selectedLog, plugin, app, refreshView} = useTracking();
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
 
@@ -102,7 +102,7 @@ function DailyRecap() {
 						<button ref={(el) => {
 							if (el) setIcon(el, "refresh-cw");
 						}} onClick={() => {
-							window.location.reload();
+							void refreshView()
 						}}></button>
 					</div>
 					<SummaryFields/>

@@ -17,7 +17,8 @@ interface TrackingContextType {
 	setLogs: Dispatch<SetStateAction<Logs>>,
 	saveTodayLog: (today: DailyLog) => void,
 	setActiveLog: (date: string, creat: boolean) => void,
-	app: App
+	app: App,
+	refreshView: () => Promise<void>
 }
 
 const TrackingContext = createContext<TrackingContextType | undefined>(undefined);
@@ -27,10 +28,11 @@ interface Props {
 	plugin: DailyTracker,
 	saveLogs: (newLogs : Logs) => Promise<void>,
 	app: App,
-	statusBarItem: HTMLElement
+	statusBarItem: HTMLElement,
+	refreshView: () => Promise<void>
 }
 
-function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Props) {
+function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, refreshView}: Props) {
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
@@ -197,7 +199,8 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem}: Prop
 		setLogs,
 		saveTodayLog: saveLog,
 		setActiveLog,
-		app
+		app,
+		refreshView
 	};
 
 	return (
