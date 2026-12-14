@@ -1,4 +1,4 @@
-import {ChangeEvent, useEffect, useRef, useState} from "react";
+import {ChangeEvent, useEffect, useState} from "react";
 import {useTracking} from "../TrackingContext";
 import SleepFields from "./SleepFields";
 import SummaryFields from "./SummaryFields";
@@ -14,13 +14,6 @@ function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin, app} = useTracking();
 	const [sleepStart, setSleepStart] = useState(selectedLog?.sleep ? selectedLog?.sleep.start || "" : "");
 	const [sleepEnd, setSleepEnd] = useState(selectedLog?.sleep ? selectedLog?.sleep.end || "" : "");
-	const reloadIconRef = useRef<HTMLButtonElement>(null);
-
-	useEffect(() => {
-		if (reloadIconRef.current) {
-			setIcon(reloadIconRef.current, "refresh-cw");
-		}
-	}, []);
 
 	const handleWorkTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
 		if (selectedLog == undefined) return;
@@ -106,7 +99,9 @@ function DailyRecap() {
 							marginTop: "0",
 							fontSize: "23px"
 						}}>Daily tracker - {new Date(selectedLog.date).toLocaleDateString()}</h1>
-						<button ref={reloadIconRef} onClick={() => {
+						<button ref={(el) => {
+							if (el) setIcon(el, "refresh-cw");
+						}} onClick={() => {
 							window.location.reload();
 						}}></button>
 					</div>
