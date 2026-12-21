@@ -73,6 +73,13 @@ export type RateTracker = {
 	value: number
 }
 
+export type Pomodoro = {
+	status: null | "focus" | "short_pause" | "long_pause",
+	paused: boolean
+	timeLeft: number,
+	interval: number
+}
+
 export type GlobalRecap = {
 	trackedDays: number,
 	avgMood: number,

@@ -13,7 +13,6 @@ import {widgetPostProcessor} from "./views/widgetPostProcessor";
 export default class DailyTracker extends Plugin {
 	settings!: DailyTrackerSettings;
 	habitUpdatEvent: EventRef | undefined;
-	private habitCommands: string[] = [];
 
 	async onload() {
 		await this.loadSettings();
