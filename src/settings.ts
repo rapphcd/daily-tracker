@@ -16,14 +16,27 @@ export interface DailyTrackerSettings {
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	habits: [
-		{ name: 'Lire', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
-		{ name: 'Sport', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
-		{ name: 'Détente', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } }
+		{ name: 'Read', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5,6,7], interval: undefined } },
+		{ name: 'Exercise', completed: false, frequency: { type: "weekdays", days: [1,3,6], interval: undefined } },
+		{ name: 'Courses', completed: false, frequency: { type: "weekdays", days: [1,2,3,4,5], interval: undefined } }
 	],
 	archivedHabits: [],
 	logs: {},
 	streaks: true,
-	customTrackers: []
+	customTrackers: [{
+		name: "Productivity",
+		color: "#00b3ff",
+		tracker: {
+			goal: 0,
+			type: "rate",
+			value: 3
+		},
+		frequency: {
+			type: "weekdays",
+			days: [1, 2, 3, 4, 5, 6, 7,],
+			interval: undefined
+		}
+	}]
 };
 
 export class SettingsTab extends PluginSettingTab {
