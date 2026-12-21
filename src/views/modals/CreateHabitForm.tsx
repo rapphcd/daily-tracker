@@ -98,7 +98,9 @@ function CreateHabitForm({ plugin, modal }: Props) {
 														let days = p.frequency?.days || []
 
 														if(e.target.checked){
-															days.push(d.id)
+															if(!days.includes(d.id)){
+																days.push(d.id)
+															}
 														} else {
 															days = days.filter((day) => day != d.id)
 														}
