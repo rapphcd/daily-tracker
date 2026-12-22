@@ -18,6 +18,9 @@ function PomodoroSection() {
 				</div>
 				<button onClick={() => handlePomodoroSkipClick()}>{ pomodoro.paused ? "⏹️" : "⏩" }</button>
 			</div>
+			{
+				!plugin.settings.pomodoro.sounds && (<span className={"daily-tracker-pomodoro-small-text"}>Enable sounds in settings</span>)
+			}
 		</div>
 	)
 }

@@ -13,7 +13,7 @@ export interface DailyTrackerSettings {
 	streaks: boolean;
 	customTrackers: CustomTracker[];
 	pomodoro: PomodoroSettings,
-	openVienButton: boolean
+	openVienButton: boolean,
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -42,7 +42,8 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 	pomodoro: {
 		focus: 1500,
 		short_pause: 300,
-		long_pause: 600
+		long_pause: 600,
+		sounds: false
 	},
 	openVienButton: false
 };
@@ -217,6 +218,18 @@ export class SettingsTab extends PluginSettingTab {
 				type: 'group',
 				heading: 'Pomodoro',
 				items: [
+					{
+						name: 'Sounds',
+						desc: 'Enables sounds when you enter focus, short pause or long pause.',
+						render: (setting) => {
+							setting.addToggle((toggle) => toggle
+								.setValue(this.plugin.settings.pomodoro.sounds)
+								.onChange(async (v) => {
+									this.plugin.settings.pomodoro.sounds = v;
+									await this.saveAndRefresh();
+								}))
+						}
+					},
 					{
 						name: 'Focus duration',
 						desc: 'How long do you want the focus to be ?',

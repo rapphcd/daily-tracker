@@ -115,6 +115,13 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		setSelectedDate(date);
 	}
 
+	const playPomodoroSound = (src: string) => {
+		if(!plugin.settings.pomodoro.sounds) return;
+		const sound = new Audio(src);
+		sound.volume = 0.15;
+		sound.play().catch(() => {});
+	}
+
 	const handlePomodoroInterval = () => {
 		if(pomodoroRef.current.paused) return;
 		setPomodoro((p) => {
@@ -122,19 +129,16 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 			if(p.timeLeft == 0){
 				if(p.status == "short_pause" || p.status == "long_pause"){
-					const sound = new Audio(focus);
-					sound.play().catch(() => {});
+					playPomodoroSound(focus);
 					statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
 					return {...p, status: "focus", long_pause_in: p.long_pause_in-1, timeLeft: plugin.settings.pomodoro.focus}
 				} else {
 					if(p.long_pause_in == 0){
-						const sound = new Audio(long);
-						sound.play().catch(() => {});
+						playPomodoroSound(long);
 						statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
 						return {...p, status: "long_pause", long_pause_in: 4, timeLeft: plugin.settings.pomodoro.long_pause}
 					}
-					const sound = new Audio(short);
-					sound.play().catch(() => {});
+					playPomodoroSound(short);
 					statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
 					return {...p, status: "short_pause", timeLeft: plugin.settings.pomodoro.short_pause}
 				}
@@ -160,8 +164,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			}, 1000)
 		}
 
-		const sound = new Audio(focus);
-		sound.play().catch(() => {});
+		playPomodoroSound(focus);
 
 		setIcon(statusBarPomoPlay, "pause")
 		statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.focus)}`
