@@ -188,6 +188,39 @@ export class SettingsTab extends PluginSettingTab {
 			},
 			{
 				type: 'group',
+				heading: 'Pomodoro',
+				items: [
+					{
+						name: 'Focus duration',
+						desc: 'How long do you want the focus to be ?',
+						render: (setting) => {
+							setting.addText((text) => text
+								.setPlaceholder('Ex. 25')
+								.setValue(Math.floor(this.plugin.settings.pomodoro.focus / 60).toString())
+								.onChange(async (v) => {
+									this.plugin.settings.pomodoro.focus = parseInt(v)*60
+									await this.plugin.saveSettings();
+								}));
+						},
+					},
+					{
+						name: 'Pause duration',
+						desc: 'How long do you want the pause to be ?',
+						render: (setting) => {
+							setting.addText((text) => text
+								.setPlaceholder('Ex. 5')
+								.setValue(Math.floor(this.plugin.settings.pomodoro.short_pause / 60).toString())
+								.onChange(async (v) => {
+									this.plugin.settings.pomodoro.short_pause = parseInt(v)*60
+									this.plugin.settings.pomodoro.long_pause = (parseInt(v)*2)*60
+									await this.plugin.saveSettings();
+								}));
+						},
+					}
+				],
+			},
+			{
+				type: 'group',
 				heading: 'Data',
 				items: [
 					{
