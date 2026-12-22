@@ -20,7 +20,8 @@ interface TrackingContextType {
 	app: App,
 	refreshView: () => Promise<void>,
 	pomodoro: Pomodoro,
-	startPomodoro: () => void
+	handlePomodoroClick: () => void,
+	handlePomodoroSkipClick: () => void
 }
 
 const TrackingContext = createContext<TrackingContextType | undefined>(undefined);
@@ -290,7 +291,8 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		app,
 		refreshView,
 		pomodoro,
-		startPomodoro
+		handlePomodoroClick,
+		handlePomodoroSkipClick
 	};
 
 	return (
