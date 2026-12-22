@@ -9,6 +9,7 @@ import {setIcon} from "obsidian";
 import EnergyField from "./EnergyField";
 import CustomTrackersFields from "./CustomTrackersFields";
 import RecapsModal from "../RecapsModal";
+import PomodoroSection from "./PomodoroSection";
 
 function DailyRecap() {
 	const {saveTodayLog, selectedLog, plugin, app, refreshView} = useTracking();
@@ -122,8 +123,9 @@ function DailyRecap() {
 							/>
 						)}
 					</div>
-					<div className="daily-tracker-durations">
+					<div className="daily-tracker-bento-row">
 						<WorkField handleWorkTimeChange={handleWorkTimeChange}/>
+						<PomodoroSection/>
 					</div>
 					{
 						selectedLog.customTrackers && selectedLog.customTrackers.length > 0 && <CustomTrackersFields/>

@@ -1,4 +1,4 @@
-import {CustomTracker, Habit, Logs} from './types';
+import {CustomTracker, Habit, Logs, PomodoroSettings} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
@@ -11,7 +11,8 @@ export interface DailyTrackerSettings {
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
-	customTrackers: CustomTracker[]
+	customTrackers: CustomTracker[];
+	pomodoro: PomodoroSettings
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -36,7 +37,12 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 			days: [1, 2, 3, 4, 5, 6, 7,],
 			interval: undefined
 		}
-	}]
+	}],
+	pomodoro: {
+		focus: 1500,
+		short_pause: 300,
+		long_pause: 600
+	}
 };
 
 export class SettingsTab extends PluginSettingTab {
@@ -178,6 +184,39 @@ export class SettingsTab extends PluginSettingTab {
 							},
 						};
 					}),
+				],
+			},
+			{
+				type: 'group',
+				heading: 'Pomodoro',
+				items: [
+					{
+						name: 'Focus duration',
+						desc: 'How long do you want the focus to be ?',
+						render: (setting) => {
+							setting.addText((text) => text
+								.setPlaceholder('Ex. 25')
+								.setValue(Math.floor(this.plugin.settings.pomodoro.focus / 60).toString())
+								.onChange(async (v) => {
+									this.plugin.settings.pomodoro.focus = parseInt(v)*60
+									await this.plugin.saveSettings();
+								}));
+						},
+					},
+					{
+						name: 'Pause duration',
+						desc: 'How long do you want the pause to be ?',
+						render: (setting) => {
+							setting.addText((text) => text
+								.setPlaceholder('Ex. 5')
+								.setValue(Math.floor(this.plugin.settings.pomodoro.short_pause / 60).toString())
+								.onChange(async (v) => {
+									this.plugin.settings.pomodoro.short_pause = parseInt(v)*60
+									this.plugin.settings.pomodoro.long_pause = (parseInt(v)*3)*60
+									await this.plugin.saveSettings();
+								}));
+						},
+					}
 				],
 			},
 			{

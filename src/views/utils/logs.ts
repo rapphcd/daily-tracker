@@ -155,6 +155,14 @@ export const getProgressValues = (selectedLog : DailyLog, plugin : DailyTracker)
 	return [value, max]
 }
 
+export const secondsToMinutes = (seconds: number) => {
+	let minutes = Math.floor(seconds / 60);
+	let secs= (seconds - (minutes * 60)).toString();
+
+	return `${minutes}:${secs.length == 1 ? "0" : ""}${secs}`
+
+}
+
 export const getSleepCompletion = (selectedLog : DailyLog) : [number, number] => {
 	let sleep = 0;
 
