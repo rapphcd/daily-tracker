@@ -4,7 +4,7 @@ import {
 } from "react";
 import DailyTracker from "../main";
 import {DailyLog, Logs, Pomodoro} from "../types";
-import {App} from "obsidian";
+import {App, setIcon} from "obsidian";
 import {buildHabits, buildTrackers, defaultLog, getProgressValues, secondsToMinutes} from "./utils/logs";
 import {normalizedHabits} from "./utils/settings";
 
@@ -34,10 +34,11 @@ interface Props {
 	statusBarItem: HTMLElement,
 	statusBarPomodoro: HTMLElement,
 	statusBarPomoSkip: HTMLElement,
-	refreshView: () => Promise<void>
+	refreshView: () => Promise<void>,
+	statusBarPomoPlay: HTMLElement
 }
 
-function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statusBarPomodoro, statusBarPomoSkip, refreshView}: Props) {
+function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statusBarPomodoro, statusBarPomoSkip, statusBarPomoPlay, refreshView}: Props) {
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
@@ -118,19 +119,20 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 			if(p.timeLeft == 0){
 				if(p.status == "short_pause" || p.status == "long_pause"){
-					statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
+					statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
 					return {...p, status: "focus", long_pause_in: p.long_pause_in-1, timeLeft: plugin.settings.pomodoro.focus}
 				} else {
 					if(p.long_pause_in == 0){
-						statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
+						statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
 						return {...p, status: "long_pause", long_pause_in: 4, timeLeft: plugin.settings.pomodoro.long_pause}
 					}
-					statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
+					statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
 					return {...p, status: "short_pause", timeLeft: plugin.settings.pomodoro.short_pause}
 				}
 			}
 
-			statusBarPomodoro.innerText = `▶ ${secondsToMinutes(p.timeLeft -1)}`;
+			setIcon(statusBarPomoPlay, "play")
+			statusBarPomodoro.innerText = `${secondsToMinutes(p.timeLeft -1)}`;
 
 			return {...p, timeLeft: p.timeLeft-1}
 		});
@@ -149,18 +151,20 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			}, 1000)
 		}
 
-		statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`
+		setIcon(statusBarPomoPlay, "play")
+		statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.focus)}`
 		setPomodoro(pomo);
 	}
 
 	const handlePomodoroClick = () => {
 		if(pomodoroRef.current.status == null){
-			statusBarPomoSkip.innerText = "▶▶";
+			setIcon(statusBarPomoSkip, "skip-forward")
 			return startPomodoro();
 		}
-		statusBarPomoSkip.innerText = pomodoroRef.current.paused ? "▶▶" : "⏹"
+		setIcon(statusBarPomoSkip, pomodoroRef.current.paused ? "skip-forward" : "square")
 		setPomodoro((p) => ({...p, paused: !p.paused}))
-		statusBarPomodoro.innerText = `⏸ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
+		setIcon(statusBarPomoPlay, "pause")
+		statusBarPomodoro.innerText = `${secondsToMinutes(pomodoroRef.current.timeLeft)}`
 	}
 
 	const stopPomodoro = () => {
@@ -170,6 +174,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		});
 		statusBarPomodoro.innerText = "Start pomodoro";
 		statusBarPomoSkip.innerText = ""
+		statusBarPomoPlay.innerText = ""
 	}
 
 	const handlePomodoroSkipClick = () => {
@@ -267,6 +272,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 		statusBarPomodoro.innerText = "Start pomodoro"
 		statusBarPomodoro.addEventListener("click", handlePomodoroClick);
+		statusBarPomoPlay.addEventListener("click", handlePomodoroClick);
 
 		statusBarPomoSkip.addEventListener("click", handlePomodoroSkipClick);
 
@@ -276,6 +282,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			window.clearTimeout(dayChangeTimeout);
 			statusBarPomodoro.removeEventListener('click', handlePomodoroClick);
 			statusBarPomoSkip.removeEventListener("click", handlePomodoroSkipClick);
+			statusBarPomoPlay.removeEventListener("click", handlePomodoroClick);
 		};
 	}, []);
 

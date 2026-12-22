@@ -14,11 +14,13 @@ export default class TrackingView extends ItemView {
 	statusBarItem : HTMLElement;
 	statusBarPomodoro: HTMLElement;
 	statusBarPomoSkip: HTMLElement;
+	statusBarPomoPlay: HTMLElement;
 
 	constructor(leaf: WorkspaceLeaf, plugin: DailyTracker) {
 		super(leaf);
 		this.plugin = plugin;
 		this.statusBarItem = plugin.addStatusBarItem()
+		this.statusBarPomoPlay = plugin.addStatusBarItem()
 		this.statusBarPomodoro = plugin.addStatusBarItem()
 		this.statusBarPomoSkip = plugin.addStatusBarItem()
 	}
@@ -49,7 +51,7 @@ export default class TrackingView extends ItemView {
 		this.root = createRoot(this.contentEl);
 		this.root.render(
 			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem} refreshView={() => this.refresh()} statusBarPomodoro={this.statusBarPomodoro} statusBarPomoSkip={this.statusBarPomoSkip}>
+				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem} refreshView={() => this.refresh()} statusBarPomodoro={this.statusBarPomodoro} statusBarPomoSkip={this.statusBarPomoSkip} statusBarPomoPlay={this.statusBarPomoPlay}>
 					<ReactView />
 				</TrackingContext>
 			</StrictMode>
@@ -60,6 +62,7 @@ export default class TrackingView extends ItemView {
 		this.statusBarItem.detach()
 		this.statusBarPomodoro.detach()
 		this.statusBarPomoSkip.detach()
+		this.statusBarPomoPlay.detach()
 		this.root?.unmount();
 	}
 }
