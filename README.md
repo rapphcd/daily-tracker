@@ -6,7 +6,7 @@ Daily Tracker is an Obsidian plugin for tracking habits, productivity, mood, and
 
 ## Features
 
-- **Right sidebar view** for quick daily logging.
+- **Right sidebar view** openable from the ribbon menu, the command palette (or from the status bar if you enable it) for quick daily logging.
 - **Habit tracking** with up to 5 active habits, optional streaks, habit archiving and frequencies.
 - **Custom trackers** for checkboxes, numbers, durations, ratings, and text. Streaks and custom frequencies, defined by either weekdays or interval.
 - **Pomodoro timer** to help focus during your work.

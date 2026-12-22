@@ -12,10 +12,15 @@ import {widgetPostProcessor} from "./views/widgetPostProcessor";
 
 export default class DailyTracker extends Plugin {
 	settings!: DailyTrackerSettings;
-	habitUpdatEvent: EventRef | undefined;
+	habitUpdateEvent: EventRef | undefined;
+	openViewElement: HTMLElement | undefined;
 
 	async onload() {
 		await this.loadSettings();
+
+		this.openViewElement = this.addStatusBarItem();
+		this.openViewElement.innerText = "Open daily tracker"
+		this.openViewElement.addEventListener("click", () => void this.activateDailyView())
 
 		this.registerView(
 			TRACKING_VIEW,
@@ -58,9 +63,10 @@ export default class DailyTracker extends Plugin {
 	}
 
 	onunload() {
-		if(this.habitUpdatEvent){
-			this.app.workspace.offref(this.habitUpdatEvent)
+		if(this.habitUpdateEvent){
+			this.app.workspace.offref(this.habitUpdateEvent)
 		}
+		this.openViewElement?.detach();
 	}
 
 	async loadSettings() {
@@ -72,6 +78,13 @@ export default class DailyTracker extends Plugin {
 	}
 
 	async saveSettings() {
+		if(this.openViewElement){
+			if(this.settings.openVienButton){
+				this.openViewElement.innerText = "Open daily tracker"
+			} else {
+				this.openViewElement.empty()
+			}
+		}
 		await this.saveData(this.settings);
 	}
 
