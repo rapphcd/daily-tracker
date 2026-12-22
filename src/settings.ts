@@ -65,7 +65,14 @@ export class SettingsTab extends PluginSettingTab {
 					{
 						name: 'Habit streaks',
 						desc: 'Enable or disable habit streaks.',
-						control: { type: 'toggle', key: 'streaks' },
+						render: (setting) => {
+							setting.addToggle((toggle) => toggle
+								.setValue(this.plugin.settings.streaks)
+								.onChange(async (v) => {
+									this.plugin.settings.streaks = v;
+									await this.saveAndRefresh();
+								}))
+						}
 					},
 					{
 						name: 'Create',
