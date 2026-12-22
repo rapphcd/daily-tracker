@@ -157,8 +157,8 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			statusBarPomoSkip.innerText = "▶▶";
 			return startPomodoro();
 		}
+		statusBarPomoSkip.innerText = pomodoroRef.current.paused ? "▶▶" : "⏹"
 		setPomodoro((p) => ({...p, paused: !p.paused}))
-		statusBarPomoSkip.innerText = "⏹";
 		statusBarPomodoro.innerText = `⏸ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
 	}
 
