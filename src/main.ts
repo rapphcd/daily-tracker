@@ -78,7 +78,13 @@ export default class DailyTracker extends Plugin {
 	}
 
 	async saveSettings() {
-		//
+		if(this.openViewElement){
+			if(this.settings.openVienButton){
+				this.openViewElement.innerText = "Open daily tracker"
+			} else {
+				this.openViewElement.empty()
+			}
+		}
 		await this.saveData(this.settings);
 	}
 

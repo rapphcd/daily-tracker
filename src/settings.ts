@@ -12,7 +12,8 @@ export interface DailyTrackerSettings {
 	archivedHabits: string[];
 	streaks: boolean;
 	customTrackers: CustomTracker[];
-	pomodoro: PomodoroSettings
+	pomodoro: PomodoroSettings,
+	openVienButton: boolean
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -42,7 +43,8 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 		focus: 1500,
 		short_pause: 300,
 		long_pause: 600
-	}
+	},
+	openVienButton: false
 };
 
 export class SettingsTab extends PluginSettingTab {
@@ -58,6 +60,24 @@ export class SettingsTab extends PluginSettingTab {
 		const activeHabitCount = normalizedHabits(habits).filter((habit) => !archivedHabits.includes(habit.name)).length;
 
 		return [
+			{
+				type: "group",
+				heading: "General",
+				items: [
+					{
+						name: 'Open view from status bar',
+						desc: 'Add a button to open the Tracking view directly from status bar.',
+						render: (setting) => {
+							setting.addToggle((toggle) => toggle
+								.setValue(this.plugin.settings.openVienButton)
+								.onChange(async (v) => {
+									this.plugin.settings.openVienButton = v;
+									await this.plugin.saveSettings();
+								}))
+						}
+					}
+				]
+			},
 			{
 				type: 'group',
 				heading: 'Habits',
