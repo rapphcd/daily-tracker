@@ -5,7 +5,7 @@ import {
 import DailyTracker from "../main";
 import {DailyLog, Logs, Pomodoro} from "../types";
 import {App} from "obsidian";
-import {buildHabits, buildTrackers, defaultLog, getProgressValues} from "./utils/logs";
+import {buildHabits, buildTrackers, defaultLog, getProgressValues, secondsToMinutes} from "./utils/logs";
 import {normalizedHabits} from "./utils/settings";
 
 interface TrackingContextType {
@@ -113,7 +113,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		if(pomodoroRef.current.paused) return;
 		setPomodoro((p) => {
 			if(p.paused) return p;
-			statusBarPomodoro.innerText = (p.timeLeft -1).toString();
+			statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(p.timeLeft -1)}`;
 			return {...p, timeLeft: p.timeLeft-1}
 		});
 
@@ -124,7 +124,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 		const pomo : Pomodoro = {
 			status: "focus",
-			timeLeft: 1000,
+			timeLeft: 1500,
 			paused: false,
 			interval: window.setInterval(() => {
 				handlePomodoroInterval();
@@ -136,9 +136,10 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 	const handlePomodoroClick = () => {
 		if(pomodoroRef.current.status == null){
-			startPomodoro();
+			return startPomodoro();
 		}
 		setPomodoro((p) => ({...p, paused: !p.paused}))
+		statusBarPomodoro.innerText = `⏸️ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
 	}
 
 	useEffect(() => {
