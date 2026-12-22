@@ -113,10 +113,21 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		if(pomodoroRef.current.paused) return;
 		setPomodoro((p) => {
 			if(p.paused) return p;
+
+			if(p.timeLeft == 0){
+				if(p.status == "short_pause" || p.status == "long_pause"){
+					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
+					return {...p, status: "focus", timeLeft: plugin.settings.pomodoro.focus}
+				} else {
+					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
+					return {...p, status: "short_pause", timeLeft: plugin.settings.pomodoro.short_pause}
+				}
+			}
+
 			statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(p.timeLeft -1)}`;
+
 			return {...p, timeLeft: p.timeLeft-1}
 		});
-
 	}
 
 	const startPomodoro = () => {
@@ -124,7 +135,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 		const pomo : Pomodoro = {
 			status: "focus",
-			timeLeft: 1500,
+			timeLeft: plugin.settings.pomodoro.focus,
 			paused: false,
 			interval: window.setInterval(() => {
 				handlePomodoroInterval();

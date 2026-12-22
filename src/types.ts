@@ -80,6 +80,12 @@ export type Pomodoro = {
 	interval: number
 }
 
+export type PomodoroSettings = {
+	focus: number,
+	short_pause: number,
+	long_pause: number
+}
+
 export type GlobalRecap = {
 	trackedDays: number,
 	avgMood: number,

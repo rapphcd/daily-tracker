@@ -1,4 +1,4 @@
-import {CustomTracker, Habit, Logs} from './types';
+import {CustomTracker, Habit, Logs, PomodoroSettings} from './types';
 import { App, PluginSettingTab, SettingDefinitionItem, SettingDefinitionRender } from 'obsidian';
 import DailyTracker from './main';
 import CustomTrackerModal from './views/CustomTrackerModal';
@@ -11,7 +11,8 @@ export interface DailyTrackerSettings {
 	logs: Logs;
 	archivedHabits: string[];
 	streaks: boolean;
-	customTrackers: CustomTracker[]
+	customTrackers: CustomTracker[];
+	pomodoro: PomodoroSettings
 }
 
 export const DEFAULT_SETTINGS: DailyTrackerSettings = {
@@ -36,7 +37,12 @@ export const DEFAULT_SETTINGS: DailyTrackerSettings = {
 			days: [1, 2, 3, 4, 5, 6, 7,],
 			interval: undefined
 		}
-	}]
+	}],
+	pomodoro: {
+		focus: 1500,
+		short_pause: 300,
+		long_pause: 600
+	}
 };
 
 export class SettingsTab extends PluginSettingTab {
