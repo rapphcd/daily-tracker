@@ -84,7 +84,8 @@ export type Pomodoro = {
 export type PomodoroSettings = {
 	focus: number,
 	short_pause: number,
-	long_pause: number
+	long_pause: number,
+	sounds: boolean
 }
 
 export type GlobalRecap = {

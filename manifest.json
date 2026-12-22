@@ -1,9 +1,9 @@
 {
 	"id": "daily-tracker",
 	"name": "Daily Tracker",
-	"version": "1.2.3",
+	"version": "1.2.4",
 	"minAppVersion": "1.14.4",
-	"description": "Habit tracking, custom trackers, streaks, wrapped and daily statistics.",
+	"description": "Habit tracking, custom trackers, streaks, wrapped, pomodoro timer and daily statistics.",
 	"author": "rapphcd",
 	"authorUrl": "https://raphaelparmentier.fr",
 	"fundingUrl": "https://raphaelparmentier.fr",
