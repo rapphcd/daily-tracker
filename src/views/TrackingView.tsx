@@ -57,9 +57,9 @@ export default class TrackingView extends ItemView {
 	}
 
 	async onClose() {
-
 		this.statusBarItem.detach()
 		this.statusBarPomodoro.detach()
+		this.statusBarPomoSkip.detach()
 		this.root?.unmount();
 	}
 }

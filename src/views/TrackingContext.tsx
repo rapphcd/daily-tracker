@@ -117,19 +117,19 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 			if(p.timeLeft == 0){
 				if(p.status == "short_pause" || p.status == "long_pause"){
-					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
+					statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
 					return {...p, status: "focus", long_pause_in: p.long_pause_in-1, timeLeft: plugin.settings.pomodoro.focus}
 				} else {
 					if(p.long_pause_in == 0){
-						statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
+						statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
 						return {...p, status: "long_pause", long_pause_in: 4, timeLeft: plugin.settings.pomodoro.long_pause}
 					}
-					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
+					statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
 					return {...p, status: "short_pause", timeLeft: plugin.settings.pomodoro.short_pause}
 				}
 			}
 
-			statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(p.timeLeft -1)}`;
+			statusBarPomodoro.innerText = `▶ ${secondsToMinutes(p.timeLeft -1)}`;
 
 			return {...p, timeLeft: p.timeLeft-1}
 		});
@@ -148,24 +148,34 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			}, 1000)
 		}
 
+		statusBarPomodoro.innerText = `▶ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`
 		setPomodoro(pomo);
 	}
 
 	const handlePomodoroClick = () => {
 		if(pomodoroRef.current.status == null){
-			statusBarPomoSkip.innerText = "⏩";
+			statusBarPomoSkip.innerText = "▶▶";
 			return startPomodoro();
 		}
 		setPomodoro((p) => ({...p, paused: !p.paused}))
-		statusBarPomoSkip.innerText = "⏹️";
-		statusBarPomodoro.innerText = `⏸️ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
+		statusBarPomoSkip.innerText = "⏹";
+		statusBarPomodoro.innerText = `⏸ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
+	}
+
+	const stopPomodoro = () => {
+		setPomodoro((p) => {
+			window.clearInterval(p.interval)
+			return { status: null, timeLeft: 0, paused: false, long_pause_in: 4, interval: 0}
+		});
+		statusBarPomodoro.innerText = "Start pomodoro";
+		statusBarPomoSkip.innerText = ""
 	}
 
 	const handlePomodoroSkipClick = () => {
 		if(pomodoroRef.current.status == null) return;
 
 		if(pomodoroRef.current.paused){
-			//stop
+			stopPomodoro()
 		} else {
 			setPomodoro((p) => ({...p, timeLeft: 0}));
 		}
