@@ -212,7 +212,7 @@ export class SettingsTab extends PluginSettingTab {
 								.setValue(Math.floor(this.plugin.settings.pomodoro.short_pause / 60).toString())
 								.onChange(async (v) => {
 									this.plugin.settings.pomodoro.short_pause = parseInt(v)*60
-									this.plugin.settings.pomodoro.long_pause = (parseInt(v)*2)*60
+									this.plugin.settings.pomodoro.long_pause = (parseInt(v)*3)*60
 									await this.plugin.saveSettings();
 								}));
 						},

@@ -77,6 +77,7 @@ export type Pomodoro = {
 	status: null | "focus" | "short_pause" | "long_pause",
 	paused: boolean
 	timeLeft: number,
+	long_pause_in: number,
 	interval: number
 }
 

@@ -39,7 +39,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
-	const [pomodoro, setPomodoro] = useState<Pomodoro>({ status: null, timeLeft: 0, paused: false, interval: 0});
+	const [pomodoro, setPomodoro] = useState<Pomodoro>({ status: null, timeLeft: 0, paused: false, long_pause_in: 4, interval: 0});
 	const pomodoroRef = useRef(pomodoro);
 	const [habitCommands, setHabitCommands] = useState<string[]>([]);
 	const saveTimeoutRef = useRef<number | null>(null);
@@ -117,8 +117,12 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			if(p.timeLeft == 0){
 				if(p.status == "short_pause" || p.status == "long_pause"){
 					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.focus)}`;
-					return {...p, status: "focus", timeLeft: plugin.settings.pomodoro.focus}
+					return {...p, status: "focus", long_pause_in: p.long_pause_in-1, timeLeft: plugin.settings.pomodoro.focus}
 				} else {
+					if(p.long_pause_in == 0){
+						statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.long_pause)}`;
+						return {...p, status: "long_pause", long_pause_in: 4, timeLeft: plugin.settings.pomodoro.long_pause}
+					}
 					statusBarPomodoro.innerText = `▶️ ${secondsToMinutes(plugin.settings.pomodoro.short_pause)}`;
 					return {...p, status: "short_pause", timeLeft: plugin.settings.pomodoro.short_pause}
 				}
@@ -137,6 +141,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			status: "focus",
 			timeLeft: plugin.settings.pomodoro.focus,
 			paused: false,
+			long_pause_in: 3,
 			interval: window.setInterval(() => {
 				handlePomodoroInterval();
 			}, 1000)
