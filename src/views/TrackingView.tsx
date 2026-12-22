@@ -13,12 +13,14 @@ export default class TrackingView extends ItemView {
 	root: Root | null = null;
 	statusBarItem : HTMLElement;
 	statusBarPomodoro: HTMLElement;
+	statusBarPomoSkip: HTMLElement;
 
 	constructor(leaf: WorkspaceLeaf, plugin: DailyTracker) {
 		super(leaf);
 		this.plugin = plugin;
 		this.statusBarItem = plugin.addStatusBarItem()
 		this.statusBarPomodoro = plugin.addStatusBarItem()
+		this.statusBarPomoSkip = plugin.addStatusBarItem()
 	}
 
 	getViewType(): string {
@@ -47,7 +49,7 @@ export default class TrackingView extends ItemView {
 		this.root = createRoot(this.contentEl);
 		this.root.render(
 			<StrictMode>
-				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem} refreshView={() => this.refresh()} statusBarPomodoro={this.statusBarPomodoro}>
+				<TrackingContext plugin={this.plugin} app={this.app} saveLogs={(newLogs) => this.handleSave(newLogs)} statusBarItem={this.statusBarItem} refreshView={() => this.refresh()} statusBarPomodoro={this.statusBarPomodoro} statusBarPomoSkip={this.statusBarPomoSkip}>
 					<ReactView />
 				</TrackingContext>
 			</StrictMode>

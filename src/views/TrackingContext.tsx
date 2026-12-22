@@ -32,10 +32,11 @@ interface Props {
 	app: App,
 	statusBarItem: HTMLElement,
 	statusBarPomodoro: HTMLElement,
+	statusBarPomoSkip: HTMLElement,
 	refreshView: () => Promise<void>
 }
 
-function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statusBarPomodoro, refreshView}: Props) {
+function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statusBarPomodoro, statusBarPomoSkip, refreshView}: Props) {
 	const [logs, setLogs] = useState<Logs>(plugin.settings.logs);
 	const [todayDate, setTodayDate] = useState(new Date().toLocaleDateString("fr-CA"));
 	const [selectedDate, setSelectedDate] = useState(new Date().toLocaleDateString("fr-CA"));
@@ -152,10 +153,22 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 	const handlePomodoroClick = () => {
 		if(pomodoroRef.current.status == null){
+			statusBarPomoSkip.innerText = "⏩";
 			return startPomodoro();
 		}
 		setPomodoro((p) => ({...p, paused: !p.paused}))
+		statusBarPomoSkip.innerText = "⏹️";
 		statusBarPomodoro.innerText = `⏸️ ${secondsToMinutes(pomodoroRef.current.timeLeft)}`
+	}
+
+	const handlePomodoroSkipClick = () => {
+		if(pomodoroRef.current.status == null) return;
+
+		if(pomodoroRef.current.paused){
+			//stop
+		} else {
+			setPomodoro((p) => ({...p, timeLeft: 0}));
+		}
 	}
 
 	useEffect(() => {
@@ -244,11 +257,14 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		statusBarPomodoro.innerText = "Start pomodoro"
 		statusBarPomodoro.addEventListener("click", handlePomodoroClick);
 
+		statusBarPomoSkip.addEventListener("click", handlePomodoroSkipClick);
+
 		setupDayChange();
 
 		return () => {
 			window.clearTimeout(dayChangeTimeout);
 			statusBarPomodoro.removeEventListener('click', handlePomodoroClick);
+			statusBarPomoSkip.removeEventListener("click", handlePomodoroSkipClick);
 		};
 	}, []);
 
