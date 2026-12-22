@@ -10,7 +10,7 @@ function PomodoroSection() {
 			<div className="daily-tracker-work-controls" style={{
 				gap: "0.5rem"
 			}}>
-				<button onClick={() => handlePomodoroClick()}>{pomodoro.status == null ? "Go" : `${pomodoro.paused ? "⏸️" : "▶️"}`}</button>
+				<button onClick={() => handlePomodoroClick()}>{pomodoro.status == null ? "Go" : `${pomodoro.paused ? "▶️" : "⏸️"}`}</button>
 				<div className={"daily-tracker-work-input"}>
 					{
 						pomodoro.status == null ? secondsToMinutes(plugin.settings.pomodoro.focus) : secondsToMinutes(pomodoro.timeLeft)

@@ -131,7 +131,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 				}
 			}
 
-			setIcon(statusBarPomoPlay, "play")
+			setIcon(statusBarPomoPlay, "pause")
 			statusBarPomodoro.innerText = `${secondsToMinutes(p.timeLeft -1)}`;
 
 			return {...p, timeLeft: p.timeLeft-1}
@@ -151,7 +151,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 			}, 1000)
 		}
 
-		setIcon(statusBarPomoPlay, "play")
+		setIcon(statusBarPomoPlay, "pause")
 		statusBarPomodoro.innerText = `${secondsToMinutes(plugin.settings.pomodoro.focus)}`
 		setPomodoro(pomo);
 	}
@@ -163,7 +163,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		}
 		setIcon(statusBarPomoSkip, pomodoroRef.current.paused ? "skip-forward" : "square")
 		setPomodoro((p) => ({...p, paused: !p.paused}))
-		setIcon(statusBarPomoPlay, "pause")
+		setIcon(statusBarPomoPlay, "play")
 		statusBarPomodoro.innerText = `${secondsToMinutes(pomodoroRef.current.timeLeft)}`
 	}
 
