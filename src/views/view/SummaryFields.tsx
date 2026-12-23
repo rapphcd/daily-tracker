@@ -46,7 +46,7 @@ function SummaryFields() {
 					id="summary"
 					rows={4}
 					maxLength={400}
-					defaultValue={selectedLog.summary}
+					value={selectedLog.summary}
 					onChange={handleChange}
 				/>
 				{
@@ -60,7 +60,23 @@ function SummaryFields() {
 							}}
 						>
 							<button type="button" onClick={() => {
+								const value = selectedLog.summary;
+
 								const dn = getDailyNote(moment(selectedDate), getAllDailyNotes())
+
+								const open = value.lastIndexOf("[[");
+								const close = value.lastIndexOf("]]");
+
+								if(open != -1){
+									const start = value.slice(0, open)
+
+									saveTodayLog({
+										...selectedLog,
+										summary: `${start}[[${selectedDate}]]`
+									})
+								}
+
+								setMenu(false);
 
 								console.log(dn)
 							}}>
