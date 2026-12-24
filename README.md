@@ -13,7 +13,7 @@ Daily Tracker is an Obsidian plugin for tracking habits, productivity, mood, and
 - **Daily progress** in Obsidian's status bar based on completed habits and goals from Check, Number, Duration, and Text trackers. The completion calendar uses the same score.
 - **Time logging** for work and sleep. Log 0–24 hours of work, with 30-minute steps using the buttons. Set a bedtime and wake-up time to calculate sleep duration, including across midnight.
 - **Mood and energy** on separate 1–5 scales.
-- **Daily summaries** up to 400 characters with an optional day tag (Study, Work, Rest, or Holiday).
+- **Daily summaries** up to 400 characters with an optional day tag (Study, Work, Rest, or Holiday). There is also a button to open daily note for selected day.
 - **Interactive calendar** with heatmap modes for completion, mood, sleep, and energy. Underlined dates have a saved log.
 - **Statistics view** with sleep and work averages, mood distribution, and a habit radar chart based on up to 30 logged days. The radar requires data for at least 3 habits. The sleep and work comparison, mood trend, sleep versus mood scatter plot, and daily time breakdowns use up to 7 logged days.
 - **Monthly and yearly Wrapped recaps** with tracked days, total work time, average sleep, mood, energy, and work time, plus the most completed habit and a count for the more frequent of the Study and Work tags.
@@ -90,6 +90,7 @@ daily-tracker:mood_evolution
 - `react` (^18.3.1)
 - `react-dom` (^18.3.1)
 - `recharts` (^3.8.1)
+- `obsidian-daily-notes-interface` (^0.9.5)
 - `obsidian` (1.14.4, devDependency)
 - `esbuild` (0.25.5, devDependency)
 - `typescript` (^5.8.3, devDependency)
