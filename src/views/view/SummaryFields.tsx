@@ -31,7 +31,7 @@ function SummaryFields() {
 			if(created) dn = created
 		}
 
-		const leaf = plugin.app.workspace.getLeaf(false);
+		const leaf = plugin.app.workspace.openPopoutLeaf();
 		void leaf.openFile(dn);
 	}
 
