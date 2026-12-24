@@ -1,9 +1,39 @@
 import {useTracking} from "../TrackingContext";
 import {Tag} from "../../types";
+import {ChangeEvent} from "react";
+import {
+	appHasDailyNotesPluginLoaded,
+	createDailyNote,
+	getAllDailyNotes,
+	getDailyNote
+} from "obsidian-daily-notes-interface";
+import {moment} from "obsidian";
 
 
 function SummaryFields() {
-	const {selectedLog, saveTodayLog} = useTracking();
+	const {selectedLog, saveTodayLog, selectedDate, plugin} = useTracking();
+
+	const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+		if(selectedLog == undefined) return;
+		const value = e.target.value;
+
+		saveTodayLog({
+			...selectedLog,
+			summary: value
+		});
+	}
+
+	const handleOpenDailyNote = async () => {
+		let dn = getDailyNote(moment(selectedDate), getAllDailyNotes());
+
+		if (!dn){
+			const created = await createDailyNote(moment(selectedDate));
+			if(created) dn = created
+		}
+
+		const leaf = plugin.app.workspace.getLeaf(false);
+		void leaf.openFile(dn);
+	}
 
 	if (selectedLog == undefined) return <div></div>
 
@@ -13,7 +43,8 @@ function SummaryFields() {
 			<div style={{
 				display: "flex",
 				flexDirection: "column",
-				gap: "1rem"
+				gap: "1rem",
+				position: "relative"
 			}}>
 				<textarea
 					className="daily-tracker-summary"
@@ -21,14 +52,23 @@ function SummaryFields() {
 					id="summary"
 					rows={4}
 					maxLength={400}
-					defaultValue={selectedLog.summary}
-					onChange={(e) => {
-						saveTodayLog({
-							...selectedLog,
-							summary: e.target.value
-						});
-					}}
+					value={selectedLog.summary}
+					onChange={handleChange}
 				/>
+				{
+					appHasDailyNotesPluginLoaded() && (
+						<button type="button" onClick={() => {
+							void handleOpenDailyNote();
+						}}>
+							<span style={{
+								whiteSpace: "nowrap",
+								textOverflow: "ellipsis",
+								overflow: "hidden",
+								maxWidth: "10rem"
+							}}>Open {selectedDate} note</span>
+						</button>
+					)
+				}
 				<select defaultValue={selectedLog.tag || ""} onChange={(e) => {
 					const val = e.target.value as Tag;
 					saveTodayLog({

@@ -21,7 +21,7 @@
 	width: 100%;
 	height: fit-content;
 	resize: none;
-	border: 1px solid lightgrey;
+	border: 1px solid var(--background-modifier-border);
 	background-color: var(--background-primary);
 	box-shadow: none;
 	-webkit-appearance: none;
