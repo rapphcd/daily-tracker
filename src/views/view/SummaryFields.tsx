@@ -1,32 +1,38 @@
 import {useTracking} from "../TrackingContext";
 import {Tag} from "../../types";
-import {ChangeEvent, useState} from "react";
-import {appHasDailyNotesPluginLoaded, getAllDailyNotes, getDailyNote} from "obsidian-daily-notes-interface";
+import {ChangeEvent} from "react";
+import {
+	appHasDailyNotesPluginLoaded,
+	createDailyNote,
+	getAllDailyNotes,
+	getDailyNote
+} from "obsidian-daily-notes-interface";
 import {moment} from "obsidian";
 
 
 function SummaryFields() {
-	const {selectedLog, saveTodayLog, selectedDate} = useTracking();
-	const [menu, setMenu] = useState(false);
+	const {selectedLog, saveTodayLog, selectedDate, plugin} = useTracking();
 
 	const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
 		if(selectedLog == undefined) return;
 		const value = e.target.value;
+
 		saveTodayLog({
 			...selectedLog,
 			summary: value
 		});
+	}
 
-		if(!appHasDailyNotesPluginLoaded()) return;
+	const handleOpenDailyNote = async () => {
+		let dn = getDailyNote(moment(selectedDate), getAllDailyNotes());
 
-		const open = value.lastIndexOf("[[");
-		const close = value.lastIndexOf("]]");
-
-		if(open != -1){
-			setMenu(open > close);
-		} else {
-			setMenu(false);
+		if (!dn){
+			const created = await createDailyNote(moment(selectedDate));
+			if(created) dn = created
 		}
+
+		const leaf = plugin.app.workspace.getLeaf(false);
+		void leaf.openFile(dn);
 	}
 
 	if (selectedLog == undefined) return <div></div>
@@ -50,39 +56,17 @@ function SummaryFields() {
 					onChange={handleChange}
 				/>
 				{
-					menu && (
-						<div
-							style={{
-								position: "absolute",
-								top: "100%",
-								left: 0,
-								zIndex: 10,
-							}}
-						>
-							<button type="button" onClick={() => {
-								const value = selectedLog.summary;
-
-								const dn = getDailyNote(moment(selectedDate), getAllDailyNotes())
-
-								const open = value.lastIndexOf("[[");
-								const close = value.lastIndexOf("]]");
-
-								if(open != -1){
-									const start = value.slice(0, open)
-
-									saveTodayLog({
-										...selectedLog,
-										summary: `${start}[[${selectedDate}]]`
-									})
-								}
-
-								setMenu(false);
-
-								console.log(dn)
-							}}>
-								Daily note ({selectedDate})
-							</button>
-						</div>
+					appHasDailyNotesPluginLoaded() && (
+						<button type="button" onClick={() => {
+							void handleOpenDailyNote();
+						}}>
+							<span style={{
+								whiteSpace: "nowrap",
+								textOverflow: "ellipsis",
+								overflow: "hidden",
+								maxWidth: "10rem"
+							}}>Open {selectedDate} note</span>
+						</button>
 					)
 				}
 				<select defaultValue={selectedLog.tag || ""} onChange={(e) => {
