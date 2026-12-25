@@ -7,7 +7,7 @@ import {
 	getAllDailyNotes,
 	getDailyNote
 } from "obsidian-daily-notes-interface";
-import {moment} from "obsidian";
+import {moment, Platform} from "obsidian";
 
 
 function SummaryFields() {
@@ -31,8 +31,13 @@ function SummaryFields() {
 			if(created) dn = created
 		}
 
-		const leaf = plugin.app.workspace.openPopoutLeaf();
-		void leaf.openFile(dn);
+		if(Platform.isMobile){
+			const leaf = plugin.app.workspace.getLeaf(true);
+			void leaf.openFile(dn);
+		} else {
+			const leaf = plugin.app.workspace.openPopoutLeaf();
+			void leaf.openFile(dn);
+		}
 	}
 
 	if (selectedLog == undefined) return <div></div>
