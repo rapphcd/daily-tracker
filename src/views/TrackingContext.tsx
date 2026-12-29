@@ -101,6 +101,20 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		setHabitCommands(habitsCom)
 	}
 
+	const updatePomodoroCommands = () => {
+		const name1 = pomodoro.status == null ? "Start" : (pomodoro.paused ? "Play" : "Pause")
+		const name2 = pomodoro.status == null || pomodoro.paused ? "Stop" : "Skip"
+
+		const command1 = { id: "daily-tracker-pomodoro-main", name: `${name1} pomodoro`, callback: () => {handlePomodoroClick()}};
+		const command2 = { id: "daily-tracker-pomodoro-skip", name: `${name2} pomodoro`, callback: () => {handlePomodoroSkipClick()}};
+
+		plugin.removeCommand(command1.id);
+		plugin.removeCommand(command2.id);
+
+		plugin.addCommand(command1);
+		plugin.addCommand(command2);
+	}
+
 	const setActiveLog = (date: string, create: boolean) => {
 		if (!logs[date]) {
 			if(!create) return;
@@ -204,6 +218,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 
 	useEffect(() => {
 		pomodoroRef.current = pomodoro;
+		updatePomodoroCommands();
 	}, [pomodoro])
 
 	useEffect(() => {
@@ -292,6 +307,7 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		statusBarPomoSkip.addEventListener("click", handlePomodoroSkipClick);
 
 		setupDayChange();
+		updatePomodoroCommands();
 
 		return () => {
 			window.clearTimeout(dayChangeTimeout);
