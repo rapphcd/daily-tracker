@@ -105,14 +105,14 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		const name1 = pomodoro.status == null ? "Start" : (pomodoro.paused ? "Play" : "Pause")
 		const name2 = pomodoro.status == null || pomodoro.paused ? "Stop" : "Skip"
 
-		const command1 = { id: "daily-tracker-pomodoro-main", name: `${name1} pomodoro`, callback: () => {handlePomodoroClick()}};
-		const command2 = { id: "daily-tracker-pomodoro-skip", name: `${name2} pomodoro`, callback: () => {handlePomodoroSkipClick()}};
+		const command1 = { id: "daily-tracker-pomodoro-main", name: `${name1} pomodoro`};
+		const command2 = { id: "daily-tracker-pomodoro-skip", name: `${name2} pomodoro`};
 
 		plugin.removeCommand(command1.id);
 		plugin.removeCommand(command2.id);
 
-		plugin.addCommand(command1);
-		plugin.addCommand(command2);
+		plugin.addCommand({...command1, callback: () => {handlePomodoroClick()}});
+		plugin.addCommand({...command2, callback: () => {handlePomodoroSkipClick()}});
 	}
 
 	const setActiveLog = (date: string, create: boolean) => {
