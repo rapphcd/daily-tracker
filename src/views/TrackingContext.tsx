@@ -120,6 +120,15 @@ function TrackingProvider({children, plugin, saveLogs, app, statusBarItem, statu
 		const sound = new Audio(src);
 		sound.volume = 0.15;
 		sound.play().catch(() => {});
+
+		const stop = () => {
+			sound.pause();
+			sound.src = "";
+		}
+
+		sound.addEventListener("ended", stop, { once: true });
+		sound.addEventListener("error", stop, { once: true });
+
 	}
 
 	const handlePomodoroInterval = () => {
