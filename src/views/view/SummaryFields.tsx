@@ -24,10 +24,11 @@ function SummaryFields() {
 	}
 
 	const handleOpenDailyNote = async () => {
-		let dn = getDailyNote(moment(selectedDate), getAllDailyNotes());
+		const momentDate = moment(new Date(selectedDate));
+		let dn = getDailyNote(momentDate, getAllDailyNotes());
 
 		if (!dn){
-			const created = await createDailyNote(moment(selectedDate));
+			const created = await createDailyNote(momentDate);
 			if(created) dn = created
 		}
 
